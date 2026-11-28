@@ -1,0 +1,3 @@
+- Keep native platform integrations in Capacitor Android/iOS projects and expose app-specific native features through a Capacitor plugin; this preserves the existing React web app while enabling platform capabilities.
+- Keep weekly focus-goal date calculations and persistence in the shared focus-goals helper so timer saves and analysis use identical week boundaries.
+- Keep curated study-audio files as same-origin app assets and save user-selected tracks in Cache Storage so offline listening does not require a separate media backend.

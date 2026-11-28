@@ -1,0 +1,1508 @@
+[
+  {
+    "id": "python",
+    "title": "Python Foundations",
+    "lessons": [
+      [
+        "Programming and output",
+        "Python executes instructions in sequence. The print function displays values.",
+        "print(\"Hello, world!\")",
+        "Which function displays values?",
+        [
+          "print()",
+          "input()",
+          "range()"
+        ],
+        0
+      ],
+      [
+        "Variables and types",
+        "Variables refer to values. Python supports strings, integers, floats and Boolean values.",
+        "name = \"Student\"\nscore = 85",
+        "Which is an integer?",
+        [
+          "\"85\"",
+          "85",
+          "85.5"
+        ],
+        1
+      ],
+      [
+        "Conditional statements",
+        "Conditions choose which instructions execute. Indentation defines the body of an if statement.",
+        "if 85 >= 50:\n    print(\"Passed\")",
+        "What is displayed?",
+        [
+          "Failed",
+          "Nothing",
+          "Passed"
+        ],
+        2
+      ],
+      [
+        "Loops",
+        "A for loop iterates over a sequence. range(3) gives zero, one and two.",
+        "for i in range(3):\n    print(i)",
+        "How many values are printed?",
+        [
+          "3",
+          "2",
+          "4"
+        ],
+        0
+      ],
+      [
+        "Functions",
+        "Functions organize reusable logic. A return statement gives a value to the caller.",
+        "def square(x):\n    return x*x",
+        "What does square(5) return?",
+        [
+          "10",
+          "25",
+          "5"
+        ],
+        1
+      ],
+      [
+        "Lists and dictionaries",
+        "A list is an ordered collection. A dictionary associates keys with values.",
+        "marks = [80, 90]\nstudent = {\"name\": \"Asha\"}",
+        "Which structure associates keys with values?",
+        [
+          "A string",
+          "A list",
+          "A dictionary"
+        ],
+        2
+      ],
+      [
+        "Exceptions",
+        "Exceptions report errors during execution. Handle expected errors without hiding unrelated bugs.",
+        "try:\n    n = int(\"abc\")\nexcept ValueError:\n    print(\"Invalid number\")",
+        "Which exception is handled here?",
+        [
+          "ValueError",
+          "ImportError",
+          "IndexError"
+        ],
+        0
+      ],
+      [
+        "Classes and objects",
+        "A class defines behavior and attributes. An object is an instance of a class.",
+        "class Student:\n    def __init__(self,name):\n        self.name=name\n\ns=Student('Asha')",
+        "What is s?",
+        [
+          "An object",
+          "A module",
+          "A loop"
+        ],
+        0
+      ],
+      [
+        "List comprehensions",
+        "A list comprehension creates a new list from an iterable using an expression.",
+        "squares=[x*x for x in range(4)]",
+        "What is squares?",
+        [
+          "[1,4,9]",
+          "[0,1,4,9]",
+          "[0,2,4,6]"
+        ],
+        1
+      ],
+      [
+        "Testing functions",
+        "Tests compare actual results with expected results. Test normal inputs and boundary conditions.",
+        "def add(a,b):\n    return a+b\n\nassert add(2,3)==5",
+        "What does this assertion verify?",
+        [
+          "The file name",
+          "The execution speed",
+          "The result of add"
+        ],
+        2
+      ],
+      [
+        "Beginner: Running Python",
+        "Python executes instructions through an interpreter. Interactive mode is useful for experiments, while scripts organize reusable programs.",
+        "print('Welcome to Python')",
+        "Which extension normally identifies a Python script?",
+        [
+          ".py",
+          ".html",
+          ".jpg"
+        ],
+        0
+      ],
+      [
+        "Beginner: Numeric types",
+        "Integers represent whole numbers, floats approximate real numbers and complex numbers contain real and imaginary components.",
+        "print(type(3.5))",
+        "What is the type of 3.5?",
+        [
+          "str",
+          "bool",
+          "float"
+        ],
+        2
+      ],
+      [
+        "Beginner: Arithmetic operators",
+        "Python supports addition, subtraction, multiplication, division, floor division, remainder and exponentiation.",
+        "print(17 % 5)",
+        "What is the remainder?",
+        [
+          "5",
+          "2",
+          "3"
+        ],
+        1
+      ],
+      [
+        "Beginner: Strings and slicing",
+        "Strings are immutable Unicode sequences. Slicing extracts a portion using a start index and an exclusive end index.",
+        "word = 'Python'\nprint(word[0:3])",
+        "What is printed?",
+        [
+          "Pyt",
+          "Pyth",
+          "yth"
+        ],
+        0
+      ],
+      [
+        "Beginner: Input and conversion",
+        "The input function returns text. Convert it to an appropriate numeric type when performing arithmetic.",
+        "age = int('17')\nprint(age + 1)",
+        "What is printed?",
+        [
+          "171",
+          "17",
+          "18"
+        ],
+        2
+      ],
+      [
+        "Beginner: Tuples",
+        "Tuples are immutable sequences. They are useful for grouping values whose positions should remain fixed.",
+        "point = (4, 7)\nprint(point[1])",
+        "What is printed?",
+        [
+          "1",
+          "7",
+          "4"
+        ],
+        1
+      ],
+      [
+        "Beginner: Sets",
+        "A set stores distinct hashable elements and supports operations such as union and intersection.",
+        "print(len({1, 1, 2, 3}))",
+        "What is printed?",
+        [
+          "3",
+          "4",
+          "2"
+        ],
+        0
+      ],
+      [
+        "Beginner: Dictionary operations",
+        "Dictionaries associate keys with values. The get method can provide a default when a key is absent.",
+        "marks = {'Maths': 80}\nprint(marks.get('English', 0))",
+        "What is printed?",
+        [
+          "80",
+          "None",
+          "0"
+        ],
+        2
+      ],
+      [
+        "Beginner: Nested conditions",
+        "Conditions control which blocks execute. Nested conditions are evaluated only when their enclosing block executes.",
+        "score = 75\nif score >= 50:\n    if score >= 70:\n        print('Good')",
+        "What is printed?",
+        [
+          "75",
+          "Good",
+          "Nothing"
+        ],
+        1
+      ],
+      [
+        "Beginner: While loops",
+        "A while loop repeats while its condition is true. Its condition must eventually become false or the loop must exit.",
+        "n = 0\nwhile n < 3:\n    n += 1\nprint(n)",
+        "What is the final value of n?",
+        [
+          "3",
+          "2",
+          "4"
+        ],
+        0
+      ],
+      [
+        "Intermediate: Nested loops",
+        "An inner loop can repeat for every iteration of an outer loop.",
+        "for a in range(2):\n    for b in range(3):\n        print(a, b)",
+        "How many pairs are printed?",
+        [
+          "5",
+          "3",
+          "6"
+        ],
+        2
+      ],
+      [
+        "Intermediate: Function parameters",
+        "Functions accept arguments through parameters. Default values can make some arguments optional.",
+        "def square(n=3):\n    return n*n\nprint(square())",
+        "What is printed?",
+        [
+          "6",
+          "9",
+          "3"
+        ],
+        1
+      ],
+      [
+        "Intermediate: Multiple return values",
+        "A function can return a tuple containing several results. Sequence unpacking assigns each item to its own variable.",
+        "def bounds():\n    return 2, 9\nlow, high = bounds()",
+        "What is high?",
+        [
+          "9",
+          "2",
+          "11"
+        ],
+        0
+      ],
+      [
+        "Intermediate: Scope and namespaces",
+        "Python generally resolves names using local, enclosing, global and built-in scopes.",
+        "x = 5\ndef test():\n    x = 8\n    return x\nprint(test())",
+        "What does test return?",
+        [
+          "5",
+          "None",
+          "8"
+        ],
+        2
+      ],
+      [
+        "Intermediate: References and copying",
+        "Assigning a list to another variable normally shares the same object. Copying creates a separate outer list.",
+        "a = [1, 2]\nb = a.copy()\nb.append(3)\nprint(len(a))",
+        "What is printed?",
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        1
+      ],
+      [
+        "Intermediate: Exception handling",
+        "Exceptions communicate unusual conditions. A try and except block can handle an expected failure.",
+        "try:\n    int('abc')\nexcept ValueError:\n    print('Invalid number')",
+        "Which exception is handled?",
+        [
+          "ValueError",
+          "IndexError",
+          "KeyError"
+        ],
+        0
+      ],
+      [
+        "Intermediate: Text files",
+        "Context managers help close files after use. Text files should use a suitable character encoding.",
+        "with open('study.txt', 'w', encoding='utf-8') as f:\n    f.write('Revision complete')",
+        "Which mode writes a new file or replaces existing contents?",
+        [
+          "r",
+          "rb",
+          "w"
+        ],
+        2
+      ],
+      [
+        "Intermediate: Modules",
+        "Modules group reusable functions, classes and variables. Imports provide access to their public contents.",
+        "import math\nprint(math.isqrt(81))",
+        "What is printed?",
+        [
+          "8",
+          "9",
+          "81"
+        ],
+        1
+      ],
+      [
+        "Intermediate: Packages and environments",
+        "Virtual environments isolate installed project dependencies so different projects can use different package versions.",
+        "Exercise: Describe why two projects may need separate environments.",
+        "What is the main purpose of a virtual environment?",
+        [
+          "Dependency isolation",
+          "Increasing monitor size",
+          "Removing Python syntax"
+        ],
+        0
+      ],
+      [
+        "Intermediate: Debugging",
+        "Debugging locates and corrects unexpected behaviour. Inspect variables, reproduce problems and test one change at a time.",
+        "Exercise: Find the mistake in average = total / 0.",
+        "Which exception does division by zero normally raise?",
+        [
+          "TypeError",
+          "KeyError",
+          "ZeroDivisionError"
+        ],
+        2
+      ],
+      [
+        "Advanced: Object initialization",
+        "The __init__ method initializes an instance after creation. The self parameter refers to the current instance.",
+        "class Book:\n    def __init__(self, title):\n        self.title = title\nb = Book('Biology')",
+        "What is b.title?",
+        [
+          "None",
+          "Biology",
+          "Book"
+        ],
+        1
+      ],
+      [
+        "Advanced: Inheritance",
+        "A subclass can reuse or specialize the behaviour of its parent class.",
+        "class Animal:\n    def name(self):\n        return 'Animal'\nclass Bird(Animal):\n    pass\nprint(Bird().name())",
+        "What is printed?",
+        [
+          "Animal",
+          "Bird",
+          "None"
+        ],
+        0
+      ],
+      [
+        "Advanced: Composition",
+        "Composition models a relationship where one object contains or uses another object.",
+        "Exercise: Design a Student object containing a StudyPlan object.",
+        "Composition commonly represents which relationship?",
+        [
+          "Is-a",
+          "Equals",
+          "Has-a"
+        ],
+        2
+      ],
+      [
+        "Advanced: Iterators",
+        "An iterator produces values one at a time through the iteration protocol.",
+        "it = iter([10, 20, 30])\nprint(next(it))",
+        "What is printed first?",
+        [
+          "30",
+          "10",
+          "20"
+        ],
+        1
+      ],
+      [
+        "Advanced: Generators",
+        "Generator functions use yield to produce values lazily while retaining execution state between iterations.",
+        "def numbers():\n    yield 1\n    yield 2\nprint(next(numbers()))",
+        "What is printed?",
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        0
+      ],
+      [
+        "Advanced: Recursion",
+        "A recursive function calls itself on a smaller problem. A base case provides a stopping condition.",
+        "def total(n):\n    if n == 0:\n        return 0\n    return n + total(n-1)\nprint(total(3))",
+        "What is printed?",
+        [
+          "3",
+          "9",
+          "6"
+        ],
+        2
+      ],
+      [
+        "Advanced: Decorators",
+        "A decorator receives a function or class and returns a replacement or modified object. It can add reusable behaviour.",
+        "Exercise: Explain how a decorator might add timing information to a function.",
+        "What symbol introduces decorator syntax?",
+        [
+          "$",
+          "@",
+          "#"
+        ],
+        1
+      ],
+      [
+        "Advanced: Unicode and bytes",
+        "Python strings contain Unicode text, while bytes represent binary data. Encoding converts text into bytes.",
+        "data = 'hello'.encode('utf-8')\nprint(type(data))",
+        "What type is data?",
+        [
+          "bytes",
+          "str",
+          "list"
+        ],
+        0
+      ],
+      [
+        "Advanced: Scientific Python",
+        "Libraries such as NumPy and Matplotlib support numerical computation and visualization. The standard statistics module can calculate basic statistics.",
+        "from statistics import mean\nprint(mean([10, 20, 30]))",
+        "What is the mean?",
+        [
+          "30",
+          "10",
+          "20"
+        ],
+        2
+      ],
+      [
+        "Advanced: Final project",
+        "Combine functions, classes, files, validation and testing into a small reliable application.",
+        "Project: Build a study-session tracker that records sessions, calculates totals and handles invalid input.",
+        "What should a reliable application include?",
+        [
+          "No error handling",
+          "Input validation and tests",
+          "Only a title"
+        ],
+        1
+      ]
+    ]
+  },
+  {
+    "id": "sql",
+    "title": "SQL Foundations",
+    "lessons": [
+      [
+        "Relational databases",
+        "Tables contain rows and columns. A row represents a record. A column describes an attribute.",
+        "students(id, name, score)",
+        "What represents a record?",
+        [
+          "Column",
+          "Row",
+          "Database server"
+        ],
+        1
+      ],
+      [
+        "Selecting data",
+        "SELECT retrieves columns and records from tables.",
+        "SELECT name, score FROM students;",
+        "Which statement retrieves data?",
+        [
+          "SELECT",
+          "DELETE",
+          "DROP"
+        ],
+        0
+      ],
+      [
+        "Filtering records",
+        "WHERE restricts a query to records satisfying a condition.",
+        "SELECT name FROM students WHERE score >= 50;",
+        "Which clause filters rows?",
+        [
+          "FROM",
+          "SELECT",
+          "WHERE"
+        ],
+        2
+      ],
+      [
+        "Sorting",
+        "ORDER BY arranges query results. DESC means descending.",
+        "SELECT name, score FROM students ORDER BY score DESC;",
+        "What does DESC mean?",
+        [
+          "Descending",
+          "Description",
+          "Delete"
+        ],
+        0
+      ],
+      [
+        "Aggregation",
+        "COUNT, SUM and AVG summarize groups of values.",
+        "SELECT AVG(score) FROM students;",
+        "Which function calculates a mean?",
+        [
+          "COUNT",
+          "AVG",
+          "SUM"
+        ],
+        1
+      ],
+      [
+        "Grouping",
+        "GROUP BY creates groups for aggregate calculations.",
+        "SELECT class_id, COUNT(*) FROM students GROUP BY class_id;",
+        "Which clause creates groups?",
+        [
+          "ORDER BY",
+          "WHERE",
+          "GROUP BY"
+        ],
+        2
+      ],
+      [
+        "Joining tables",
+        "An INNER JOIN returns rows matching a join condition.",
+        "SELECT students.name, classes.title\nFROM students INNER JOIN classes\nON students.class_id = classes.id;",
+        "What does INNER JOIN return?",
+        [
+          "Matching records",
+          "All unmatched rows",
+          "Only headings"
+        ],
+        0
+      ],
+      [
+        "Missing values",
+        "NULL represents a missing or unknown value. Use IS NULL to test for it.",
+        "SELECT name FROM students WHERE score IS NULL;",
+        "Which expression tests for missing values?",
+        [
+          "IS NULL",
+          "= NULL",
+          "IS EMPTY"
+        ],
+        0
+      ],
+      [
+        "Common table expressions",
+        "A CTE gives a temporary name to a query result within a single SQL statement.",
+        "WITH passed AS (\n SELECT name FROM students WHERE score>=50\n)\nSELECT * FROM passed;",
+        "Which keyword introduces a CTE?",
+        [
+          "JOIN",
+          "WITH",
+          "ORDER"
+        ],
+        1
+      ],
+      [
+        "Data constraints",
+        "Database constraints protect data consistency. A primary key uniquely identifies a row.",
+        "CREATE TABLE subjects (\n id INTEGER PRIMARY KEY,\n title TEXT NOT NULL\n);",
+        "What uniquely identifies a record?",
+        [
+          "Table title",
+          "Column position",
+          "Primary key"
+        ],
+        2
+      ],
+      [
+        "Beginner: Relational databases",
+        "Relational databases organize records into related tables.",
+        "Create a separate practice database:\n\nCREATE TABLE demo_subjects (\n id INTEGER PRIMARY KEY,\n name VARCHAR(80)\n);\n\nCREATE TABLE demo_students (\n id INTEGER PRIMARY KEY,\n name VARCHAR(80),\n subject_id INTEGER REFERENCES demo_subjects(id),\n marks INTEGER CHECK (marks BETWEEN 0 AND 100)\n);\n\nINSERT INTO demo_subjects VALUES\n(1,'Biology'),(2,'Physics'),(3,'Chemistry');\n\nINSERT INTO demo_students VALUES\n(1,'Anu',1,85),(2,'Ravi',2,72),\n(3,'Meera',1,90),(4,'Dev',2,NULL);\n\nUse only these fictional practice records.",
+        "What does a row represent?",
+        [
+          "A record",
+          "An entire database",
+          "A server"
+        ],
+        0
+      ],
+      [
+        "Beginner: Data types and keys",
+        "INTEGER stores whole numbers. VARCHAR stores text. Primary keys identify rows and foreign keys relate tables.",
+        "Identify both kinds of keys in demo_students.",
+        "Which key links related tables?",
+        [
+          "Display name",
+          "Alias",
+          "Foreign key"
+        ],
+        2
+      ],
+      [
+        "Beginner: Removing duplicate results",
+        "DISTINCT removes duplicates from query results without changing stored records.",
+        "SELECT DISTINCT subject_id FROM demo_students;",
+        "Which keyword removes duplicate results?",
+        [
+          "UPDATE",
+          "DISTINCT",
+          "DELETE"
+        ],
+        1
+      ],
+      [
+        "Beginner: Aliases and calculated columns",
+        "AS names a result column. Calculations in SELECT do not modify stored values.",
+        "SELECT name, marks+5 AS adjusted_marks FROM demo_students;",
+        "Does this SELECT permanently change marks?",
+        [
+          "No",
+          "Yes",
+          "Only for integers"
+        ],
+        0
+      ],
+      [
+        "Beginner: Range and membership filters",
+        "BETWEEN tests an inclusive range. IN checks membership in a list.",
+        "SELECT name FROM demo_students WHERE marks BETWEEN 70 AND 90;",
+        "Does this range include 90?",
+        [
+          "No",
+          "Only with DISTINCT",
+          "Yes"
+        ],
+        2
+      ],
+      [
+        "Beginner: Pattern matching",
+        "LIKE matches patterns. Percent matches zero or more characters; underscore matches one character.",
+        "SELECT name FROM demo_students WHERE name LIKE 'A%';",
+        "Which wildcard matches any number of characters?",
+        [
+          "#",
+          "%",
+          "_"
+        ],
+        1
+      ],
+      [
+        "Beginner: NULL values",
+        "NULL represents missing or unknown information.",
+        "SELECT name FROM demo_students WHERE marks IS NULL;",
+        "How do you test for NULL?",
+        [
+          "IS NULL",
+          "= NULL",
+          "= 0"
+        ],
+        0
+      ],
+      [
+        "Beginner: Compound conditions",
+        "AND requires both conditions. OR requires at least one true condition.",
+        "SELECT name FROM demo_students WHERE subject_id=1 AND marks>=80;",
+        "Which operator requires both conditions?",
+        [
+          "OR",
+          "LIKE",
+          "AND"
+        ],
+        2
+      ],
+      [
+        "Beginner: Sorting results",
+        "ORDER BY controls result order. DESC requests descending order.",
+        "SELECT name, marks FROM demo_students WHERE marks IS NOT NULL ORDER BY marks DESC;",
+        "Which keyword sorts largest values first?",
+        [
+          "DISTINCT",
+          "DESC",
+          "ASC"
+        ],
+        1
+      ],
+      [
+        "Intermediate: Inner joins",
+        "An inner join returns row combinations satisfying its join condition.",
+        "SELECT s.name,d.name FROM demo_students s JOIN demo_subjects d ON s.subject_id=d.id;",
+        "Which rows does an inner join return?",
+        [
+          "Matching rows",
+          "Every unmatched row",
+          "Only NULL rows"
+        ],
+        0
+      ],
+      [
+        "Intermediate: Outer joins",
+        "LEFT JOIN preserves every left-side row, including those without a match.",
+        "SELECT d.name,s.name FROM demo_subjects d LEFT JOIN demo_students s ON d.id=s.subject_id;",
+        "Which join preserves the left table?",
+        [
+          "INNER JOIN",
+          "CROSS JOIN",
+          "LEFT JOIN"
+        ],
+        2
+      ],
+      [
+        "Intermediate: Self joins",
+        "A self join compares rows in the same table using different aliases.",
+        "SELECT a.name,b.name FROM demo_students a JOIN demo_students b ON a.subject_id=b.subject_id AND a.id<b.id;",
+        "What does a self join use?",
+        [
+          "Only one column",
+          "The same table twice",
+          "Two unrelated databases"
+        ],
+        1
+      ],
+      [
+        "Intermediate: Cross joins",
+        "CROSS JOIN forms every possible pair of rows.",
+        "SELECT s.name,d.name FROM demo_students s CROSS JOIN demo_subjects d;",
+        "How many pairs come from four and three rows?",
+        [
+          "12",
+          "7",
+          "4"
+        ],
+        0
+      ],
+      [
+        "Intermediate: Combining query results",
+        "UNION removes duplicates when combining compatible results. UNION ALL retains them.",
+        "SELECT name FROM demo_students UNION SELECT name FROM demo_subjects;",
+        "Which operation retains duplicates?",
+        [
+          "UNION",
+          "DISTINCT",
+          "UNION ALL"
+        ],
+        2
+      ],
+      [
+        "Intermediate: Aggregate functions",
+        "COUNT counts rows or non-NULL expressions. AVG calculates a mean.",
+        "SELECT COUNT(marks),AVG(marks),MAX(marks) FROM demo_students;",
+        "Does COUNT(marks) count NULL marks?",
+        [
+          "Only zero marks",
+          "No",
+          "Yes"
+        ],
+        1
+      ],
+      [
+        "Intermediate: Grouping records",
+        "GROUP BY groups rows for separate aggregate calculations.",
+        "SELECT subject_id,AVG(marks) FROM demo_students GROUP BY subject_id;",
+        "Which clause creates groups?",
+        [
+          "GROUP BY",
+          "ORDER BY",
+          "INSERT"
+        ],
+        0
+      ],
+      [
+        "Intermediate: Filtering grouped results",
+        "WHERE filters rows. HAVING filters groups.",
+        "SELECT subject_id,AVG(marks) FROM demo_students GROUP BY subject_id HAVING AVG(marks)>=80;",
+        "Which clause filters aggregate groups?",
+        [
+          "VALUES",
+          "ORDER BY",
+          "HAVING"
+        ],
+        2
+      ],
+      [
+        "Intermediate: Subqueries",
+        "A subquery is a query nested inside another SQL statement.",
+        "SELECT name FROM demo_students WHERE marks>(SELECT AVG(marks) FROM demo_students);",
+        "What does the inner query calculate?",
+        [
+          "Subject names",
+          "Average marks",
+          "Maximum ID"
+        ],
+        1
+      ],
+      [
+        "Intermediate: EXISTS and correlated queries",
+        "EXISTS is true when its subquery returns at least one row.",
+        "SELECT d.name FROM demo_subjects d WHERE EXISTS (SELECT 1 FROM demo_students s WHERE s.subject_id=d.id);",
+        "When is EXISTS true?",
+        [
+          "When a row is returned",
+          "When no row exists",
+          "Only for NULL"
+        ],
+        0
+      ],
+      [
+        "Intermediate: Inserting records",
+        "INSERT adds records. Specify destination columns explicitly.",
+        "INSERT INTO demo_students (id,name,subject_id,marks) VALUES (5,'Isha',3,88);",
+        "Which statement adds a record?",
+        [
+          "SELECT",
+          "GRANT",
+          "INSERT"
+        ],
+        2
+      ],
+      [
+        "Intermediate: Updating records safely",
+        "UPDATE modifies records. Preview the target rows before modifying fictional practice data.",
+        "SELECT * FROM demo_students WHERE id=1;\nUPDATE demo_students SET marks=87 WHERE id=1;",
+        "What limits the update?",
+        [
+          "ORDER BY",
+          "WHERE",
+          "SET alone"
+        ],
+        1
+      ],
+      [
+        "Intermediate: Deleting records safely",
+        "DELETE removes matching rows. Without WHERE it can remove every row.",
+        "SELECT * FROM demo_students WHERE id=5;\nDELETE FROM demo_students WHERE id=5;",
+        "Which clause selects rows for deletion?",
+        [
+          "WHERE",
+          "GROUP BY",
+          "AS"
+        ],
+        0
+      ],
+      [
+        "Intermediate: Data integrity",
+        "NOT NULL, UNIQUE and CHECK constraints protect data validity.",
+        "Design a constraint that limits marks to 0–100.",
+        "Which constraint enforces a numeric range?",
+        [
+          "JOIN",
+          "ORDER BY",
+          "CHECK"
+        ],
+        2
+      ],
+      [
+        "Advanced: Transaction processing",
+        "Transactions group operations. COMMIT saves changes and ROLLBACK cancels uncommitted changes.",
+        "BEGIN;\nUPDATE demo_students SET marks=95 WHERE id=1;\nROLLBACK;",
+        "Which cancels uncommitted changes?",
+        [
+          "SELECT",
+          "ROLLBACK",
+          "COMMIT"
+        ],
+        1
+      ],
+      [
+        "Advanced: Savepoints and concurrency",
+        "Savepoints support partial rollback. Isolation controls interactions between transactions.",
+        "BEGIN;\nSAVEPOINT before_change;\nUPDATE demo_students SET marks=80 WHERE id=1;\nROLLBACK TO SAVEPOINT before_change;\nCOMMIT;",
+        "What supports partial rollback?",
+        [
+          "SAVEPOINT",
+          "DISTINCT",
+          "VARCHAR"
+        ],
+        0
+      ],
+      [
+        "Advanced: Indexes and performance",
+        "Indexes can improve lookups but require storage and maintenance.",
+        "CREATE INDEX demo_marks_idx ON demo_students(marks);\nEXPLAIN SELECT * FROM demo_students WHERE marks=85;",
+        "What is an index trade-off?",
+        [
+          "Automatic deletion",
+          "Loss of keys",
+          "Additional storage"
+        ],
+        2
+      ],
+      [
+        "Advanced: Database views",
+        "An ordinary view presents results from a stored query definition.",
+        "CREATE VIEW demo_high_marks AS SELECT name,marks FROM demo_students WHERE marks>=80;",
+        "What defines an ordinary view?",
+        [
+          "A physical computer",
+          "A stored query",
+          "A password"
+        ],
+        1
+      ],
+      [
+        "Advanced: Roles and permissions",
+        "Least privilege gives accounts only the access necessary for their responsibilities.",
+        "Design a read-only reporting role for the practice database.",
+        "Which privilege permits reading?",
+        [
+          "SELECT",
+          "DELETE",
+          "UPDATE"
+        ],
+        0
+      ],
+      [
+        "Advanced: Database metadata",
+        "System catalogs describe database objects and their properties.",
+        "SELECT column_name,data_type FROM information_schema.columns WHERE table_name='demo_students';",
+        "What does a catalog describe?",
+        [
+          "Music files",
+          "Screen colors",
+          "Database objects"
+        ],
+        2
+      ],
+      [
+        "Advanced: Procedures and triggers",
+        "Procedures encapsulate operations. Triggers respond to configured database events. Syntax varies by database.",
+        "Design a procedure to record a fictional student's revision result.",
+        "Which object responds to configured events?",
+        [
+          "ORDER BY",
+          "Trigger",
+          "Alias"
+        ],
+        1
+      ],
+      [
+        "Advanced: Application database access",
+        "Database drivers connect applications to databases. Bound parameters safely separate values from query syntax.",
+        "import sqlite3\ndb=sqlite3.connect(':memory:')\ndb.execute('CREATE TABLE books(title TEXT)')\ndb.execute('INSERT INTO books VALUES (?)',('Biology',))\nprint(db.execute('SELECT * FROM books').fetchall())\ndb.close()",
+        "How should supplied values be passed?",
+        [
+          "Bound parameters",
+          "Raw concatenation",
+          "Without validation"
+        ],
+        0
+      ],
+      [
+        "Advanced: Analytics and database architecture",
+        "Warehouses support analysis. Fact tables contain measurable events and dimensions describe categories.",
+        "Capstone: design a fictional study database with students, subjects and sessions. Calculate total study minutes by subject.",
+        "What does a fact table commonly contain?",
+        [
+          "Only passwords",
+          "Interface colors",
+          "Measurable events"
+        ],
+        2
+      ]
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "title": "Cybersecurity Foundations",
+    "lessons": [
+      [
+        "Operating systems",
+        "Operating systems manage hardware, memory, files, processes and user permissions.",
+        "A standard user account has limited privileges.",
+        "What controls file access?",
+        [
+          "Wallpaper",
+          "Permissions",
+          "Screen resolution"
+        ],
+        1
+      ],
+      [
+        "Security principles",
+        "Confidentiality protects privacy. Integrity protects accuracy. Availability keeps services accessible.",
+        "Backups support recovery and availability.",
+        "Which principle protects data from unauthorized changes?",
+        [
+          "Integrity",
+          "Availability",
+          "Confidentiality"
+        ],
+        0
+      ],
+      [
+        "Account security",
+        "Unique passwords and multifactor authentication help protect accounts.",
+        "Never share one-time verification codes.",
+        "What adds an additional verification requirement?",
+        [
+          "Password reuse",
+          "Public passwords",
+          "MFA"
+        ],
+        2
+      ],
+      [
+        "Phishing awareness",
+        "Suspicious messages may impersonate trusted services. Verify requests through independent official channels.",
+        "Open the official service rather than an unexpected link.",
+        "How should you verify a suspicious message?",
+        [
+          "Independently",
+          "By sharing a password",
+          "By forwarding an OTP"
+        ],
+        0
+      ],
+      [
+        "Networks and privacy",
+        "Networks connect devices. Encrypted connections protect information in transit.",
+        "HTTPS protects data in transit when properly configured.",
+        "What helps protect transmitted data?",
+        [
+          "A larger screen",
+          "Encryption",
+          "A shorter filename"
+        ],
+        1
+      ],
+      [
+        "Updates and recovery",
+        "Security updates address known vulnerabilities. Tested backups help recover information.",
+        "Keep a recovery copy of important documents.",
+        "What helps restore deleted files?",
+        [
+          "Disabling updates",
+          "Sharing credentials",
+          "Backups"
+        ],
+        2
+      ],
+      [
+        "Responsible security practice",
+        "Security testing requires explicit authorization. Defensive learning should use approved environments.",
+        "Report suspected security issues responsibly.",
+        "Where is security testing appropriate?",
+        [
+          "Authorized environments",
+          "Any public website",
+          "Other users' accounts"
+        ],
+        0
+      ],
+      [
+        "Least privilege",
+        "Accounts should have only the permissions needed for their legitimate responsibilities.",
+        "A viewer account does not require administrator rights.",
+        "Which approach reduces unnecessary access?",
+        [
+          "Least privilege",
+          "Shared passwords",
+          "Unlimited permissions"
+        ],
+        0
+      ],
+      [
+        "Incident response",
+        "Recognize a suspected security incident, report it through an approved channel and preserve relevant records.",
+        "Report suspicious account activity to the trusted administrator.",
+        "What is a responsible first action?",
+        [
+          "Ignore it",
+          "Report it",
+          "Publish private records"
+        ],
+        1
+      ],
+      [
+        "Data minimization",
+        "Collect and retain only information needed for the stated purpose.",
+        "A study timer does not need a student's contact list.",
+        "What should an app collect?",
+        [
+          "All possible data",
+          "Other users' passwords",
+          "Only necessary data"
+        ],
+        2
+      ],
+      [
+        "Level 1: Ethics and authorization",
+        "Cybersecurity protects people, information and systems. Professional assessments require explicit permission, defined boundaries and responsible handling of information.",
+        "Exercise: Write a security assessment agreement for a fictional school application.",
+        "What must exist before an assessment?",
+        [
+          "Explicit authorization",
+          "A fast computer",
+          "An anonymous account"
+        ],
+        0
+      ],
+      [
+        "Level 1: CIA security triad",
+        "Confidentiality protects information from unauthorized disclosure. Integrity protects information from unauthorized changes. Availability ensures systems remain accessible when needed.",
+        "Exercise: Classify a lost backup, exposed private record and unauthorized grade change.",
+        "Which principle protects records against unauthorized modification?",
+        [
+          "Compression",
+          "Integrity",
+          "Availability"
+        ],
+        1
+      ],
+      [
+        "Level 1: Computer architecture",
+        "The CPU executes instructions, RAM stores temporary working data and persistent storage retains files. Operating systems coordinate access to these resources.",
+        "Exercise: Draw a diagram connecting CPU, RAM, storage and the operating system.",
+        "Which component normally stores temporary working data?",
+        [
+          "Monitor",
+          "Keyboard",
+          "RAM"
+        ],
+        2
+      ],
+      [
+        "Level 1: Threats and vulnerabilities",
+        "A vulnerability is a weakness. A threat is something capable of causing harm. Risk considers the likelihood and consequences of that harm.",
+        "Exercise: Identify the risks of a fictional application with outdated dependencies.",
+        "What is a vulnerability?",
+        [
+          "A security weakness",
+          "A backup",
+          "An encryption key"
+        ],
+        0
+      ],
+      [
+        "Level 2: Linux filesystem",
+        "Linux organizes files in a hierarchical directory structure. User documents, application configuration and system resources occupy different locations.",
+        "Exercise: Draw a directory tree for a fictional Linux computer.",
+        "What does the filesystem root represent?",
+        [
+          "A network address",
+          "The top of the directory hierarchy",
+          "The newest file"
+        ],
+        1
+      ],
+      [
+        "Level 2: Permissions and ownership",
+        "Linux permissions determine who may read, write or execute files. Ownership and group membership help enforce access restrictions.",
+        "Exercise: Inspect permissions of your own study files using ls -l. Identify which users should have access.",
+        "Which permission allows file modification?",
+        [
+          "Read",
+          "Execute",
+          "Write"
+        ],
+        2
+      ],
+      [
+        "Level 2: Networking fundamentals",
+        "IP addresses identify network interfaces. TCP provides reliable ordered delivery, while UDP provides datagram delivery without the same reliability guarantees. DNS translates domain names into network information.",
+        "Exercise: Label a diagram containing a browser, DNS resolver, router and web server.",
+        "Which protocol provides reliable ordered delivery?",
+        [
+          "TCP",
+          "UDP",
+          "DNS"
+        ],
+        0
+      ],
+      [
+        "Level 2: Firewalls and segmentation",
+        "Firewalls apply traffic policies. Network segmentation separates resources into zones to limit unnecessary communication and reduce the impact of security incidents.",
+        "Exercise: Design separate fictional network zones for students, staff and servers.",
+        "Why separate network zones?",
+        [
+          "To increase password reuse",
+          "To restrict unnecessary access",
+          "To remove authentication"
+        ],
+        1
+      ],
+      [
+        "Level 3: Programming for security",
+        "Variables, conditions, functions and loops allow developers to express security rules. Defensive programs should validate inputs and handle unexpected conditions.",
+        "Python example:\ndef valid_score(value):\n    return isinstance(value, int) and 0 <= value <= 100",
+        "What does this function check?",
+        [
+          "Whether a password is correct",
+          "Whether the internet works",
+          "Whether a score is an integer in range"
+        ],
+        2
+      ],
+      [
+        "Level 3: C programming fundamentals",
+        "C gives programmers direct control over data types and memory. Arrays have defined capacities, and accessing outside those boundaries can produce undefined behavior.",
+        "Exercise: Explain why an array containing five elements has valid indices from zero through four.",
+        "What is the final valid index of a five-element C array?",
+        [
+          "4",
+          "5",
+          "6"
+        ],
+        0
+      ],
+      [
+        "Level 3: Memory safety",
+        "Memory safety prevents programs from accessing storage outside valid boundaries or using memory after its lifetime has ended. Bounds checks and memory-safe languages reduce these risks.",
+        "Exercise: Review a fictional array-access function and specify the valid input range before accessing an element.",
+        "What helps prevent out-of-bounds access?",
+        [
+          "Increasing screen resolution",
+          "Bounds checking",
+          "Removing validation"
+        ],
+        1
+      ],
+      [
+        "Level 3: Secure code review",
+        "A security review checks how programs validate data, enforce permissions, handle errors and protect sensitive information. Automated tests complement human review.",
+        "Exercise: Review a fictional registration form for missing validation and unnecessary data collection.",
+        "Which is a useful secure review practice?",
+        [
+          "Store passwords in plain text",
+          "Ignore error handling",
+          "Check authorization and input validation"
+        ],
+        2
+      ],
+      [
+        "Level 4: HTTP and HTTPS",
+        "Browsers and servers exchange HTTP requests and responses. HTTPS uses TLS to protect communication in transit, but does not guarantee that the application itself is free from vulnerabilities.",
+        "Exercise: Identify the roles of a request, response, status code and TLS certificate.",
+        "What does HTTPS primarily protect?",
+        [
+          "Communication in transit",
+          "Every application bug",
+          "All files on a device"
+        ],
+        0
+      ],
+      [
+        "Level 4: Authentication and sessions",
+        "Authentication establishes identity. Sessions maintain an authenticated interaction over time. Secure session handling includes expiration, appropriate cookie protections and invalidation on logout.",
+        "Exercise: Design a login and logout flow for a fictional study application.",
+        "What should happen to a session when a user logs out?",
+        [
+          "It should become an administrator session",
+          "It should be invalidated appropriately",
+          "It should become public"
+        ],
+        1
+      ],
+      [
+        "Level 4: SQL injection prevention",
+        "SQL injection can occur when untrusted input is interpreted as database query structure. Parameterized queries keep supplied data separate from query syntax.",
+        "Python example using sqlite3:\ncursor.execute('SELECT name FROM students WHERE id = ?', (student_id,))",
+        "Which practice separates SQL syntax from supplied values?",
+        [
+          "Concatenating raw input",
+          "Disabling authentication",
+          "Parameterized queries"
+        ],
+        2
+      ],
+      [
+        "Level 4: XSS and access control",
+        "Cross-site scripting involves unsafe interpretation of untrusted content in a browser. Context-appropriate encoding helps prevent it. Server-side authorization separately ensures users can access only permitted resources.",
+        "Exercise: Review a fictional profile page. Identify where safe text rendering and ownership checks are needed.",
+        "Where must important authorization checks occur?",
+        [
+          "On the server",
+          "Only in a hidden browser button",
+          "Only in the page title"
+        ],
+        0
+      ],
+      [
+        "Level 5: Symmetric encryption",
+        "Symmetric encryption uses a shared secret key. Established authenticated encryption methods protect confidentiality while also allowing unauthorized modifications to be detected.",
+        "Exercise: Draw two fictional users sharing encrypted information with an established shared key.",
+        "What is needed for symmetric decryption?",
+        [
+          "The display resolution",
+          "The appropriate secret key",
+          "The file name"
+        ],
+        1
+      ],
+      [
+        "Level 5: Public-key cryptography",
+        "Public-key systems use related public and private keys. They support functions such as digital signatures and key establishment. Private keys must remain protected.",
+        "Exercise: Draw separate public-key and private-key cards and identify which may be distributed.",
+        "Which key must remain secret?",
+        [
+          "Public key",
+          "Both keys must be published",
+          "Private key"
+        ],
+        2
+      ],
+      [
+        "Level 5: Hashing and integrity",
+        "A cryptographic hash creates a fixed-length digest of data. A trusted expected digest can help verify whether a file has changed. Password storage requires specialized salted password-hashing algorithms.",
+        "Exercise: Compare two fictional file checksums and identify whether they match.",
+        "Is ordinary cryptographic hashing reversible encryption?",
+        [
+          "No",
+          "Yes, always",
+          "Only for PDF files"
+        ],
+        0
+      ],
+      [
+        "Level 5: Digital signatures and certificates",
+        "Digital signatures help verify authenticity and integrity. Certificates associate public keys with identities through a trust framework. Certificate validity and trust must be checked.",
+        "Exercise: Identify the subject, issuer and expiry date on a sample certificate diagram.",
+        "What can a valid digital signature help establish?",
+        [
+          "Guaranteed anonymity",
+          "Authenticity and integrity",
+          "Unlimited storage"
+        ],
+        1
+      ],
+      [
+        "Level 6: Malware awareness",
+        "Malware includes harmful software such as ransomware, spyware and trojans. Defenders reduce exposure through trusted software, updates, restricted permissions, monitoring and recoverable backups.",
+        "Exercise: Classify fictional malware incident descriptions and choose suitable protective controls.",
+        "Which control helps recover files after ransomware?",
+        [
+          "Password sharing",
+          "Disabling updates",
+          "Tested isolated backups"
+        ],
+        2
+      ],
+      [
+        "Level 6: Endpoint protection",
+        "Endpoint security combines protective settings, software updates, restricted privileges, monitoring and response capabilities. Multiple independent protections provide defense in depth.",
+        "Exercise: Create an endpoint security checklist for a fictional classroom laptop.",
+        "What does defense in depth mean?",
+        [
+          "Using multiple protective layers",
+          "Relying on one password",
+          "Removing security controls"
+        ],
+        0
+      ],
+      [
+        "Level 6: Security log analysis",
+        "Logs record events that help administrators investigate failures and suspicious activity. Useful records include timestamps, event types and relevant identifiers without exposing secrets.",
+        "Sample fictional events:\n10:00 LOGIN_SUCCESS\n10:04 LOGIN_FAILURE\n10:05 LOGIN_FAILURE\n10:06 ACCOUNT_LOCKED",
+        "Which event indicates the account was locked?",
+        [
+          "10:04 LOGIN_FAILURE",
+          "10:06 ACCOUNT_LOCKED",
+          "10:00 LOGIN_SUCCESS"
+        ],
+        1
+      ],
+      [
+        "Level 6: Incident response",
+        "Incident response involves preparation, detection, containment, investigation, recovery and improvement. Responders preserve relevant evidence and communicate through appropriate channels.",
+        "Exercise: Write a response checklist for a fictional compromised school account.",
+        "What is a purpose of containment?",
+        [
+          "Delete every record",
+          "Publish private information",
+          "Limit further harm"
+        ],
+        2
+      ],
+      [
+        "Level 7: Directory services",
+        "Enterprise directory services organize identities, groups and access policies. Active Directory is one example. Separating administrative and ordinary accounts reduces unnecessary privilege.",
+        "Exercise: Assign fictional teachers, students and administrators to appropriate access groups.",
+        "Which account should normally manage directory-wide settings?",
+        [
+          "Authorized administrator",
+          "Every student",
+          "An anonymous visitor"
+        ],
+        0
+      ],
+      [
+        "Level 7: Cloud security",
+        "Cloud security responsibilities are shared between providers and customers. Customers must configure their applications, identities, permissions and data protection appropriately.",
+        "Exercise: Review a fictional cloud storage bucket and decide which records require private access.",
+        "Should private student records be publicly readable by default?",
+        [
+          "Only at night",
+          "No",
+          "Yes"
+        ],
+        1
+      ],
+      [
+        "Level 7: Zero trust",
+        "Zero trust avoids granting access merely because a user or device is inside a network. Access decisions consider identity, authorization and other relevant security signals.",
+        "Exercise: Design access rules for a fictional school database.",
+        "Does being inside a network automatically establish trust?",
+        [
+          "Yes",
+          "Only on weekends",
+          "No"
+        ],
+        2
+      ],
+      [
+        "Level 7: Vulnerability management",
+        "Vulnerability management identifies weaknesses, assesses their importance, prioritizes remediation and verifies that fixes work. Business impact and exposure matter alongside severity.",
+        "Exercise: Prioritize three fictional findings: exposed private data, an outdated internal component and a cosmetic defect.",
+        "What should happen after remediation?",
+        [
+          "Verify the fix",
+          "Assume it works forever",
+          "Remove all documentation"
+        ],
+        0
+      ],
+      [
+        "Level 8: Security assessment planning",
+        "An assessment begins with written authorization, defined scope, safety boundaries, communication arrangements and criteria for stopping. Findings should lead to practical improvements.",
+        "Exercise: Draft a scope document for a fictional education platform.",
+        "What defines systems permitted for assessment?",
+        [
+          "A random address",
+          "The agreed scope",
+          "The assessor's curiosity"
+        ],
+        1
+      ],
+      [
+        "Level 8: Red, blue and purple teams",
+        "Red teams evaluate organizational defenses through authorized exercises. Blue teams focus on protection, detection and response. Purple-team collaboration helps both sides improve defensive coverage.",
+        "Exercise: Assign detection, remediation and collaborative validation responsibilities to a fictional security team.",
+        "Which team primarily handles defensive monitoring?",
+        [
+          "Marketing team",
+          "Finance team",
+          "Blue team"
+        ],
+        2
+      ],
+      [
+        "Level 8: Professional security reporting",
+        "A useful security report describes the affected component, evidence, potential impact, severity, recommended remediation and verification results. Sensitive data should be minimized.",
+        "Exercise: Write a report about a fictional application granting students access to staff-only information.",
+        "What should accompany a security finding?",
+        [
+          "Evidence and remediation advice",
+          "Personal insults",
+          "Unrelated passwords"
+        ],
+        0
+      ],
+      [
+        "Level 8: Capstone: secure education platform",
+        "Combine authentication, least privilege, secure input handling, private storage, monitoring, backup planning and incident response into a coherent security design.",
+        "Project: Design a security architecture and risk register for a fictional voice-first learning platform. Include student privacy and safe meeting permissions.",
+        "What is the central goal of the capstone?",
+        [
+          "Disable access restrictions",
+          "Protect users through layered security",
+          "Collect unnecessary private data"
+        ],
+        1
+      ]
+    ]
+  }
+]

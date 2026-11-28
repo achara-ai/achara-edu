@@ -1,0 +1,11 @@
+services:
+  achara:
+    build:
+      context: .
+      args:
+        VITE_SUPABASE_URL: "https://ogzuqerqardvnxpkflhv.supabase.co"
+        VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_AfcFZ9MrXnfgAPWfRHt5eg_wFG2yqud"
+        VITE_VAPID_PUBLIC_KEY: ""
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped

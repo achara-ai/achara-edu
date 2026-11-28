@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793664597680,
+      "tag": "0000_reviews_user_roles_music_library",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793842660264,
+      "tag": "0001_meetings_live_presence",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793927864879,
+      "tag": "0002_fix_study_room_join_ambiguity",
+      "breakpoints": true
+    }
+  ]
+}

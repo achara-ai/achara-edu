@@ -1,0 +1,1 @@
+ALTER TABLE public.study_history ADD COLUMN category text DEFAULT null;

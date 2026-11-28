@@ -1,0 +1,8 @@
+{
+  "models": [
+    "heart",
+    "eye",
+    "brain"
+  ],
+  "viewer": "4.1.0"
+}

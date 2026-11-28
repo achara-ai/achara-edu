@@ -1,0 +1,223 @@
+import {gradeQuiz} from "@/lib/quizFeedback";
+
+import {useEffect,useState} from "react";
+import {useAuth} from "@/contexts/AuthContext";
+import {speakLongText,stopSpeaking} from "@/components/voice/VoiceButton";
+import {toast} from "sonner";
+import curriculum from "./advancedCurriculum.json";
+
+type Course={
+  id:string;
+  title:string;
+  lessons:[string,string,string,string,string[],number][];
+};
+
+const courses=curriculum as unknown as Course[];
+
+type Progress={
+  passed:number;
+  reviews:Record<number,string>;
+};
+
+function load(key:string):Progress{
+  try{
+    const data=JSON.parse(localStorage.getItem(key)||"null");
+    return {
+      passed:Math.max(0,Number(data?.passed)||0),
+      reviews:data?.reviews&&typeof data.reviews==="object"
+        ?data.reviews:{}
+    };
+  }catch{return {passed:0,reviews:{}};}
+}
+
+export default function LearningStudio(){
+  const {user}=useAuth();
+  const [selected,setSelected]=useState("python");
+  const course=courses.find(c=>c.id===selected)!;
+
+  return <section className="space-y-4">
+    <h2 className="font-serif text-2xl">Guided learning</h2>
+    <p className="text-sm text-muted-foreground">
+      Learn, practise, assess and revise.
+    </p>
+    <div className="grid sm:grid-cols-3 gap-3">
+      {courses.map(c=>
+        <button key={c.id}
+          onClick={()=>{stopSpeaking();setSelected(c.id)}}
+          className={"glass-card p-4 rounded-2xl text-left "+
+            (selected===c.id?"ring-2 ring-primary":"")}>
+          <strong>{c.title}</strong>
+          <p className="text-xs mt-1">
+            {c.lessons.length} guided lessons
+          </p>
+        </button>
+      )}
+    </div>
+    <Player key={(user?.id||"guest")+selected}
+      course={course} owner={user?.id||"guest"}/>
+  </section>
+}
+
+function Player({course,owner}:{
+  course:Course;owner:string
+}){
+  const key="achara-advanced-course:"+owner+":"+course.id;
+  const [progress,setProgress]=useState(()=>load(key));
+  const passed=Math.min(progress.passed,course.lessons.length);
+
+  const [index,setIndex]=useState(
+    Math.min(passed,course.lessons.length-1)
+  );
+  const [answer,setAnswer]=useState<number|null>(null);
+  const [result,setResult]=useState("");
+  const [busy,setBusy]=useState(false);
+  const [title,explanation,example,question,options,correct]
+    =course.lessons[index];
+
+  useEffect(()=>()=>stopSpeaking(),[]);
+
+  function save(next:Progress){
+    setProgress(next);
+    try{localStorage.setItem(key,JSON.stringify(next))}
+    catch{toast.error("Could not save progress");}
+  }
+
+  function select(next:number){
+    stopSpeaking();
+    setIndex(next);
+    setAnswer(null);
+    setResult("");
+  }
+
+  function assess(){
+    if(answer===null)return;
+
+    const success=gradeQuiz(answer===correct);
+
+    setResult(success
+      ?"Correct. You can continue or revise."
+      :"Not quite. Review the explanation and try again.");
+
+    const date=new Date();
+    date.setDate(date.getDate()+(success?3:1));
+
+    save({
+      passed:success?Math.max(passed,index+1):passed,
+      reviews:{
+        ...progress.reviews,
+        [index]:date.toISOString()
+      }
+    });
+  }
+
+  const due=Object.entries(progress.reviews)
+    .filter(([i,date])=>Number(i)<=passed&&
+      new Date(date).getTime()<=Date.now());
+
+  async function listen(){
+    if(busy){stopSpeaking();setBusy(false);return;}
+
+    setBusy(true);
+    try{
+      await speakLongText(title+". "+explanation,"en-IN");
+    }catch(e){toast.error(String(e))}
+    finally{setBusy(false)}
+  }
+
+  return <article className="glass-card rounded-2xl p-5 space-y-4">
+    <p className="text-sm">
+      {passed} / {course.lessons.length} lessons completed
+    </p>
+
+    <progress className="w-full"
+      value={passed} max={course.lessons.length}/>
+
+    {due.length>0&&
+      <div className="border rounded-xl p-3 space-y-2">
+        <strong>Revision due</strong>
+        {due.map(([i])=>
+          <button className="block text-primary text-sm"
+            key={i} onClick={()=>select(Number(i))}>
+            Review {course.lessons[Number(i)]?.[0]}
+          </button>
+        )}
+      </div>}
+
+    <div className="flex flex-wrap gap-2">
+      
+<details data-achara-lesson-list="true"
+  className="group block w-full basis-full border rounded-xl p-3">
+  <summary className="cursor-pointer font-medium text-sm">
+    Course lessons — expand / collapse
+  </summary>
+  <div className="hidden group-open:flex flex-wrap gap-2 mt-3 max-h-48 overflow-y-auto">
+    {course.lessons.map((item,i)=>
+        <button key={i} disabled={i>passed}
+          onClick={()=>select(i)}
+          className={"border rounded-lg px-3 py-2 "+
+            "disabled:opacity-40 "+(index===i?"ring-2 ring-primary":"")}>
+          {i+1}{i<passed?" ✓":i>passed?" Locked":""}
+        </button>
+      )}
+  </div>
+</details>
+
+    </div>
+
+    <h3 className="text-xl font-semibold">{title}</h3>
+    <p className="leading-relaxed">{explanation}</p>
+
+    <button className="bg-primary text-primary-foreground rounded-xl p-3"
+      onClick={()=>void listen()}>
+      {busy?"Stop narration":"Listen to lesson"}
+    </button>
+
+    <pre className="rounded-xl p-4 bg-muted text-sm overflow-x-auto whitespace-pre-wrap">
+      {example}
+    </pre>
+
+    <button className="border rounded-xl p-3"
+      onClick={()=>window.dispatchEvent(
+        new CustomEvent("achara:copilot-command",{
+          detail:{text:"Teach me "+title+
+            " in the context of "+course.title+
+            ". Explain using my currently selected learning language. "+
+            "Keep code and technical identifiers unchanged. "+
+            "Give another example and check my understanding."}
+        })
+      )}>
+      Ask Copilot to explain further
+    </button>
+
+    <h4 className="font-semibold">{question}</h4>
+
+    {options.map((option,i)=>
+      <button key={i}
+        className={"w-full text-left border rounded-xl p-3 "+
+          (answer===i?"ring-2 ring-primary":"")}
+        onClick={()=>{setAnswer(i);setResult("")}}>
+        {option}
+      </button>
+    )}
+
+    <button disabled={answer===null}
+      className="bg-primary text-primary-foreground p-3 rounded-xl disabled:opacity-40"
+      onClick={assess}>Check answer</button>
+
+    {result&&<p role="status" className="border rounded-xl p-3">
+      {result}
+    </p>}
+
+    {index<passed&&index+1<course.lessons.length&&
+      <button className="block border rounded-xl p-3"
+        onClick={()=>select(index+1)}>
+        Next lesson
+      </button>}
+
+    {passed===course.lessons.length&&
+      <p className="font-semibold">
+        Foundation course completed. Keep revising!
+      </p>}
+  </article>
+}
+

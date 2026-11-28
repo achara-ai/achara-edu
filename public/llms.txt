@@ -1,0 +1,20 @@
+# Āchāra
+
+> A voice-first adaptive automation assistant for mindful learning, focus, and study. Generate AI study materials, manage routines, and achieve deep focus.
+
+Āchāra is a calm, supportive PWA for students. It combines voice-driven AI study generation, focus timers with ambient soundscapes, daily routines, and a multilingual interface (English, Hindi, Kannada, Tamil, Telugu).
+
+## Pages
+
+- [Home](/): Daily quote, quick access to study, focus, and routines.
+- [Sign in](/auth): Email/password or Google sign-in.
+- [About](/about): What Āchāra is and who it's for.
+- [Resources](/resources): Curated educational links and tools.
+- [Install](/install): How to install Āchāra as a home-screen app.
+
+## Optional
+
+- [Study](/study): AI-generated notes, flashcards, mind maps, and diagrams.
+- [Focus](/focus): Pomodoro timer with binaural beats and ambient sounds.
+- [Routines](/routines): Personal task and habit tracking.
+- [Settings](/settings): Voice, language, theme preferences.

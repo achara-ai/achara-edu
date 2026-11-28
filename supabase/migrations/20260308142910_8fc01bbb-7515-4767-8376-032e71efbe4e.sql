@@ -1,0 +1,1 @@
+CREATE POLICY "Users can update own study_history" ON public.study_history FOR UPDATE USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);

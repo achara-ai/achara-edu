@@ -1,0 +1,8 @@
+import {useRef,useState} from 'react';
+import {supabase} from '@/integrations/supabase/client';
+import {useAuth} from '@/contexts/AuthContext';
+export default function ModelRequest({subject}:{subject:string}){
+ const {user}=useAuth();const [name,N]=useState(''),[busy,B]=useState(false),[message,M]=useState(''),[error,E]=useState(false);const pending=useRef(false);
+ async function submit(){const model=name.trim();if(!user||!model||pending.current)return;pending.current=true;B(true);M('');E(false);try{const {error}=await supabase.from('lab_model_requests').insert({user_id:user.id,subject,model_name:model});if(error)throw error;N('');M('Request received by the technical team’s model-request inbox.');}catch(e){console.warn('Model request failed',e);E(true);M('Request not sent. Please try again later or contact Support & Feedback.');}finally{pending.current=false;B(false)}}
+ return <form className="rounded-xl border p-3 space-y-2" onSubmit={e=>{e.preventDefault();void submit()}}><h3 className="text-sm font-medium">Request a model</h3><p className="text-xs text-muted-foreground">Missing a model in {subject}? Suggest it to the technical team.</p><div className="flex flex-wrap gap-2"><input aria-label="Requested model" required maxLength={140} value={name} onChange={e=>{N(e.target.value);M('')}} placeholder="e.g. human lungs" className="flex-1 min-w-[140px] rounded-lg border bg-background px-3 py-2 text-sm"/><button disabled={busy||!user||!name.trim()} className="bg-primary text-primary-foreground rounded-lg px-3 py-2 text-sm disabled:opacity-50">{busy?'Sending…':'Send request'}</button></div>{message&&<p role={error?'alert':'status'} className="text-xs">{message}</p>}</form>
+}

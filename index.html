@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    
+    <title>Āchāra - Voice-First Study Assistant</title>
+    <meta name="description" content="A voice-first adaptive automation assistant for mindful learning, focus, and study. Generate AI study materials, manage routines, and achieve deep focus." />
+    <meta name="author" content="Āchāra" />
+    <meta name="google-site-verification" content="IYda3IMwSflhReeInhOiwV1RIgEIQarCjPnc37i8u9s" />
+    <meta name="keywords" content="study assistant, voice app, focus timer, AI notes, flashcards, pomodoro, learning app, multilingual" />
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#E8B4B8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Āchāra" />
+    <link rel="apple-touch-icon" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Google Fonts - non-blocking with swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" /></noscript>
+
+    <!-- Open Graph (per-route values are set via react-helmet-async) -->
+    <meta property="og:title" content="Āchāra - Voice-First Study Assistant" />
+    <meta property="og:description" content="A voice-first adaptive automation assistant for mindful learning, focus, and study." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://achara-voice-guide.lovable.app/" />
+    <meta property="og:image" content="https://achara-voice-guide.lovable.app/pwa-512x512.png" />
+    <meta property="og:site_name" content="Āchāra" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Āchāra - Voice-First Study Assistant" />
+    <meta name="twitter:description" content="A voice-first adaptive automation assistant for mindful learning and focus." />
+    <meta name="twitter:image" content="https://achara-voice-guide.lovable.app/pwa-512x512.png" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Āchāra",
+        "url": "https://achara-voice-guide.lovable.app/",
+        "description": "A voice-first adaptive automation assistant for mindful learning, focus, and study."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Āchāra",
+        "url": "https://achara-voice-guide.lovable.app/",
+        "logo": "https://achara-voice-guide.lovable.app/pwa-512x512.png"
+      }
+    </script>
+  </head>
+
+  <body>
+    <script>
+      // Prevent flash: apply dark mode before React renders
+      (function(){
+        var saved = localStorage.getItem('achara-dark-mode');
+        var isDark = saved === 'true' || (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) document.documentElement.classList.add('dark');
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+# ACHARA V3.6.1 Advanced Candidate
+
+- PATCHED: Automatic TTS routing
+- PATCHED: Automatic STT routing
+- PATCHED: Copilot request protection
+- PATCHED: Adaptive teacher modes
+- PATCHED: Learning modes and history
+- PATCHED: Summarizer file validation
+- PATCHED: Visible file-drop feedback
+- PATCHED: Guided courses connected
+- PATCHED: Circuit workspace connected
+- PATCHED: Simulation shortcut
+- PATCHED: Local labelled circulation diagram
+- PATCHED: Correct SVG download extension
+- Original ZIP preserved.
+- Original working application preserved.
+- Courses contain 21 original foundation lessons.
+- Course progress and revision dates stored locally.
+- Circuit simulator uses deterministic DC nodal analysis.
+- Heart image is a circulation schematic, not anatomy.
+- Existing Gita lessons preserved.
+- Full Gita corpus: pending verified source integration.
+- Full anatomical diagram library: pending.
+- Continuous hands-free STS: pending.
+- 3D component editor: pending.
+- Advanced coding courses: pending.
+- Provider usage limits and persistent cache: pending.
+- Docker and TypeScript runtime tests: pending.
+- MISSING: public/courses/gita/videos/intro-en.mp4
+- MISSING: public/courses/gita/videos/intro-hi.mp4

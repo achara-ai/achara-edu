@@ -1,0 +1,24 @@
+project_id = "ogzuqerqardvnxpkflhv"
+
+[functions.generate-study-content]
+verify_jwt = false
+
+[functions.livekit-token]
+verify_jwt = true
+
+[functions.analyze-meeting]
+verify_jwt = true
+
+# JWT checked inside copilot-chat using auth.getUser(). The gateway is disabled
+# to support modern Supabase publishable keys. Never remove the in-function check.
+[functions.copilot-chat]
+verify_jwt = false
+
+# Modern publishable-key projects: each function validates the user internally.
+[functions.achara-tts]
+verify_jwt = false
+[functions.meeting-host-action]
+verify_jwt = false
+# Invoked by an authenticated scheduler only; requires REMINDER_CRON_SECRET.
+[functions.dispatch-task-reminders]
+verify_jwt = false

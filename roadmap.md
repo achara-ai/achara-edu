@@ -1,0 +1,15 @@
+- [ ] Prepare native Android/iOS apps and Android floating timer; physical-device and Play Store checks require external device/account
+- [ ] Add the user's eight licensed study-audio files to the music picker when they are provided; verify playback and offline saving
+- [ ] Connect the user's own backend before building or releasing Android; project remains attached to Lovable Cloud
+- [x] Change custom focus duration to hours for longer study sessions
+- [x] Persist week-keyed targets and adjust next week's goal after saved completed sessions
+- [x] Keep the focus timer running while navigating between app pages; stop only from timer controls
+- [x] Make the in-app timer bubble smaller, movable, and put pause/resume inside it
+- [x] Publish and verify live study rooms and participant counts
+- [ ] Update summarizer button eligibility and label
+- [ ] Add per-file processing statuses, progress, and clear errors
+- [ ] Highlight important keywords inside Easy Explanation
+- [ ] Add summary text and PDF download actions
+- [ ] Detect note language automatically for image/PDF summarization
+- [ ] Deploy and verify the summarizer function
+- [ ] Plan and build a student profile page for every account

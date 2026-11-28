@@ -1,0 +1,45 @@
+import { Link, useLocation } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import logo from '@/assets/new-logo.png';
+
+const email = 'achara.support@gmail.com';
+const privacy = [
+  ['Who we are', 'Āchāra is a voice-first educational application developed by Mitra Technologies. Questions about your information can be sent to our support email.'],
+  ['Google sign-in and guest access', 'When you sign in with Google, our authentication service receives account information such as your Google account identifier, name, email address and profile image, as made available by Google. We use this information to authenticate you, identify your account and connect your learning progress to it. Guest access creates an anonymous account identifier instead.'],
+  ['Study information', 'We process the content you choose to provide, including study questions, notes, uploaded materials, routine tasks, focus-session records, preferences and other information submitted through learning features. Some records are saved to your account or on your device to support continuity and personalization.'],
+  ['Microphone, camera and meetings', 'When you use voice features, your microphone audio may be sent to speech-recognition services and converted to text. Text may be sent to AI or speech-synthesis services to generate responses and narration. Camera or file inputs are processed when you choose to submit them. Meeting audio, video and chat may be transmitted to participants and meeting infrastructure when you enable those features; content submitted for meeting analysis may also be processed by AI services. You can control browser permissions in your device or browser settings.'],
+  ['Service providers and sharing', 'Our application uses Supabase for authentication and backend services, Google for sign-in, and third-party AI, speech and meeting services to provide requested features. Depending on the feature, relevant prompts, uploaded content, speech or meeting data may be transmitted to these providers. Public meeting information and content you share with other participants may be visible to them. Do not submit confidential information or information about others without permission.'],
+  ['Google user data', 'Google account information is used for sign-in, account management and account-linked functionality. Our use and transfer of information received from Google APIs must comply with the Google API Services User Data Policy, including its Limited Use requirements where applicable. Google sign-in does not by itself give Āchāra access to your Gmail or Google Drive contents.'],
+  ['Storage, retention and deletion', 'Account-linked records may be stored in our backend and some preferences or learning material may be stored in your browser. To request access, correction or deletion of your account and associated data, contact our support email. We may need to verify your identity before acting on a request. Retention and deletion of provider-side data are also subject to the relevant service arrangements and applicable obligations.'],
+  ['Student privacy', 'Āchāra is designed for learning. Students should avoid sharing unnecessary personal information. Where parental or guardian permission is required, it must be obtained before use. Parents or guardians may contact us about a student’s personal information.'],
+  ['Security and choices', 'Use a trusted device and protect access to your Google account. You can sign out, revoke Google access through your Google account settings, and manage microphone and camera permissions through your browser. Revoking access does not automatically delete previously stored account information.'],
+  ['Changes and contact', 'We may update this notice as our features and data practices change. For privacy questions, complaints or requests, contact the support email below.'],
+] as const;
+const terms = [
+  ['About the service', 'Āchāra is an educational study companion offering voice interaction, AI-assisted learning, focus tools, routines, interactive laboratory models and collaborative features. These terms describe responsible use of the service.'],
+  ['Accounts and guest access', 'Use your own account and keep access secure. Guest access is temporary, may be limited or withdrawn, and guest progress may not be recoverable. Where applicable, students must obtain any required parent or guardian permission before using the service.'],
+  ['Responsible use', 'Respect other users. Do not harass others, upload unlawful or harmful material, impersonate anyone, attempt unauthorized access, abuse service limits or interfere with the operation of the application. Only upload and share content you have permission to use.'],
+  ['AI and educational content', 'AI-generated explanations, notes and answers may contain mistakes. Laboratory models may be simplified representations and are intended for education. Verify important information with reliable learning materials and qualified teachers. Āchāra is not a substitute for professional medical, legal or other regulated advice.'],
+  ['Your content and intellectual property', 'You retain any rights you hold in content you submit. You permit processing of that content as needed to provide the features you request. Āchāra branding and application materials are protected by their respective rights; third-party assets remain subject to their own licenses. Do not redistribute content without the necessary permission.'],
+  ['Service availability', 'Features may change, be temporarily unavailable or depend on third-party services and usage limits. We may restrict access where necessary to address misuse, safety or security concerns. No particular educational result is guaranteed.'],
+  ['Privacy and contact', 'Read our Privacy Policy for information about data handling. If you have questions about these terms or the service, contact our support email. Nothing in these terms removes rights that cannot lawfully be excluded.'],
+] as const;
+export default function PublicInfoPage(){
+  const {pathname}=useLocation();
+  const mode=pathname==='/privacy'?'privacy':pathname==='/terms'?'terms':'home';
+  const title=mode==='privacy'?'Privacy Policy':mode==='terms'?'Terms of Service':'Āchāra — Voice-First Study Companion';
+  const sections=mode==='privacy'?privacy:terms;
+  return <main className="min-h-screen bg-background text-foreground px-4 py-8 sm:px-8" data-public-info="1">
+    <Helmet><title>{title}</title><meta name="description" content={mode==='home'?'Āchāra helps students learn, focus and organize their studies through voice-first tools.':title+' for Āchāra'}/></Helmet>
+    <div className="max-w-3xl mx-auto space-y-6">
+      <header className="rounded-3xl border border-primary/20 bg-gradient-to-br from-purple-950/40 via-pink-950/20 to-teal-950/30 p-6 sm:p-10 text-center">
+        <img src={logo} alt="Āchāra lotus logo" className="w-20 h-20 object-contain mx-auto mb-4"/>
+        <p className="text-sm text-primary tracking-widest">ĀCHĀRA · MITRA TECHNOLOGIES</p>
+        <h1 className="font-serif text-3xl sm:text-4xl mt-3">{title}</h1>
+        <p className="text-muted-foreground mt-3">{mode==='home'?'Learn deeply. Build better habits.':'Last updated: 28 November 2026'}</p>
+      </header>
+      {mode==='home'?<section className="glass-card rounded-2xl p-6 space-y-4"><h2 className="font-serif text-2xl">Your learning space, reimagined</h2><p>Āchāra helps students ask questions by voice or text, create study materials, explore interactive science models, build routines, manage focus sessions and learn in their preferred language.</p><p>Google sign-in connects your account to your learning progress. You can read about our data practices and service terms before signing in.</p><Link to="/auth" className="inline-flex rounded-xl bg-primary text-primary-foreground px-5 py-3 font-medium">Get started</Link></section>:<article className="glass-card rounded-2xl p-5 sm:p-8 space-y-6">{sections.map(([heading,body])=><section key={heading} className="space-y-2"><h2 className="font-serif text-xl">{heading}</h2><p className="text-sm sm:text-base leading-relaxed text-muted-foreground">{body}</p>{heading==='Google user data'&&<a className="text-sm text-primary underline" href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer">Google API Services User Data Policy</a>}</section>)}</article>}
+      <footer className="border-t pt-5 text-center space-y-3 text-sm"><nav aria-label="Public information" className="flex flex-wrap justify-center gap-x-5 gap-y-2"><Link to="/welcome" className="text-primary underline">About Āchāra</Link><Link to="/privacy" className="text-primary underline">Privacy Policy</Link><Link to="/terms" className="text-primary underline">Terms of Service</Link><Link to="/auth" className="text-primary underline">Sign in</Link></nav><p>Contact: <a href={`mailto:${email}`} className="underline">{email}</a></p><p className="text-xs text-muted-foreground">Āchāra · Mitra Technologies</p></footer>
+    </div>
+  </main>;
+}

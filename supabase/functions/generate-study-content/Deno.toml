@@ -1,0 +1,25 @@
+[workspace]
+name = "generate-study-content"
+version = "0.1.0"
+
+[env]
+LOVABLE_API_KEY = ""
+
+# Allow reading/writing of secrets at runtime (edge runtime)
+[runtime]
+memory_limit = "512MiB"
+allow_net = [
+  "ai.gateway.lovable.dev:443",
+  "deno.land:443",
+  "esm.sh:443"
+]
+
+# Edge Functions settings
+[functions.generate-study-content]
+path = "."
+local_port = 8080
+enable_global": false
+
+# Enable secrets for accessing Lovable API
+[secrets]
+LOVABLE_API_KEY = "env:LOVABLE_API_KEY"
