@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
-const origins = new Set(["http://localhost:8080", "http://127.0.0.1:8080", "https://achara-edu.netlify.app"]);
+const origins = new Set(["http://localhost:8080", "http://127.0.0.1:8080", "http://localhost:8081", "http://127.0.0.1:8081", "https://achara-edu.netlify.app"]);
 const headers = (origin: string | null) => ({
   "Access-Control-Allow-Origin": origin && origins.has(origin) ? origin : "https://achara-edu.netlify.app",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
@@ -30,14 +30,14 @@ serve(async (req) => {
     const history = (Array.isArray(body.history) ? body.history : [])
       .slice(-12)
       .filter((x: unknown): x is {role:string;text:string} => typeof x === "object" && x !== null && ["user","assistant"].includes(String((x as {role?:string}).role)) && typeof (x as {text?:unknown}).text === "string")
-      .filter(x => !isError(x.text) && x.text.length > 0)
+      .filter((x: {role: string; text: string}) => !isError(x.text) && x.text.length > 0)
       .slice(-6)
-      .map(x => ({role:x.role === "assistant" ? "model" : "user",parts:[{text:x.text.slice(0,1000)}]}));
+      .map((x: {role: string; text: string}) => ({role:x.role === "assistant" ? "model" : "user",parts:[{text:x.text.slice(0,1000)}]}));
     const lang = typeof body.language === "string" ? body.language.slice(0,16) : "en";
     const style = ["short","balanced","detailed"].includes(body.style) ? body.style : "balanced";
     const key = Deno.env.get("GEMINI_API_KEY");
     if (!key) return output({error:"GEMINI_API_KEY is not configured"},503,h);
-    const displayLanguage: Record<string,string> = {en:'English',hi:'Hindi',kn:'Kannada',ta:'Tamil',te:'Telugu',ml:'Malayalam',mr:'Marathi',bn:'Bengali',hinglish:'Hinglish (Hindi-English mix in Latin letters)'};
+    const displayLanguage: Record<string,string> = {en:'English',hi:'Hindi',kn:'Kannada',ta:'Tamil',te:'Telugu',ml:'Malayalam',mr:'Marathi',bn:'Bengali',gu:'Gujarati (ગુજરાતી)',pa:'Punjabi (ਪੰਜਾਬੀ, Gurmukhi script)',or:'Odia (ଓଡ଼ିଆ)',hinglish:'Hinglish (Hindi-English mix in Latin letters)'};
     const chosenLanguage = displayLanguage[lang] || 'English';
     
     const evidence=body.libraryEvidence;

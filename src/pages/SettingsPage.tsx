@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import {enablePushNotifications, disablePushNotifications} from "@/lib/pushNotifications";
 import TimerOverlay, {overlaySupported} from "@/lib/timerOverlay";
 import { playSound } from "@/lib/soundEffects";
-import { getLanguageLocale } from "@/lib/indianLanguages";
+import { getLanguageLocale, INDIAN_LANGUAGES } from "@/lib/indianLanguages";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import SEO from "@/components/SEO";
@@ -154,15 +154,8 @@ const SettingsPage = () => {
     const { speak, stopSpeaking } = await import("@/components/voice/VoiceButton");
     stopSpeaking();
     const lang = localStorage.getItem("achara-language") || "en";
-    const previews: Record<string, string> = {
-      hinglish: "Namaste! Main aapka study companion hoon. Aaj kya padhna hai?",
-      en: "Hello! I am your study companion.", hi: "नमस्ते! मैं आपका अध्ययन सहायक हूँ।",
-      kn: "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಅಧ್ಯಯನ ಸಹಾಯಕ.", ta: "வணக்கம்! நான் உங்கள் படிப்பு உதவியாளர்.",
-      te: "నమస్కారం! నేను మీ చదువు సహాయకుడిని.", ml: "നമസ്കാരം! ഞാൻ നിങ്ങളുടെ പഠന സഹായി ആണ്.",
-      mr: "नमस्कार! मी तुमचा अभ्यास सहाय्यक आहे.", bn: "নমস্কার! আমি আপনার পড়াশোনার সহায়ক।",
-    };
     try {
-      await speak(previews[lang] || previews.en, getLanguageLocale(lang));
+      await speak(INDIAN_LANGUAGES.find(l => l.code === lang)?.greeting || INDIAN_LANGUAGES[0].greeting, getLanguageLocale(lang));
     } catch (err) {
       toast({ title: "Voice unavailable", description: err instanceof Error ? err.message : "The selected voice could not be played.", variant: "destructive" });
     } finally { setVoicePreviewing(false); }

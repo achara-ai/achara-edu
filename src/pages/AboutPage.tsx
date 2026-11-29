@@ -1,3 +1,4 @@
+import { INDIAN_LANGUAGES } from "@/lib/indianLanguages";
 import { Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import lotusIcon from "@/assets/new-logo.png";
@@ -10,7 +11,7 @@ const features = [
   { icon: Sparkles, title: "Voice-First Design", description: "Speak naturally to create tasks, generate notes, ask questions and control the app without typing.", tone: "rose" },
   { icon: Target, title: "Deep Focus Mode", description: "Make time for focused learning with a customizable Pomodoro timer, guided focus sessions and study music.", tone: "violet" },
   { icon: Heart, title: "Mindful Learning", description: "Understand concepts at your own pace with AI-generated notes, flashcards, mind maps and interactive 3D laboratory models.", tone: "teal" },
-  { icon: Users, title: "Multilingual Support", description: "Study in English, Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali or Hinglish — your voice, your language.", tone: "gold" },
+  { icon: Users, title: "Multilingual Support", description: `Choose from ${INDIAN_LANGUAGES.length} language options: ${INDIAN_LANGUAGES.map(l => l.name).join(", ")}. Voice availability depends on the speech provider.`, tone: "gold" },
 ] as const;
 
 export default function AboutPage() {

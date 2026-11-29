@@ -3,6 +3,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const origins = new Set([
   "http://localhost:8080",
   "http://127.0.0.1:8080",
+  "http://localhost:8081",
+  "http://127.0.0.1:8081",
   "https://achara-edu.netlify.app",
   ...(Deno.env.get("APP_ORIGIN") || "")
     .split(",").map(x=>x.trim()).filter(Boolean)
@@ -15,7 +17,7 @@ class VoiceError extends Error {
 }
 
 export const languages = new Set([
-  "en","hi","kn","ta","te","ml","mr","bn","hinglish"
+  "en","hi","kn","ta","te","ml","mr","bn","gu","pa","or","hinglish"
 ]);
 
 export async function sarvam(

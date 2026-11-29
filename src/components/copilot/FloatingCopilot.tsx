@@ -1,4 +1,6 @@
+import CopilotMessageText from "./CopilotMessageText";
 import {parseMusicCommand} from "@/lib/musicCommands";
+import {resolveRegionalCommand,regionalCommandFeedback} from "@/lib/regionalVoiceCommands";
 import {biologyNames,physicsNames} from "@/components/study/labModels";
 import {computerNames} from "@/components/study/labComputer";
 import LibraryScope from "./LibraryScope";
@@ -31,7 +33,7 @@ const getPageContext = (path:string):string => {
   } catch{return "Study page is open, but its study content is unavailable.";}
 };
 
-const MessageText=({text}:{text:string})=><div className="space-y-1 break-words">{text.split('\n').map((line,i)=><p key={i} className="min-h-[1rem]">{line.split(/(\*\*[^*]+\*\*)/g).map((part,j)=>part.startsWith('**')&&part.endsWith('**')?<strong key={j}>{part.slice(2,-2)}</strong>:<span key={j}>{part}</span>)}</p>)}</div>;
+const MessageText = CopilotMessageText;
 
 export default function FloatingCopilot(){
   const {user}=useAuth();
@@ -100,13 +102,16 @@ useEffect(()=>{
   async function handleRequest(text:string,spoken=false){
     const query=text.trim();if(!query)return;
     setDraft("");setMessages(m=>[...m,{role:"user",text:query}]);
-    const q=query.toLowerCase();setTeaching(/explain|teach|learn|understand/.test(q));setFeedback("");
+    const regional=resolveRegionalCommand(query);
+    if(regional?.path){navigate(regional.path);respond(regional.feedback,spoken);return;}
+    const command=regional?.command || query;
+    const q=command.toLowerCase();setTeaching(/explain|teach|learn|understand/.test(q));setFeedback("");
     // Music commands are resolved locally before timer/AI intents (e.g. Play Deep Focus).
-    const music=parseMusicCommand(query,!!audio.currentId);
+    const music=parseMusicCommand(command,!!audio.currentId);
     if(music){
       const current=audio.tracks.find(t=>t.id===audio.currentId);
-      if(music.kind==="pause"){audio.pauseMusic();respond(current?"Music paused.":"No track is selected.",spoken);return;}
-      if(music.kind==="resume"){const ok=await audio.resumeMusic();respond(ok?"Music will resume.":"Could not resume music. Select an available track first.",spoken);return;}
+      if(music.kind==="pause"){audio.pauseMusic();respond(regionalCommandFeedback(regional,current?"Music paused.":"No track is selected."),spoken);return;}
+      if(music.kind==="resume"){const ok=await audio.resumeMusic();respond(regionalCommandFeedback(regional,ok?"Music will resume.":"Could not resume music. Select an available track first."),spoken);return;}
       if(music.kind==="next"||music.kind==="previous"){
         const track=await (music.kind==="next"?audio.nextTrack():audio.previousTrack());
         respond(track?`Selected ${track.title}.`:"Could not switch tracks. Check the music library.",spoken);return;
@@ -143,8 +148,8 @@ useEffect(()=>{
     const durationMatch = q.match(/(\d{1,3})\s*(?:minutes?|mins?)\b/i);
     if(timerIntent && /\b(start|begin|set|launch|run|create|pause|stop|resume|continue)\b/i.test(q)){
       const pause=/\b(pause|stop)\b/.test(q), resume=/\b(resume|continue)\b/.test(q);
-      if(pause){timer.pauseTimer();respond('Focus timer paused.',spoken);return;}
-      if(resume){timer.resumeTimer();respond('Focus timer resumed.',spoken);return;}
+      if(pause){timer.pauseTimer();respond(regionalCommandFeedback(regional,'Focus timer paused.'),spoken);return;}
+      if(resume){timer.resumeTimer();respond(regionalCommandFeedback(regional,'Focus timer resumed.'),spoken);return;}
       const custom=/custom/.test(q);
       if(custom&&!durationMatch&&timer.config.presetName!=="Custom"){respond("How many minutes should the new custom session last?",spoken);return;}
       const duration=durationMatch?Math.max(1,Math.min(180,Number(durationMatch[1]))):custom?timer.config.focusDuration:/deep study/.test(q)?60:25;
@@ -152,7 +157,7 @@ useEffect(()=>{
         respond('Current focus session is unchanged.',spoken);return;
       }
       timer.startFreshSession({focusDuration:duration,breakDuration:5,cycles:1,presetName:durationMatch||custom?'Custom':/deep study/.test(q)?'Deep Study':'Pomodoro'});
-      respond(`A new ${duration}-minute focus session has started.`,spoken);return;
+      respond(regionalCommandFeedback(regional,`A new ${duration}-minute focus session has started.`),spoken);return;
     }
     if(/how (many|much).*hours.*stud|how long.*studied|study time today/.test(q)&&user){
       const today=new Date();today.setHours(0,0,0,0);

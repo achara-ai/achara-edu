@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import {resolveRegionalCommand} from "@/lib/regionalVoiceCommands";
 import { useToast } from "@/hooks/use-toast";
 
 interface VoiceCommandResult {
@@ -128,6 +129,9 @@ const COMMAND_PATTERNS: Array<{
 ];
 
 export function processVoiceCommand(text: string): VoiceCommandResult {
+  const regional=resolveRegionalCommand(text);
+  if(regional?.path)return {action:"navigate",path:regional.path,feedback:regional.feedback};
+  if(regional)return {action:"unknown",feedback:"Use the AI Copilot for timer and music controls."};
   const normalized = text.trim();
 
   for (const { patterns, action } of COMMAND_PATTERNS) {

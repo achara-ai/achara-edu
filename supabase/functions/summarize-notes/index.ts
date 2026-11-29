@@ -6,7 +6,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const LANG_NAMES = ["English", "Hindi", "Kannada", "Tamil", "Telugu", "Malayalam", "Marathi", "Bengali", "Hinglish"] as const;
+const LANG_NAMES = ["English", "Hindi", "Kannada", "Tamil", "Telugu", "Malayalam", "Marathi", "Bengali", "Gujarati", "Punjabi", "Odia", "Hinglish"] as const;
 
 const MAX_TOTAL_BYTES = 18 * 1024 * 1024; // ~18MB of base64 payload
 const MAX_TEXT_CHARS = 60000;
@@ -121,7 +121,7 @@ serve(async (req) => {
     if (!key) throw new Error("GEMINI_API_KEY is not configured");
 
     const outputLanguageCode = String(body.language || 'en');
-    const languageNames:Record<string,string> = {en:'English',hi:'Hindi (हिन्दी)',kn:'Kannada (ಕನ್ನಡ)',ta:'Tamil (தமிழ்)',te:'Telugu (తెలుగు)',ml:'Malayalam (മലയാളം)',mr:'Marathi (मराठी)',bn:'Bengali (বাংলা)',hinglish:'Hinglish'};
+    const languageNames:Record<string,string> = {en:'English',hi:'Hindi (हिन्दी)',kn:'Kannada (ಕನ್ನಡ)',ta:'Tamil (தமிழ்)',te:'Telugu (తెలుగు)',ml:'Malayalam (മലയാളം)',mr:'Marathi (मराठी)',bn:'Bengali (বাংলা)',gu:'Gujarati (ગુજરાતી)',pa:'Punjabi (ਪੰਜਾਬੀ)',or:'Odia (ଓଡ଼ିଆ)',hinglish:'Hinglish'};
     const requestedLanguage = languageNames[outputLanguageCode] || 'English';
     const preferredDepth = ["short", "balanced", "detailed"].includes(String(body.preferredDepth)) ? String(body.preferredDepth) : "balanced";
     const lengthInstruction = preferredDepth === "short" ? "Keep this summary brief: 3–5 key points, minimal explanation, around 120–200 words." : preferredDepth === "detailed" ? "Provide a full but well-organized explanation of all important ideas, with examples where relevant." : "Use a balanced amount of detail, around 200–500 words for ordinary material, scaling with source complexity and without filler.";

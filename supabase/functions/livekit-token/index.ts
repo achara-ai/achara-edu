@@ -6,7 +6,7 @@ import { AccessToken, TrackSource } from "npm:livekit-server-sdk@2";
 // APP_ORIGIN may be a comma-separated list of additional trusted origins.
 const allowedOrigins = new Set([
   "http://localhost:8080",
-  "http://127.0.0.1:8080",
+  "http://127.0.0.1:8080", "http://localhost:8081", "http://127.0.0.1:8081",
   "https://achara-edu.netlify.app",
   ...(Deno.env.get("APP_ORIGIN") ?? "")
     .split(",")

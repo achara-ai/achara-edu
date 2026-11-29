@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap");
 /* Google Fonts loaded via index.html with media="print" trick for non-blocking */
 
@@ -261,7 +262,7 @@
 }
 
 /* Full Unicode fallbacks for the selected Indic scripts (including Telugu). */
-html, body { font-family: Inter, system-ui, "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif; }
+html, body { font-family: Inter, system-ui, "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Malayalam", "Noto Sans Bengali", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", sans-serif; }
 [lang="te"] { font-family: "Noto Sans Telugu", "Nirmala UI", sans-serif; }
 @media (prefers-reduced-motion: reduce) { .achara-streak-flame { animation: none !important; } }
 @keyframes achara-flicker { 0%,100% {transform:scale(1) rotate(-2deg)} 50% {transform:scale(1.1) rotate(3deg)} }
@@ -271,3 +272,8 @@ html, body { font-family: Inter, system-ui, "Noto Sans Telugu", "Noto Sans Kanna
 [lang="te"], [lang="te"] * { font-family: "Noto Sans Telugu", "Nirmala UI", sans-serif; }
 
 .copilot-reactive{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}.copilot-reactive img{width:100%;height:100%;object-fit:contain;animation:copilot-breathe 3s ease-in-out infinite}.copilot-reactive.thinking img{animation:copilot-breathe 1.4s ease-in-out infinite}.copilot-reactive.success img{animation:copilot-breathe .55s ease-in-out 3}.copilot-wave{position:absolute;bottom:7%;left:34%;right:34%;height:12%;display:flex;gap:3px;align-items:center;justify-content:center}.copilot-wave i{height:100%;width:3px;border-radius:9px;background:#f5c2ff;animation:copilot-wave .7s alternate infinite}.copilot-wave i:nth-child(2){animation-delay:.18s}.copilot-wave i:nth-child(3){animation-delay:.35s}@keyframes copilot-wave{from{transform:scaleY(.3)}to{transform:scaleY(1)}}@keyframes copilot-breathe{50%{transform:scale(.94)}}@media(prefers-reduced-motion:reduce){.copilot-reactive img,.copilot-wave i{animation:none}}
+
+/* ACHARA_LANGUAGE_FONTS_12 */
+[lang="gu"] { font-family: "Noto Sans Gujarati", "Nirmala UI", sans-serif; }
+[lang="pa"] { font-family: "Noto Sans Gurmukhi", "Nirmala UI", sans-serif; }
+[lang="or"] { font-family: "Noto Sans Oriya", "Nirmala UI", sans-serif; }

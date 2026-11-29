@@ -1,4 +1,5 @@
 import {normalizeSpeechText,resolveSpeechLanguage} from "@/lib/normalizeSpeech";
+import {regionalVoiceExamples} from "@/lib/regionalVoiceCommands";
 import { functionError, speechMode } from "@/lib/speechPreferences";
 import {
   beginVoiceRecording,getRecordingState,
@@ -614,8 +615,8 @@ const VoiceButton = ({
                 <X className="w-4 h-4 text-muted-foreground" />
               </motion.button>
             </div>
-            <div className="space-y-2.5">
-              {VOICE_COMMANDS.map((cmd, i) => (
+            <div className="space-y-2.5 max-h-72 overflow-y-auto">
+              {[...regionalVoiceExamples(localStorage.getItem("achara-language") || language), ...VOICE_COMMANDS].map((cmd, i) => (
                 <motion.div
                   key={cmd.command}
                   initial={{ opacity: 0, x: -10 }}
@@ -623,7 +624,7 @@ const VoiceButton = ({
                   transition={{ delay: i * 0.04 }}
                   className="flex items-start gap-3"
                 >
-                  <span className="text-xs font-mono bg-primary/10 text-primary px-2 py-1 rounded-lg whitespace-nowrap shrink-0">
+                  <span className="text-xs font-mono bg-primary/10 text-primary px-2 py-1 rounded-lg whitespace-normal break-words min-w-0">
                     "{cmd.command}"
                   </span>
                   <span className="text-xs text-muted-foreground pt-0.5">{cmd.description}</span>

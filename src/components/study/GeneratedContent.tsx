@@ -1,3 +1,4 @@
+import { getLanguageLocale } from "@/lib/indianLanguages";
 
 import { motion } from "framer-motion";
 import { Copy, Volume2, Check, Download, Image, Square, Loader2, FileText, Pause, Play } from "lucide-react";
@@ -164,7 +165,6 @@ const GeneratedContent = ({ content, type, imageUrl }: GeneratedContentProps) =>
     return () => { window.removeEventListener("achara:speech-state", onPlayback); stopSpeaking(); };
   }, []);
 
-  const langCodes: Record<string, string> = {en:"en-IN",hi:"hi-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN",ml:"ml-IN",mr:"mr-IN",bn:"bn-IN",hinglish:"hi-IN"};
 
   const handleCopy = async () => {
     try {
@@ -196,7 +196,7 @@ const GeneratedContent = ({ content, type, imageUrl }: GeneratedContentProps) =>
       .trim();
     if (!textToRead) { toast({ title: "No readable content" }); return; }
     try {
-      await speakLongText(textToRead, langCodes[localStorage.getItem("achara-language") || language] || "en-IN");
+      await speakLongText(textToRead, getLanguageLocale(localStorage.getItem("achara-language") || language));
     } catch (e) {
       toast({ title: "Could not read aloud", description: e instanceof Error ? e.message : "Check your ElevenLabs connection and credits", variant: "destructive" });
     }

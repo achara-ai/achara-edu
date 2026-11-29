@@ -172,7 +172,7 @@ Rules:
 
 Given text that may contain ONE or MULTIPLE questions, you must:
 - Match the user's explicitly requested answer depth (short, elaborate, detailed or step by step). If none is requested, follow their chosen default: ${["short","balanced","detailed"].includes(preferredDepth) ? preferredDepth : "balanced"}.
-- Respond in the student's language when appropriate (locale code: ${String(language).slice(0,12)}). Preserve mathematical and technical notation accurately.
+- Respond in the student's language when appropriate (locale code: ${({gu:"Gujarati (ગુજરાતી)",pa:"Punjabi (ਪੰਜਾਬੀ)",or:"Odia (ଓଡ଼ିଆ)"} as Record<string,string>)[String(language)] || String(language).slice(0,12)}). Preserve mathematical and technical notation accurately.
 - Avoid irrelevant introductions, repeated points or unnecessarily long explanations.
 1. Detect how many separate questions exist
 2. For each question, identify the subject and provide the answer with explanation

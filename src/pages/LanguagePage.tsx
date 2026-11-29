@@ -48,7 +48,7 @@ const LanguagePage = () => {
 
   return (
     <AppLayout>
-      <SEO title={`Language — Choose your study language | Āchāra`} description={`Pick your preferred language in Āchāra: nine selected languages, with provider-dependent speech support.`} path="/settings/language" />
+      <SEO title={`Language — Choose your study language | Āchāra`} description={`Pick your preferred language in Āchāra: ${languages.length} language options, with provider-dependent speech support.`} path="/settings/language" />
       <div className="min-h-screen px-6 pt-8 pb-8">
         <motion.header
           className="mb-8"
@@ -64,7 +64,7 @@ const LanguagePage = () => {
                 Language
               </h1>
               <p className="text-muted-foreground">
-                Choose the language for your notes, assistant answers and speech
+                Choose from {languages.length} language options for notes, assistant answers and speech
               </p>
             </div>
           </div>

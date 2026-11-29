@@ -1,7 +1,7 @@
 import {prepareHinglishSpeech} from "./hinglishSpeech";
 
 const supported = [
-  "en","hi","kn","ta","te","ml","mr","bn","hinglish"
+  "en","hi","kn","ta","te","ml","mr","bn","gu","pa","or","hinglish"
 ];
 
 export function resolveSpeechLanguage(locale=""):string {
@@ -26,7 +26,10 @@ const brand:Record<string,string>={
   te:"ఆచారా",
   ml:"ആചാരാ",
   mr:"आचारा",
-  bn:"আচারা"
+  bn:"আচারা",
+  gu:"આચારા",
+  pa:"ਆਚਾਰਾ",
+  or:"ଆଚାରା"
 };
 
 const degree:Record<string,string>={
@@ -38,7 +41,10 @@ const degree:Record<string,string>={
   te:"డిగ్రీ",
   ml:"ഡിഗ്രി",
   mr:"अंश",
-  bn:"ডিগ্রি"
+  bn:"ডিগ্রি",
+  gu:"ડિગ્રી",
+  pa:"ਡਿਗਰੀ",
+  or:"ଡିଗ୍ରୀ"
 };
 
 export function normalizeSpeechText(

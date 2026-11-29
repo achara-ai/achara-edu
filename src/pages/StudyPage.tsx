@@ -63,6 +63,21 @@ const SPEECH: Record<string, { got: (t: string) => string; generating: (k: strin
     generating: (k, t) => `${t} గురించి ${k} సిద్ధమవుతోంది. దయచేసి వేచి ఉండండి.`,
     ready: (k) => `మీ ${k} సిద్ధంగా ఉంది. చూడటానికి కిందకి స్క్రోల్ చేయండి.`,
   },
+  gu: {
+    got: (t) => `બરાબર. તમે ${t} વિશે અભ્યાસ કરવા માંગો છો.`,
+    generating: (k, t) => `${t} વિશે ${k} તૈયાર થઈ રહ્યા છે.`,
+    ready: (k) => `તમારા ${k} તૈયાર છે. નીચે જુઓ.`,
+  },
+  pa: {
+    got: (t) => `ਠੀਕ ਹੈ। ਤੁਸੀਂ ${t} ਬਾਰੇ ਪੜ੍ਹਨਾ ਚਾਹੁੰਦੇ ਹੋ।`,
+    generating: (k, t) => `${t} ਬਾਰੇ ${k} ਤਿਆਰ ਕੀਤੇ ਜਾ ਰਹੇ ਹਨ।`,
+    ready: (k) => `ਤੁਹਾਡੇ ${k} ਤਿਆਰ ਹਨ। ਹੇਠਾਂ ਦੇਖੋ।`,
+  },
+  or: {
+    got: (t) => `ଠିକ୍ ଅଛି। ଆପଣ ${t} ବିଷୟରେ ପଢ଼ିବାକୁ ଚାହୁଁଛନ୍ତି।`,
+    generating: (k, t) => `${t} ବିଷୟରେ ${k} ପ୍ରସ୍ତୁତ ହେଉଛି।`,
+    ready: (k) => `ଆପଣଙ୍କ ${k} ପ୍ରସ୍ତୁତ। ତଳେ ଦେଖନ୍ତୁ।`,
+  },
 };
 
 // Study type names per language
@@ -72,6 +87,9 @@ const TYPE_NAMES: Record<string, Record<string, string>> = {
   kn: { notes: "ಟಿಪ್ಪಣಿಗಳು", flashcards: "ಫ್ಲ್ಯಾಶ್‌ಕಾರ್ಡ್‌ಗಳು", mindmap: "ಮೈಂಡ್ ಮ್ಯಾಪ್", flowchart: "ಫ್ಲೋಚಾರ್ಟ್", diagram: "ರೇಖಾಚಿತ್ರ", summarizer: "ಸಾರಾಂಶ" },
   ta: { notes: "குறிப்புகள்", flashcards: "ஃபிளாஷ்கார்டுகள்", mindmap: "மைண்ட் மேப்", flowchart: "ஓட்டப்படம்", diagram: "படம்", summarizer: "சுருக்கம்" },
   te: { notes: "నోట్స్", flashcards: "ఫ్లాష్‌కార్డ్‌లు", mindmap: "మైండ్ మ్యాప్", flowchart: "ఫ్లోచార్ట్", diagram: "చిత్రం", summarizer: "సారాంశం" },
+  gu: { notes: "નોંધો", flashcards: "ફ્લેશકાર્ડ", mindmap: "માઇન્ડ મેપ", flowchart: "ફ્લોચાર્ટ", diagram: "આકૃતિ", summarizer: "સારાંશ" },
+  pa: { notes: "ਨੋਟਸ", flashcards: "ਫਲੈਸ਼ਕਾਰਡ", mindmap: "ਮਾਈਂਡ ਮੈਪ", flowchart: "ਫਲੋਚਾਰਟ", diagram: "ਚਿੱਤਰ", summarizer: "ਸਾਰ" },
+  or: { notes: "ନୋଟ୍ସ", flashcards: "ଫ୍ଲାସ୍ କାର୍ଡ", mindmap: "ମାଇଣ୍ଡ ମ୍ୟାପ୍", flowchart: "ଫ୍ଲୋଚାର୍ଟ", diagram: "ଚିତ୍ର", summarizer: "ସାରାଂଶ" },
 };
 
 type StudyType = "notes" | "flashcards" | "mindmap" | "flowchart" | "diagram" | "summarizer";

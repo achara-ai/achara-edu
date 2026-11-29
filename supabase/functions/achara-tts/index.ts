@@ -23,7 +23,7 @@ serveVoice(async req=>{
     ?Math.max(0.7,Math.min(1.2,requestedSpeed))
     :1;
 
-  const locale=language==="hinglish"?"hi-IN":language+"-IN";
+  const locale=language==="hinglish"?"hi-IN":language==="or"?"od-IN":language+"-IN";
 
   const result=await sarvam(
     "text-to-speech",

@@ -1,6 +1,6 @@
 import {createClient} from 'npm:@supabase/supabase-js@2';
 import {RoomServiceClient} from 'npm:livekit-server-sdk@2';
-const allowedOrigins=new Set(['http://localhost:8080','http://127.0.0.1:8080','https://achara-edu.netlify.app',...(Deno.env.get('APP_ORIGIN')||'').split(',').map(x=>x.trim()).filter(Boolean)]);
+const allowedOrigins=new Set(['http://localhost:8080','http://127.0.0.1:8080', 'http://localhost:8081', 'http://127.0.0.1:8081','https://achara-edu.netlify.app',...(Deno.env.get('APP_ORIGIN')||'').split(',').map(x=>x.trim()).filter(Boolean)]);
 Deno.serve(async req=>{
  const origin=req.headers.get('Origin')||'';
  const h={'Access-Control-Allow-Origin':allowedOrigins.has(origin)?origin:'https://achara-edu.netlify.app','Access-Control-Allow-Headers':'authorization,apikey,x-client-info,content-type,x-supabase-client-platform,x-supabase-client-platform-version,x-supabase-client-runtime,x-supabase-client-runtime-version','Access-Control-Allow-Methods':'POST, OPTIONS','Content-Type':'application/json','Vary':'Origin'};

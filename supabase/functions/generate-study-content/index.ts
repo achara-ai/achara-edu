@@ -9,7 +9,7 @@ const corsHeaders = {
 };
 
 const ALLOWED_STUDY_TYPES = ["notes", "flashcards", "mindmap", "flowchart", "diagram"] as const;
-const ALLOWED_LANGUAGES = ["en", "hi", "kn", "ta", "te", "ml", "mr", "bn", "hinglish"] as const;
+const ALLOWED_LANGUAGES = ["en", "hi", "kn", "ta", "te", "ml", "mr", "bn", "gu", "pa", "or", "hinglish"] as const;
 
 type StudyType = typeof ALLOWED_STUDY_TYPES[number];
 type Language = typeof ALLOWED_LANGUAGES[number];
@@ -90,6 +90,9 @@ function getLanguageName(code: Language): string {
     en: 'English',
     hi: 'Hindi',
     bn: 'Bengali',
+    gu: 'Gujarati (ગુજરાતી)',
+    pa: 'Punjabi (ਪੰਜਾਬੀ, Gurmukhi script)',
+    or: 'Odia (ଓଡ଼ିଆ)',
     kn: 'Kannada',
     ml: 'Malayalam',
     mr: 'Marathi',
