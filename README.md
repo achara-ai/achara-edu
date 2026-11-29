@@ -30,7 +30,7 @@ Open a terminal inside the project folder.
 
 Run:
 
-    docker compose -f compose.yaml up --build -d
+    docker compose -f docker-compose.yml up --build -d
 
 Open the application:
 
@@ -40,11 +40,11 @@ On Linux, use sudo if Docker requires it.
 
 ## Check container status
 
-    docker compose -f compose.yaml ps
+    docker compose -f docker-compose.yml ps
 
 ## Stop the application
 
-    docker compose -f compose.yaml down
+    docker compose -f docker-compose.yml down
 
 ## API Configuration
 

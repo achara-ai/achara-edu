@@ -68,3 +68,7 @@ supabase/.temp/
 *.before-cloudflare-flux
 *.pre-mermaid-backup
 /docker-compose.yml
+
+# Hackathon mandatory files
+!/docker-compose.yml
+!/.env.example
