@@ -1,3 +1,6 @@
+import katex from "katex";
+import "katex/dist/katex.min.css";
+import type { ReactNode } from "react";
 import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import AppLayout from "@/components/layout/AppLayout";
@@ -394,9 +397,7 @@ const CameraSolverPage = () => {
                       </Button>
                     </div>
                   ) : (
-                    <p className="text-foreground text-sm whitespace-pre-wrap leading-relaxed">
-                      {result.extractedText || "No text detected"}
-                    </p>
+                    <SolverFormattedText className="text-foreground text-sm whitespace-pre-wrap leading-relaxed" text={result.extractedText || "No text detected"} />
                   )}
                 </motion.div>
               )}
@@ -422,16 +423,16 @@ const CameraSolverPage = () => {
                         <Badge variant="secondary" className="text-xs">{q.subject}</Badge>
                       )}
                     </div>
-                    <p className="text-foreground text-sm italic whitespace-pre-wrap">{q.questionText}</p>
+                    <SolverFormattedText className="text-foreground text-sm italic whitespace-pre-wrap" text={q.questionText} />
                     <div className="border-t border-border/30 pt-3 space-y-2">
-                      <p className="text-foreground font-medium text-base whitespace-pre-wrap">{q.answer}</p>
+                      <SolverFormattedText className="text-foreground font-medium text-base whitespace-pre-wrap" text={q.answer} />
                       {q.explanation && (
                         <div className="mt-2">
                           <div className="flex items-center gap-2 mb-1">
                             <BookOpen className="w-3.5 h-3.5 text-primary" />
                             <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Explanation</span>
                           </div>
-                          <p className="text-foreground text-sm whitespace-pre-wrap leading-relaxed">{q.explanation}</p>
+                          <SolverFormattedText className="text-foreground text-sm whitespace-pre-wrap leading-relaxed" text={q.explanation} />
                         </div>
                       )}
                     </div>
@@ -450,7 +451,7 @@ const CameraSolverPage = () => {
                         <CheckCircle2 className="w-4 h-4 text-primary" />
                         <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Answer</h3>
                       </div>
-                      <p className="text-foreground font-medium text-base whitespace-pre-wrap">{result.answer}</p>
+                      <SolverFormattedText className="text-foreground font-medium text-base whitespace-pre-wrap" text={result.answer} />
                     </motion.div>
                   )}
                   {result.explanation && (
@@ -464,7 +465,7 @@ const CameraSolverPage = () => {
                         <BookOpen className="w-4 h-4 text-primary" />
                         <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Explanation</h3>
                       </div>
-                      <p className="text-foreground text-sm whitespace-pre-wrap leading-relaxed">{result.explanation}</p>
+                      <SolverFormattedText className="text-foreground text-sm whitespace-pre-wrap leading-relaxed" text={result.explanation} />
                     </motion.div>
                   )}
                 </>
@@ -497,5 +498,82 @@ const CameraSolverPage = () => {
     </AppLayout>
   );
 };
+
+
+function solverFormatParts(text: string): ReactNode[] {
+  const tokens = text.split(
+    /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^$\n]+?\$|\*\*[^*\n]+?\*\*)/g
+  );
+
+  return tokens.map((part, index) => {
+    if (!part) return null;
+
+    if (
+      part.startsWith("**") &&
+      part.endsWith("**")
+    ) {
+      return (
+        <strong key={index}>
+          {solverFormatParts(part.slice(2, -2))}
+        </strong>
+      );
+    }
+
+    const display =
+      part.startsWith("$$") ||
+      part.startsWith("\\[");
+
+    const inline =
+      part.startsWith("$") ||
+      part.startsWith("\\(");
+
+    if (display || inline) {
+      const width =
+        display || part.startsWith("\\(") ? 2 : 1;
+
+      const formula = part.slice(width, -width);
+
+      try {
+        const html = katex.renderToString(formula, {
+          displayMode: display,
+          throwOnError: true,
+          trust: false,
+          maxExpand: 500,
+          maxSize: 20,
+        });
+
+        return (
+          <span
+            key={index}
+            className={
+              display
+                ? "block max-w-full overflow-x-auto py-2"
+                : "inline"
+            }
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+        );
+      } catch {
+        return <span key={index}>{part}</span>;
+      }
+    }
+
+    return <span key={index}>{part}</span>;
+  });
+}
+
+function SolverFormattedText({
+  text,
+  className = "",
+}: {
+  text?: string;
+  className?: string;
+}) {
+  return (
+    <div className={`${className} break-words`}>
+      {solverFormatParts(text || "")}
+    </div>
+  );
+}
 
 export default CameraSolverPage;
