@@ -25,6 +25,7 @@ function Library({owner}:{owner:string}){
   const [progress,P]=useState("");
   const [preview,V]=useState("");
   const [page,N]=useState(1);
+  const [search,setSearch]=useState(''),[sort,setSort]=useState('recent');
 
   const input=useRef<HTMLInputElement>(null);
   const lock=useRef(false);
@@ -173,14 +174,14 @@ function Library({owner}:{owner:string}){
       </button>
     </div>}
 
-    <h2 className="font-semibold">My documents ({books.length}/10)</h2>
+    <div className="flex flex-wrap gap-2 items-center"><h2 className="font-semibold flex-1">My documents ({books.length}/10)</h2><select aria-label="Sort documents" className="border bg-background rounded-lg p-2 text-sm" value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Recent</option><option value="az">A–Z</option></select></div>{books.length>0&&<input aria-label="Search documents" className="w-full border rounded-xl p-3 bg-background text-sm" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search your library"/>}
 
     {books.length===0&&
       <p className="text-sm text-muted-foreground">
         Your library is empty.
       </p>}
 
-    {books.map(book=>
+    {books.filter(b=>b.name.toLowerCase().includes(search.toLowerCase())).sort((a,b)=>sort==='az'?a.name.localeCompare(b.name):b.created-a.created).map(book=>
       <article key={book.id}
         className="glass-card rounded-2xl p-4 space-y-3">
 

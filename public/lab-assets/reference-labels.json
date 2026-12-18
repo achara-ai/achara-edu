@@ -1,0 +1,1382 @@
+{
+  "reference-eye": [
+    {
+      "id": "7286438ce710c353",
+      "name": "Anterior chamber",
+      "position": "-0.52845749m -0.30749999m 2.62945m"
+    },
+    {
+      "id": "26c54cd03cf5c90e",
+      "name": "Choroid",
+      "position": "-0.46550247m -0.27899998m 1.4156m"
+    },
+    {
+      "id": "8a293a580091f6ab",
+      "name": "Cornea",
+      "position": "-0.53030747m -0.30950001m 2.6566499m"
+    },
+    {
+      "id": "5ca90e6aa0deeee0",
+      "name": "Inferior oblique",
+      "position": "-0.2745325m -0.95399998m 1.6352501m"
+    },
+    {
+      "id": "7ac43e2f78d1fe50",
+      "name": "Inferior rectus",
+      "position": "0.13062251m -0.52950001m 0.24835002m"
+    },
+    {
+      "id": "65003c7a186430e8",
+      "name": "Iris",
+      "position": "-0.52706252m -0.31299998m 2.41225m"
+    },
+    {
+      "id": "78d45dfdfef0b07f",
+      "name": "Lacrimal gland",
+      "position": "-1.4586125m 0.69300001m 1.81805m"
+    },
+    {
+      "id": "1ef672a412728d71",
+      "name": "Lateral rectus",
+      "position": "-0.50787753m 0.109m 0.18774998m"
+    },
+    {
+      "id": "4317a99a9ceae293",
+      "name": "Lens",
+      "position": "-0.5141575m -0.29799999m 2.2175m"
+    },
+    {
+      "id": "d8d3c2126394d105",
+      "name": "Levator palpebrae",
+      "position": "-0.2424975m 0.80549997m 0.54345m"
+    },
+    {
+      "id": "b02b53c22f69dac9",
+      "name": "Lower tarsal plate",
+      "position": "-0.55695748m -0.96700001m 2.3570001m"
+    },
+    {
+      "id": "98fcf47d838aa946",
+      "name": "Medial rectus",
+      "position": "0.82633752m 0.036500007m 0.40240008m"
+    },
+    {
+      "id": "2c14959c42f6d359",
+      "name": "Optic nerve",
+      "position": "0.82685003m 0.76249998m -1.1937m"
+    },
+    {
+      "id": "f1e3c467f5e93cb5",
+      "name": "Retina",
+      "position": "-0.46560252m -0.27850002m 1.2755499m"
+    },
+    {
+      "id": "46a2e1de449a5d7d",
+      "name": "Sclera",
+      "position": "-0.46522248m -0.27850002m 1.411m"
+    },
+    {
+      "id": "579bd3c1fe4fa7eb",
+      "name": "Superior oblique",
+      "position": "-0.080272496m 0.81450001m 0.67549992m"
+    },
+    {
+      "id": "8fe4fc8a2b5a1e77",
+      "name": "Superior rectus",
+      "position": "0.045122504m 0.8345m 0.42995006m"
+    },
+    {
+      "id": "de4cbfe35ae41b66",
+      "name": "Suspensory ligament",
+      "position": "-0.51347251m -0.30450001m 2.276m"
+    },
+    {
+      "id": "c9af4ae982db3a93",
+      "name": "Trochlea",
+      "position": "1.1217375m 1.339m 2.67925m"
+    },
+    {
+      "id": "4d9e79d6f89ae8c1",
+      "name": "Upper tarsal plate",
+      "position": "-0.5649375m 0.2075m 2.43985m"
+    },
+    {
+      "id": "c65168029c69f170",
+      "name": "Vitreous body",
+      "position": "-0.46561247m -0.28049996m 1.3614m"
+    }
+  ],
+  "reference-lungs": [],
+  "reference-stomach": [
+    {
+      "id": "2dfb43e25166575a",
+      "name": "Celiac trunk",
+      "position": "-0.43002957m -0.93310058m 0.024320915m"
+    },
+    {
+      "id": "eb7c11dff5031034",
+      "name": "Common hepatic artery",
+      "position": "-0.63174146m -0.6525m 0.29602112m"
+    },
+    {
+      "id": "73e0cefc541f1b82",
+      "name": "Duodenum",
+      "position": "-0.60883304m -1.4885998m 0.210831m"
+    },
+    {
+      "id": "937cba10d121e754",
+      "name": "Esophagus",
+      "position": "-0.44766975m 1.6271996m -0.69500898m"
+    },
+    {
+      "id": "ab646c66aa1892ef",
+      "name": "Left gastric artery",
+      "position": "-0.37980466m -0.84189942m 0.30043107m"
+    },
+    {
+      "id": "73e0f83df8e16452",
+      "name": "Pancreas",
+      "position": "-0.44237202m -1.3760009m 0.15243103m"
+    },
+    {
+      "id": "ee4b9c9d9e5d4898",
+      "name": "Spleen",
+      "position": "1.065732m -0.27469969m -0.48065001m"
+    },
+    {
+      "id": "a31da2a8fb3cae69",
+      "name": "Splenic artery",
+      "position": "0.31586325m -0.64770143m -0.24420701m"
+    },
+    {
+      "id": "035c20b45f92da30",
+      "name": "Stomach",
+      "position": "0.34310693m -0.098800063m 0.32102302m"
+    }
+  ],
+  "reference-skeleton": [
+    {
+      "id": "38cf52381d2f0d3c",
+      "name": "Atlas c1",
+      "position": "0.0013647489m 1.6595263m -0.081453254m"
+    },
+    {
+      "id": "f676ea997c4eb395",
+      "name": "Axis c2",
+      "position": "0.00041162223m 1.6285138m -0.092491506m"
+    },
+    {
+      "id": "719a0a9f5096a2c2",
+      "name": "Body of sternum",
+      "position": "-5.2379444e-05m 1.0695762m 0.18963337m"
+    },
+    {
+      "id": "8e6a46529c648d69",
+      "name": "Eighth thoracic vertebra t8",
+      "position": "-0.00091500208m 0.96617627m -0.18323886m"
+    },
+    {
+      "id": "d0c02460e439b61f",
+      "name": "Eleventh thoracic vertebra t11",
+      "position": "-0.0015473776m 0.75516385m -0.13853875m"
+    },
+    {
+      "id": "8dbb0bb7e413f5a2",
+      "name": "Ethmoid bone",
+      "position": "-0.0039236248m 1.7671888m 0.10302338m"
+    },
+    {
+      "id": "9d6cc0a5c2b73a00",
+      "name": "Fifth cervical vertebra c5",
+      "position": "-0.0011903793m 1.5079263m -0.10142275m"
+    },
+    {
+      "id": "ad7232acb882f6ae",
+      "name": "Fifth lumbar vertebra l5",
+      "position": "-0.0019921288m 0.30372006m -0.10064938m"
+    },
+    {
+      "id": "8b549aee2c4bac61",
+      "name": "Fifth thoracic vertebra t5",
+      "position": "-0.0045100003m 1.1863137m -0.19029376m"
+    },
+    {
+      "id": "5bc09c800330e400",
+      "name": "First lumbar vertebra l1",
+      "position": "-0.0032542497m 0.59673873m -0.10038251m"
+    },
+    {
+      "id": "0b59f2284f7f1b68",
+      "name": "First thoracic vertebra t1",
+      "position": "-0.0044487529m 1.4054762m -0.144498m"
+    },
+    {
+      "id": "b19480015e7cf6e5",
+      "name": "Fourth cervical vertebra c4",
+      "position": "-0.00015512481m 1.5391138m -0.094211997m"
+    },
+    {
+      "id": "1684a9d8efbe94cc",
+      "name": "Fourth lumbar vertebra l4",
+      "position": "0.00012924895m 0.38368131m -0.087800629m"
+    },
+    {
+      "id": "ffc88c9524ea7204",
+      "name": "Fourth thoracic vertebra t4",
+      "position": "0.00017037615m 1.2564262m -0.18706539m"
+    },
+    {
+      "id": "8e8f88fe40d45d19",
+      "name": "Frontal bone",
+      "position": "0.00023812801m 1.9091012m 0.097628371m"
+    },
+    {
+      "id": "0ae71842d58abc4e",
+      "name": "Hyoid bone",
+      "position": "4.824996e-05m 1.5587137m 0.021180868m"
+    },
+    {
+      "id": "233dcb604370180b",
+      "name": "Intervertebral disc c2 c3",
+      "position": "0.00052512344m 1.5999638m -0.05099187m"
+    },
+    {
+      "id": "29cbd7dbe6e700fa",
+      "name": "Intervertebral disc c3 c4",
+      "position": "-0.00029025134m 1.5628014m -0.048992251m"
+    },
+    {
+      "id": "e7d375f458b53195",
+      "name": "Intervertebral disc c4 c5",
+      "position": "-0.00042387843m 1.5223263m -0.050341502m"
+    },
+    {
+      "id": "4ac8ce6befc507fe",
+      "name": "Intervertebral disc c5 c6",
+      "position": "-0.0031555016m 1.4839888m -0.055062m"
+    },
+    {
+      "id": "472e2c01f00c6f7f",
+      "name": "Intervertebral disc c6 c7",
+      "position": "-0.0017828755m 1.4485763m -0.065342626m"
+    },
+    {
+      "id": "7b5bdcd9e999100d",
+      "name": "Intervertebral disc c7 t1",
+      "position": "-0.0033650007m 1.4155263m -0.076858379m"
+    },
+    {
+      "id": "8f3cf25ec912544c",
+      "name": "Intervertebral disc l1 l2",
+      "position": "0.00019699894m 0.58826384m -0.041230124m"
+    },
+    {
+      "id": "87908f2d0ba6064b",
+      "name": "Intervertebral disc l2 l3",
+      "position": "0.00083899871m 0.50608884m -0.031278744m"
+    },
+    {
+      "id": "57a41f3ff4d63bd5",
+      "name": "Intervertebral disc l3 l4",
+      "position": "0.00031137466m 0.41784878m -0.030470382m"
+    },
+    {
+      "id": "6b8266a9c36427dc",
+      "name": "Intervertebral disc l4 l5",
+      "position": "0.0014436245m 0.33612004m -0.043062126m"
+    },
+    {
+      "id": "a3aa6102dd798ba0",
+      "name": "Intervertebral disc l5 s1",
+      "position": "0.0036911238m 0.25345128m -0.066560377m"
+    },
+    {
+      "id": "d5626b61b25124d8",
+      "name": "Intervertebral disc t1 t2",
+      "position": "-0.003023129m 1.3736137m -0.092151377m"
+    },
+    {
+      "id": "de2837b3d38ab011",
+      "name": "Intervertebral disc t10 t11",
+      "position": "-0.00059687719m 0.81972626m -0.10334925m"
+    },
+    {
+      "id": "d16f32e455278f07",
+      "name": "Intervertebral disc t11 t12",
+      "position": "-0.0012691282m 0.74473873m -0.082164628m"
+    },
+    {
+      "id": "8cb1aa2c3e995751",
+      "name": "Intervertebral disc t12 l1",
+      "position": "0.00017424859m 0.66591382m -0.061328754m"
+    },
+    {
+      "id": "0ebcf43ac033e7d5",
+      "name": "Intervertebral disc t2 t3",
+      "position": "-0.0032011271m 1.3249138m -0.10933137m"
+    },
+    {
+      "id": "e2696741e70b75fd",
+      "name": "Intervertebral disc t3 t4",
+      "position": "-0.0031413771m 1.2747139m -0.12913588m"
+    },
+    {
+      "id": "7ca3961e3dd200c3",
+      "name": "Intervertebral disc t4 t5",
+      "position": "-0.0027691256m 1.2193014m -0.14457363m"
+    },
+    {
+      "id": "d80624c22da455f4",
+      "name": "Intervertebral disc t5 t6",
+      "position": "-0.0025465023m 1.1576013m -0.15017701m"
+    },
+    {
+      "id": "a4546039bc0f2e8e",
+      "name": "Intervertebral disc t6 t7",
+      "position": "-0.0026155021m 1.0927638m -0.15298187m"
+    },
+    {
+      "id": "8b48d21d720c20d2",
+      "name": "Intervertebral disc t7 t8",
+      "position": "-0.002804378m 1.0243514m -0.14646938m"
+    },
+    {
+      "id": "a1d2130644185ecb",
+      "name": "Intervertebral disc t8 t9",
+      "position": "-0.003089251m 0.95910141m -0.13586876m"
+    },
+    {
+      "id": "f253dcdcf9e60ec5",
+      "name": "Intervertebral disc t9 t10",
+      "position": "-0.00010512583m 0.88810116m -0.12313813m"
+    },
+    {
+      "id": "6f2dda7bf427f113",
+      "name": "Left big toe distal phalanx",
+      "position": "0.20351487m -2.0380039m 0.26375837m"
+    },
+    {
+      "id": "556348f38697ff05",
+      "name": "Left big toe proximal phalanx",
+      "position": "0.18891037m -2.0264822m 0.20545338m"
+    },
+    {
+      "id": "b547e60dffb85aa5",
+      "name": "Left calcaneus",
+      "position": "0.19938612m -1.9861148m -0.15979683m"
+    },
+    {
+      "id": "cc14c12bb37b48b5",
+      "name": "Left capitate",
+      "position": "0.640995m -0.033446224m 0.013868371m"
+    },
+    {
+      "id": "33ebb2885beb22d5",
+      "name": "Left clavicle",
+      "position": "0.20022587m 1.3307263m -0.031889256m"
+    },
+    {
+      "id": "16c166b82b31ec05",
+      "name": "Left cuboid",
+      "position": "0.24081237m -1.96825m -0.045341635m"
+    },
+    {
+      "id": "48140b9e347f48a5",
+      "name": "Left eighth rib",
+      "position": "0.18219962m 0.85627624m -0.0651967m"
+    },
+    {
+      "id": "1050fc4179ff4d10",
+      "name": "Left eleventh rib",
+      "position": "0.16642112m 0.64792624m -0.12086151m"
+    },
+    {
+      "id": "fc0cf4b0bf68734b",
+      "name": "Left femur",
+      "position": "0.22096124m -0.48505871m -0.078879254m"
+    },
+    {
+      "id": "55f9b9de972e967c",
+      "name": "Left fibula",
+      "position": "0.27275738m -1.5029238m -0.13438375m"
+    },
+    {
+      "id": "0c27a147b2a6aac9",
+      "name": "Left fifth costal cartilage",
+      "position": "0.12558112m 0.97546384m 0.21589462m"
+    },
+    {
+      "id": "b226d1f6869c0744",
+      "name": "Left fifth metacarpal bone",
+      "position": "0.58831498m -0.11809992m 0.04695838m"
+    },
+    {
+      "id": "7bee708e53b80d25",
+      "name": "Left fifth metatarsal bone",
+      "position": "0.29871376m -2.01357m 0.025543489m"
+    },
+    {
+      "id": "0c71b96a8a136bef",
+      "name": "Left fifth rib",
+      "position": "0.17509749m 1.0820889m -0.011768751m"
+    },
+    {
+      "id": "93d9a0457c06c78e",
+      "name": "Left first costal cartilage",
+      "position": "0.094361121m 1.2855513m 0.06666212m"
+    },
+    {
+      "id": "bd72b28c2c806b80",
+      "name": "Left first metacarpal bone",
+      "position": "0.72762749m -0.069600015m 0.062728368m"
+    },
+    {
+      "id": "dd656ef065ff4ea5",
+      "name": "Left first metatarsal bone",
+      "position": "0.18217999m -1.9859061m 0.097690877m"
+    },
+    {
+      "id": "a1b6377b9ff40223",
+      "name": "Left first rib",
+      "position": "0.10236037m 1.3549263m -0.025220374m"
+    },
+    {
+      "id": "ae78b9be4c9da519",
+      "name": "Left fourth costal cartilage",
+      "position": "0.10483638m 1.0508139m 0.19043337m"
+    },
+    {
+      "id": "af57ea48e79cf9ab",
+      "name": "Left fourth metacarpal bone",
+      "position": "0.61923251m -0.12886996m 0.038922128m"
+    },
+    {
+      "id": "e04d15fec0375866",
+      "name": "Left fourth metatarsal bone",
+      "position": "0.27392674m -2.0006204m 0.062244628m"
+    },
+    {
+      "id": "c0ece1a53798116b",
+      "name": "Left fourth rib",
+      "position": "0.168317m 1.1585264m -0.010670885m"
+    },
+    {
+      "id": "840662e31e4c1c70",
+      "name": "Left fourth toe distal phalanx",
+      "position": "0.32973625m -2.0439744m 0.23561462m"
+    },
+    {
+      "id": "fd6eb2a9ed1f54c7",
+      "name": "Left fourth toe middle phalanx",
+      "position": "0.324185m -2.0413196m 0.21068087m"
+    },
+    {
+      "id": "67df2968b04360eb",
+      "name": "Left fourth toe proximal phalanx",
+      "position": "0.30804875m -2.0343684m 0.16738838m"
+    },
+    {
+      "id": "22c3bf88a8eaa5e7",
+      "name": "Left hamate",
+      "position": "0.61036125m -0.039538676m 0.022800884m"
+    },
+    {
+      "id": "00d4c79d83081ccb",
+      "name": "Left hip bone",
+      "position": "0.17179899m 0.1157388m -0.066684131m"
+    },
+    {
+      "id": "4f670316bf463898",
+      "name": "Left humerus",
+      "position": "0.47618872m 0.94033873m -0.094577247m"
+    },
+    {
+      "id": "fd56299c8d802cfb",
+      "name": "Left index finger distal phalanx",
+      "position": "0.76565751m -0.34511623m 0.16178963m"
+    },
+    {
+      "id": "a5ac87743bb32e87",
+      "name": "Left index finger middle phalanx",
+      "position": "0.754215m -0.31387371m 0.12048212m"
+    },
+    {
+      "id": "5883e2097f564ec3",
+      "name": "Left index finger proximal phalanx",
+      "position": "0.72951499m -0.2554037m 0.080222132m"
+    },
+    {
+      "id": "306e5105f92b415b",
+      "name": "Left inferior nasal concha",
+      "position": "0.020627823m 1.7087639m 0.11786712m"
+    },
+    {
+      "id": "45959f4eb1a2ff8e",
+      "name": "Left intermediate cuneiform",
+      "position": "0.21152837m -1.9336014m -0.0023112586m"
+    },
+    {
+      "id": "e9d21076eb356914",
+      "name": "Left lacrimal bone",
+      "position": "0.031292961m 1.7605388m 0.13499086m"
+    },
+    {
+      "id": "9687311bef4fe55e",
+      "name": "Left lateral cuneiform",
+      "position": "0.23558162m -1.94577m -0.013109007m"
+    },
+    {
+      "id": "fc44bead05933e89",
+      "name": "Left little finger distal phalanx",
+      "position": "0.55764875m -0.3094549m 0.15473587m"
+    },
+    {
+      "id": "1b7a7402327694a1",
+      "name": "Left little finger middle phalanx",
+      "position": "0.56178001m -0.27351245m 0.12417337m"
+    },
+    {
+      "id": "b9220433699d4175",
+      "name": "Left little finger proximal phalanx",
+      "position": "0.57342875m -0.21771869m 0.088884622m"
+    },
+    {
+      "id": "ccaa570fac2e043e",
+      "name": "Left little toe distal phalanx",
+      "position": "0.35470624m -2.0460591m 0.19067713m"
+    },
+    {
+      "id": "c89ebaf942570ea8",
+      "name": "Left little toe middle phalanx",
+      "position": "0.35142124m -2.0439178m 0.17289213m"
+    },
+    {
+      "id": "8f4e15cf5c4a8cfd",
+      "name": "Left little toe proximal phalanx",
+      "position": "0.3377025m -2.0387183m 0.13576585m"
+    },
+    {
+      "id": "bd5eb1ec0f5a9e5e",
+      "name": "Left lower costal cartilages",
+      "position": "0.20457376m 0.64467634m 0.12057463m"
+    },
+    {
+      "id": "4e97ab20b07bb291",
+      "name": "Left lunate",
+      "position": "0.61134249m -0.0077662147m 0.013500872m"
+    },
+    {
+      "id": "95113d04d581a975",
+      "name": "Left maxilla",
+      "position": "0.051189973m 1.7281139m 0.12793463m"
+    },
+    {
+      "id": "784d22ce44f8e518",
+      "name": "Left medial cuneiform",
+      "position": "0.18024925m -1.950851m 0.0079269893m"
+    },
+    {
+      "id": "476331226ef7ba82",
+      "name": "Left middle finger distal phalanx",
+      "position": "0.6903612m -0.3674325m 0.18329086m"
+    },
+    {
+      "id": "42c531f0cc743cb4",
+      "name": "Left middle finger middle phalanx",
+      "position": "0.68346253m -0.32905993m 0.13988712m"
+    },
+    {
+      "id": "8d225c0230375527",
+      "name": "Left middle finger proximal phalanx",
+      "position": "0.67083502m -0.25521373m 0.090700872m"
+    },
+    {
+      "id": "6c03008490322634",
+      "name": "Left nasal bone",
+      "position": "0.0070168986m 1.7732388m 0.18571838m"
+    },
+    {
+      "id": "f5961e589b5f4a5b",
+      "name": "Left navicular",
+      "position": "0.18610499m -1.9233845m -0.037076503m"
+    },
+    {
+      "id": "59bf56c0f396745f",
+      "name": "Left ninth rib",
+      "position": "0.1809m 0.78438869m -0.095402963m"
+    },
+    {
+      "id": "c8b0f74d8ef0c3e1",
+      "name": "Left palatine bone",
+      "position": "0.02538401m 1.7077388m 0.071943377m"
+    },
+    {
+      "id": "edc7e73a34a42c45",
+      "name": "Left parietal bone",
+      "position": "0.080742527m 1.9128513m -0.099889159m"
+    },
+    {
+      "id": "195cbf91516d4e3d",
+      "name": "Left patella",
+      "position": "0.20887949m -1.0002425m -0.011742497m"
+    },
+    {
+      "id": "d25a676ce00182aa",
+      "name": "Left pisiform",
+      "position": "0.589995m -0.02805247m 0.047209624m"
+    },
+    {
+      "id": "79ae36317c4788f1",
+      "name": "Left radius",
+      "position": "0.62408m 0.28428753m -0.048250757m"
+    },
+    {
+      "id": "78fdb1b6906645de",
+      "name": "Left ring finger distal phalanx",
+      "position": "0.62377375m -0.34354624m 0.18250088m"
+    },
+    {
+      "id": "41efc2f5c7f1bb32",
+      "name": "Left ring finger middle phalanx",
+      "position": "0.62154874m -0.3125899m 0.13775213m"
+    },
+    {
+      "id": "d27fa4354445b575",
+      "name": "Left ring finger proximal phalanx",
+      "position": "0.6178675m -0.24308124m 0.088358363m"
+    },
+    {
+      "id": "49126fac48e6fd5c",
+      "name": "Left scaphoid",
+      "position": "0.65296501m -0.0066961921m 0.013944625m"
+    },
+    {
+      "id": "8407b99d1ed4bbcc",
+      "name": "Left scapula",
+      "position": "0.28342237m 1.1592387m -0.16477163m"
+    },
+    {
+      "id": "020573788d5f1879",
+      "name": "Left second costal cartilage",
+      "position": "0.070537622m 1.1965263m 0.13835212m"
+    },
+    {
+      "id": "be62ecb547fc58bb",
+      "name": "Left second metacarpal bone",
+      "position": "0.69299999m -0.13456621m 0.04115713m"
+    },
+    {
+      "id": "40ffc9786b005375",
+      "name": "Left second metatarsal bone",
+      "position": "0.22595787m -1.9824805m 0.091219628m"
+    },
+    {
+      "id": "a87926edd0d996a2",
+      "name": "Left second rib",
+      "position": "0.138585m 1.2931136m -0.0043156222m"
+    },
+    {
+      "id": "1a6117fb0a41bcf6",
+      "name": "Left second toe distal phalanx",
+      "position": "0.26075649m -2.0431904m 0.28622337m"
+    },
+    {
+      "id": "8bf84c6e21fd57c1",
+      "name": "Left second toe middle phalanx",
+      "position": "0.25418437m -2.0356667m 0.25535962m"
+    },
+    {
+      "id": "32362d9cf03619cb",
+      "name": "Left second toe proximal phalanx",
+      "position": "0.24089411m -2.0282674m 0.20543589m"
+    },
+    {
+      "id": "82f317dc122c924c",
+      "name": "Left sesamoid bones of the foot",
+      "position": "0.18603112m -2.0403265m 0.14090711m"
+    },
+    {
+      "id": "90dd9ed7569a7a3d",
+      "name": "Left seventh costal cartilage",
+      "position": "0.14520044m 0.84807628m 0.19752212m"
+    },
+    {
+      "id": "679ff13a32be2218",
+      "name": "Left seventh rib",
+      "position": "0.18873962m 0.93516371m -0.043461211m"
+    },
+    {
+      "id": "be83e5fe7a4b4294",
+      "name": "Left sixth costal cartilage",
+      "position": "0.13479937m 0.90936366m 0.21644963m"
+    },
+    {
+      "id": "857c047c41cec00c",
+      "name": "Left sixth rib",
+      "position": "0.18452663m 1.0110888m -0.027896151m"
+    },
+    {
+      "id": "b4bb98b5b0cc0d86",
+      "name": "Left talus",
+      "position": "0.19008949m -1.9116089m -0.11807087m"
+    },
+    {
+      "id": "7ad567696d9282c8",
+      "name": "Left temporal bone",
+      "position": "0.1016555m 1.7638137m -0.038076002m"
+    },
+    {
+      "id": "71a9225d74c1010c",
+      "name": "Left tenth rib",
+      "position": "0.17898112m 0.71066388m -0.10359575m"
+    },
+    {
+      "id": "9b9f6e0c7e3bd0b1",
+      "name": "Left third costal cartilage",
+      "position": "0.081035623m 1.1203264m 0.16391462m"
+    },
+    {
+      "id": "67e5816ed096acab",
+      "name": "Left third metacarpal bone",
+      "position": "0.65608874m -0.13451243m 0.03537587m"
+    },
+    {
+      "id": "f79419386ea46884",
+      "name": "Left third metatarsal bone",
+      "position": "0.25330088m -1.9893732m 0.085008365m"
+    },
+    {
+      "id": "496c8a00a287eea3",
+      "name": "Left third rib",
+      "position": "0.15425936m 1.2255513m -0.013202496m"
+    },
+    {
+      "id": "d473a8ddf5a4264f",
+      "name": "Left third toe distal phalanx",
+      "position": "0.29738125m -2.0448633m 0.27121337m"
+    },
+    {
+      "id": "bc3e290370913efc",
+      "name": "Left third toe middle phalanx",
+      "position": "0.2906725m -2.0389134m 0.24184588m"
+    },
+    {
+      "id": "3e42db9169cec03f",
+      "name": "Left third toe proximal phalanx",
+      "position": "0.27748375m -2.0310302m 0.19098337m"
+    },
+    {
+      "id": "09685f554d463d32",
+      "name": "Left thumb distal phalanx",
+      "position": "0.79277375m -0.18992495m 0.12941837m"
+    },
+    {
+      "id": "8824201e9a66c827",
+      "name": "Left thumb proximal phalanx",
+      "position": "0.77177748m -0.13849124m 0.10055711m"
+    },
+    {
+      "id": "15bc67caa55d9e08",
+      "name": "Left tibia",
+      "position": "0.19085674m -1.4605408m -0.099599999m"
+    },
+    {
+      "id": "395251283982f056",
+      "name": "Left trapezium",
+      "position": "0.68323252m -0.027401225m 0.031757117m"
+    },
+    {
+      "id": "1b67829024537b60",
+      "name": "Left trapezoid",
+      "position": "0.66936624m -0.044238687m 0.018929624m"
+    },
+    {
+      "id": "997585ad750fb593",
+      "name": "Left triquetral",
+      "position": "0.59292752m -0.027498729m 0.021695882m"
+    },
+    {
+      "id": "af8b29cac179ee6e",
+      "name": "Left twelfth rib",
+      "position": "0.126871m 0.6004388m -0.14079725m"
+    },
+    {
+      "id": "a4881a59504f5486",
+      "name": "Left ulna",
+      "position": "0.55521372m 0.30515507m -0.073631756m"
+    },
+    {
+      "id": "27a3468f684469cd",
+      "name": "Left zygomatic bone",
+      "position": "0.11349412m 1.7518637m 0.096489616m"
+    },
+    {
+      "id": "7a850ff504f5d0a8",
+      "name": "Mandible",
+      "position": "-0.0001103729m 1.6463763m 0.07371212m"
+    },
+    {
+      "id": "3db84755bd91a2bb",
+      "name": "Manubrium of sternum",
+      "position": "5.7499856e-05m 1.2578514m 0.11004837m"
+    },
+    {
+      "id": "7909aacadb9511aa",
+      "name": "Ninth thoracic vertebra t9",
+      "position": "-0.00137363m 0.89841381m -0.17168132m"
+    },
+    {
+      "id": "db74fa73231269a8",
+      "name": "Occipital bone",
+      "position": "-8.4377825e-05m 1.8050637m -0.13918785m"
+    },
+    {
+      "id": "c956153080cde73d",
+      "name": "Right big toe distal phalanx",
+      "position": "-0.20341987m -2.0378449m 0.26361711m"
+    },
+    {
+      "id": "860397e7a52b2885",
+      "name": "Right big toe proximal phalanx",
+      "position": "-0.18882951m -2.0265461m 0.20554712m"
+    },
+    {
+      "id": "a01425a168533dab",
+      "name": "Right calcaneus",
+      "position": "-0.19936201m -1.9860331m -0.15972069m"
+    },
+    {
+      "id": "84aa0cae55b44c87",
+      "name": "Right capitate",
+      "position": "-0.64074498m -0.033463771m 0.013892117m"
+    },
+    {
+      "id": "72929b3e278c1e7d",
+      "name": "Right clavicle",
+      "position": "-0.2001335m 1.3307137m -0.031817991m"
+    },
+    {
+      "id": "9f2568e0146f435c",
+      "name": "Right cuboid",
+      "position": "-0.24066363m -1.968287m -0.045433884m"
+    },
+    {
+      "id": "42f22e72cf0b501a",
+      "name": "Right eighth rib",
+      "position": "-0.18470701m 0.85628876m -0.065228119m"
+    },
+    {
+      "id": "8bd656405c4c437f",
+      "name": "Right eleventh rib",
+      "position": "-0.1688595m 0.64791372m -0.12082937m"
+    },
+    {
+      "id": "3c13d83ee4c9c976",
+      "name": "Right femur",
+      "position": "-0.22101061m -0.48523246m -0.078650123m"
+    },
+    {
+      "id": "d4560af03773c4f3",
+      "name": "Right fibula",
+      "position": "-0.27271101m -1.502915m -0.13430788m"
+    },
+    {
+      "id": "f28b035409c6724b",
+      "name": "Right fifth costal cartilage",
+      "position": "-0.12560038m 0.97551391m 0.21586336m"
+    },
+    {
+      "id": "950470453679c902",
+      "name": "Right fifth metacarpal bone",
+      "position": "-0.58818623m -0.11811747m 0.047019626m"
+    },
+    {
+      "id": "35fd2422e3cf0f28",
+      "name": "Right fifth metatarsal bone",
+      "position": "-0.29876624m -2.0134808m 0.025575131m"
+    },
+    {
+      "id": "5c4bdb24e6ba544a",
+      "name": "Right fifth rib",
+      "position": "-0.17754887m 1.0820762m -0.011659876m"
+    },
+    {
+      "id": "9859b1f0de1565b6",
+      "name": "Right first costal cartilage",
+      "position": "-0.094480382m 1.2847514m 0.06619712m"
+    },
+    {
+      "id": "0a95ff061b561b81",
+      "name": "Right first metacarpal bone",
+      "position": "-0.7273975m -0.069638696m 0.062702122m"
+    },
+    {
+      "id": "6bbed9b3b4d03270",
+      "name": "Right first metatarsal bone",
+      "position": "-0.18200824m -1.9859981m 0.097594623m"
+    },
+    {
+      "id": "c6320fd176d14cc3",
+      "name": "Right first rib",
+      "position": "-0.10574988m 1.3543138m -0.025360744m"
+    },
+    {
+      "id": "3c719005cb7097c2",
+      "name": "Right fourth costal cartilage",
+      "position": "-0.10512475m 1.0508888m 0.19043963m"
+    },
+    {
+      "id": "2152126a455db71b",
+      "name": "Right fourth metacarpal bone",
+      "position": "-0.6191825m -0.12887369m 0.038843375m"
+    },
+    {
+      "id": "e440b9b225988fe8",
+      "name": "Right fourth metatarsal bone",
+      "position": "-0.27388863m -2.0006824m 0.062074612m"
+    },
+    {
+      "id": "dde3634191a873e3",
+      "name": "Right fourth rib",
+      "position": "-0.17078112m 1.1590638m -0.010607377m"
+    },
+    {
+      "id": "9bc2bede901a5888",
+      "name": "Right fourth toe distal phalanx",
+      "position": "-0.32964002m -2.0439577m 0.23555961m"
+    },
+    {
+      "id": "15b0b052a186fd55",
+      "name": "Right fourth toe middle phalanx",
+      "position": "-0.3241725m -2.0412533m 0.21071462m"
+    },
+    {
+      "id": "b2f23dfb15e5e172",
+      "name": "Right fourth toe proximal phalanx",
+      "position": "-0.30814876m -2.0344123m 0.16728462m"
+    },
+    {
+      "id": "71611f5f8d8b391b",
+      "name": "Right hamate",
+      "position": "-0.61029625m -0.039614971m 0.022834634m"
+    },
+    {
+      "id": "635e5b3055e9015e",
+      "name": "Right hip bone",
+      "position": "-0.16667434m 0.11449628m -0.066889621m"
+    },
+    {
+      "id": "d564c878bd2dc2ef",
+      "name": "Right humerus",
+      "position": "-0.47609629m 0.94048873m -0.094449246m"
+    },
+    {
+      "id": "c8d243ac9a2474e5",
+      "name": "Right index finger distal phalanx",
+      "position": "-0.76568502m -0.34507747m 0.16186712m"
+    },
+    {
+      "id": "e0b38ebb00dd39b7",
+      "name": "Right index finger middle phalanx",
+      "position": "-0.75419873m -0.31392245m 0.12039088m"
+    },
+    {
+      "id": "2d65183b4cf8c5ce",
+      "name": "Right index finger proximal phalanx",
+      "position": "-0.72954625m -0.25540248m 0.080267126m"
+    },
+    {
+      "id": "019cb271e0220ceb",
+      "name": "Right inferior nasal concha",
+      "position": "-0.023118176m 1.7089888m 0.11096714m"
+    },
+    {
+      "id": "46ad6e0cbd6c13d0",
+      "name": "Right intermediate cuneiform",
+      "position": "-0.2114815m -1.9336577m -0.0024173828m"
+    },
+    {
+      "id": "e6ca21890c871aad",
+      "name": "Right lacrimal bone",
+      "position": "-0.028404514m 1.7630762m 0.13702212m"
+    },
+    {
+      "id": "5c5afa99e6723553",
+      "name": "Right lateral cuneiform",
+      "position": "-0.23549876m -1.9458516m -0.012927751m"
+    },
+    {
+      "id": "5777ef32ff602765",
+      "name": "Right little finger distal phalanx",
+      "position": "-0.55754247m -0.30944492m 0.15471836m"
+    },
+    {
+      "id": "c9bda2ec799b6c10",
+      "name": "Right little finger middle phalanx",
+      "position": "-0.56174627m -0.27352496m 0.12420214m"
+    },
+    {
+      "id": "e382509864b966d3",
+      "name": "Right little finger proximal phalanx",
+      "position": "-0.57330126m -0.21757625m 0.088922119m"
+    },
+    {
+      "id": "96a2bcf446f1bb92",
+      "name": "Right little toe distal phalanx",
+      "position": "-0.35458376m -2.0460194m 0.19076212m"
+    },
+    {
+      "id": "dd1022e07594d0f0",
+      "name": "Right little toe middle phalanx",
+      "position": "-0.35136752m -2.0438691m 0.17295214m"
+    },
+    {
+      "id": "46c9d592733bbeb5",
+      "name": "Right little toe proximal phalanx",
+      "position": "-0.33752501m -2.0389011m 0.13593212m"
+    },
+    {
+      "id": "e36d046d50b7291f",
+      "name": "Right lower costal cartilages",
+      "position": "-0.20524101m 0.64490125m 0.12221462m"
+    },
+    {
+      "id": "6c8ae85df223eb9d",
+      "name": "Right lunate",
+      "position": "-0.61129373m -0.0076837419m 0.013587122m"
+    },
+    {
+      "id": "a13b54ed594097eb",
+      "name": "Right maxilla",
+      "position": "-0.054799825m 1.7283387m 0.13194586m"
+    },
+    {
+      "id": "e2f44c763b574ebf",
+      "name": "Right medial cuneiform",
+      "position": "-0.18000901m -1.9509035m 0.0076763723m"
+    },
+    {
+      "id": "c8583c783e5ab5ea",
+      "name": "Right middle finger distal phalanx",
+      "position": "-0.69040498m -0.36749117m 0.18334713m"
+    },
+    {
+      "id": "683a34479782a9a2",
+      "name": "Right middle finger middle phalanx",
+      "position": "-0.68339249m -0.32911998m 0.13959088m"
+    },
+    {
+      "id": "2c35388d37b6adc3",
+      "name": "Right middle finger proximal phalanx",
+      "position": "-0.67080876m -0.25515124m 0.090653379m"
+    },
+    {
+      "id": "b93df5af0740a2f4",
+      "name": "Right nasal bone",
+      "position": "-0.0097440266m 1.7721015m 0.18772586m"
+    },
+    {
+      "id": "5c385c72fa82a399",
+      "name": "Right navicular",
+      "position": "-0.1860135m -1.9236162m -0.037316496m"
+    },
+    {
+      "id": "86598e8bd2bd0251",
+      "name": "Right ninth rib",
+      "position": "-0.18336538m 0.7843762m -0.095369238m"
+    },
+    {
+      "id": "be9cdf7aff1ccae1",
+      "name": "Right palatine bone",
+      "position": "-0.033380151m 1.7106889m 0.072905866m"
+    },
+    {
+      "id": "5b820f6da585570f",
+      "name": "Right parietal bone",
+      "position": "-0.083092867m 1.9129388m -0.10373723m"
+    },
+    {
+      "id": "66d214ff89fa5d89",
+      "name": "Right patella",
+      "position": "-0.20892638m -1.0001125m -0.011812629m"
+    },
+    {
+      "id": "6a72109e4bf0d8ec",
+      "name": "Right pisiform",
+      "position": "-0.58990997m -0.027938715m 0.047294617m"
+    },
+    {
+      "id": "62b6f87266acfa2e",
+      "name": "Right radius",
+      "position": "-0.62404498m 0.28431874m -0.048190128m"
+    },
+    {
+      "id": "ea8ffc5d1c0b2b93",
+      "name": "Right ring finger distal phalanx",
+      "position": "-0.62371501m -0.34340747m 0.18285838m"
+    },
+    {
+      "id": "2969696d30293561",
+      "name": "Right ring finger middle phalanx",
+      "position": "-0.62156248m -0.31245616m 0.13767212m"
+    },
+    {
+      "id": "3d2360c981afb5c2",
+      "name": "Right ring finger proximal phalanx",
+      "position": "-0.61781126m -0.24307247m 0.088320866m"
+    },
+    {
+      "id": "a4a820917687885f",
+      "name": "Right scaphoid",
+      "position": "-0.65289748m -0.0066861985m 0.014012127m"
+    },
+    {
+      "id": "76eaad27749d26d4",
+      "name": "Right scapula",
+      "position": "-0.2834325m 1.1591513m -0.16470387m"
+    },
+    {
+      "id": "28c4dc035e2e12fa",
+      "name": "Right second costal cartilage",
+      "position": "-0.070783873m 1.1960763m 0.13873337m"
+    },
+    {
+      "id": "e16debf560f4bbf5",
+      "name": "Right second metacarpal bone",
+      "position": "-0.69292876m -0.1346049m 0.04110963m"
+    },
+    {
+      "id": "0a9ae7ac75e5c524",
+      "name": "Right second metatarsal bone",
+      "position": "-0.22601013m -1.9824661m 0.091198366m"
+    },
+    {
+      "id": "bb39e004c3bc8b5a",
+      "name": "Right second rib",
+      "position": "-0.14104237m 1.2911639m -0.0038029999m"
+    }
+  ],
+  "reference-heart": [
+    {
+      "id": "2ad830978b8c83ea",
+      "name": "Aortic arch",
+      "position": "-0.15080261m 1.0771m -0.39442001m"
+    },
+    {
+      "id": "0951512788380776",
+      "name": "Ascending aorta",
+      "position": "-0.20966779m 0.2468m 0.176511m"
+    },
+    {
+      "id": "077a19a0d00ebe83",
+      "name": "Left atrium",
+      "position": "-0.02728498m -0.1945m -0.051284999m"
+    },
+    {
+      "id": "003a777670578f68",
+      "name": "Left coronary",
+      "position": "0.59693m -0.51009998m 0.33296603m"
+    },
+    {
+      "id": "08395ee34200cd80",
+      "name": "Left ventricle",
+      "position": "0.3362615m -0.55660001m 0.184737m"
+    },
+    {
+      "id": "815c1050b26e85f3",
+      "name": "Pulmonary trunk",
+      "position": "0.102621m 0.5883m 0.489301m"
+    },
+    {
+      "id": "103f722cc14b6d08",
+      "name": "Right atrium",
+      "position": "-0.7261339m -0.28699997m 0.32540099m"
+    },
+    {
+      "id": "e7b21fa537c7122f",
+      "name": "Right coronary",
+      "position": "0.087574035m -0.55289999m 0.386988m"
+    },
+    {
+      "id": "e1c2f695621baf7b",
+      "name": "Right ventricle",
+      "position": "-0.092700005m -0.51769999m 0.621631m"
+    },
+    {
+      "id": "005d68f5710e71e9",
+      "name": "Superior vena cava",
+      "position": "-0.73831931m 0.93340003m 0.044130996m"
+    },
+    {
+      "id": "68766732c29d1d9a",
+      "name": "Ventricular wall",
+      "position": "0.13034102m -0.5117m 0.332728m"
+    }
+  ],
+  "reference-brain": [
+    {
+      "id": "7a618ff4baf05258",
+      "name": "Cerebellum",
+      "position": "-0.0027300119m -0.67210001m -0.78707298m"
+    },
+    {
+      "id": "63ea198ea8f7eb97",
+      "name": "Cerebral aqueduct",
+      "position": "-0.0010425001m -0.1986m -0.081852m"
+    },
+    {
+      "id": "3cf4071d43fc73bd",
+      "name": "Fourth ventricle",
+      "position": "-0.0026189983m -0.75010002m -0.332544m"
+    },
+    {
+      "id": "e19415a5bf5c3fb7",
+      "name": "Left frontal",
+      "position": "0.64122858m 0.82400001m 0.49601901m"
+    },
+    {
+      "id": "9eee31822f39dfd6",
+      "name": "Left hippocampus",
+      "position": "0.542852m -0.1447m 0.024374008m"
+    },
+    {
+      "id": "dfe39ae62e0a4beb",
+      "name": "Left lateral ventricle",
+      "position": "0.38697294m 0.1469m -0.14798301m"
+    },
+    {
+      "id": "4d9190d58b5834b9",
+      "name": "Left occipital",
+      "position": "0.44685047m -0.056499988m -1.167447m"
+    },
+    {
+      "id": "4115a98e2dea358f",
+      "name": "Left parietal",
+      "position": "0.70016631m 0.68010002m -0.77735879m"
+    },
+    {
+      "id": "4234d03b87a5509a",
+      "name": "Left temporal",
+      "position": "0.78872579m -0.2561m -0.20400402m"
+    },
+    {
+      "id": "e0a0fbe1536ba2c5",
+      "name": "Medulla",
+      "position": "-0.0026029944m -1.2468m -0.23669101m"
+    },
+    {
+      "id": "bd7f010872c8e8dc",
+      "name": "Midbrain",
+      "position": "-0.0026409924m -0.2094m 0.031848997m"
+    },
+    {
+      "id": "afb9713dbd07d2a1",
+      "name": "Pons",
+      "position": "-0.0025690049m -0.62200001m 0.0021950006m"
+    },
+    {
+      "id": "874fde6cb52a5df9",
+      "name": "Right frontal",
+      "position": "-0.64658408m 0.8194m 0.496672m"
+    },
+    {
+      "id": "5a736840785404d9",
+      "name": "Right hippocampus",
+      "position": "-0.54767899m -0.1445m 0.025435999m"
+    },
+    {
+      "id": "d903ac66acb78098",
+      "name": "Right lateral ventricle",
+      "position": "-0.39210148m 0.1469m -0.14800501m"
+    },
+    {
+      "id": "ca135f92444b1d5b",
+      "name": "Right occipital",
+      "position": "-0.45333559m -0.056600004m -1.16658m"
+    },
+    {
+      "id": "0f779c84ae2b0773",
+      "name": "Right parietal",
+      "position": "-0.70103669m 0.68119998m -0.78037499m"
+    },
+    {
+      "id": "2cf3ead89df287b3",
+      "name": "Right temporal",
+      "position": "-0.79073598m -0.25710001m -0.20102102m"
+    },
+    {
+      "id": "97dd9a331971295a",
+      "name": "Third ventricle",
+      "position": "-0.0030791014m 0.033100002m 0.10857199m"
+    }
+  ],
+  "reference-kidney": [
+    {
+      "id": "d13ced5481f6a5d4",
+      "name": "Left kidney",
+      "position": "1.5051912m 2.1661375m -0.251525m"
+    },
+    {
+      "id": "a1d6d9842d94d004",
+      "name": "Left renal artery",
+      "position": "0.96086002m 1.9545125m 0.11065748m"
+    },
+    {
+      "id": "7a423dc39ca22798",
+      "name": "Left ureter",
+      "position": "1.2479725m -0.13792491m 0.01829499m"
+    },
+    {
+      "id": "f9b25bb805ee5fb6",
+      "name": "Right kidney",
+      "position": "-1.5101325m 1.7051125m -0.04179126m"
+    },
+    {
+      "id": "2ef883c921073944",
+      "name": "Right renal artery",
+      "position": "-0.75004253m 1.9044249m 0.1973075m"
+    },
+    {
+      "id": "72d9ec1d68763d6b",
+      "name": "Right ureter",
+      "position": "-1.0625049m -0.41799998m -0.0072937608m"
+    }
+  ],
+  "reference-liver": [
+    {
+      "id": "49a781b442886def",
+      "name": "Artery",
+      "position": "-0.23311502m 0.29950002m 0.080627024m"
+    },
+    {
+      "id": "3ec58b65d9f8f82b",
+      "name": "Biliary",
+      "position": "-0.13460201m -0.20660001m 0.079172969m"
+    },
+    {
+      "id": "01462e2e987a4716",
+      "name": "Cystic",
+      "position": "-0.29881m -0.32210001m 0.20485301m"
+    },
+    {
+      "id": "78c981c530d773bf",
+      "name": "Gallbladder",
+      "position": "-0.69424903m -0.60170001m 0.629693m"
+    },
+    {
+      "id": "7e6949ad1925d5a4",
+      "name": "Hepatic veins",
+      "position": "-0.35671902m 0.43280002m 0.12574697m"
+    },
+    {
+      "id": "f4ed8b7ee1271f34",
+      "name": "Liver",
+      "position": "0m 0.083599985m 0m"
+    },
+    {
+      "id": "b65ffe0cec61786d",
+      "name": "Portal",
+      "position": "-0.23433304m 0.23070002m 0.033506989m"
+    }
+  ]
+}

@@ -277,3 +277,23 @@ html, body { font-family: Inter, system-ui, "Noto Sans Telugu", "Noto Sans Kanna
 [lang="gu"] { font-family: "Noto Sans Gujarati", "Nirmala UI", sans-serif; }
 [lang="pa"] { font-family: "Noto Sans Gurmukhi", "Nirmala UI", sans-serif; }
 [lang="or"] { font-family: "Noto Sans Oriya", "Nirmala UI", sans-serif; }
+
+/* Shared progress styling, including native progress elements. */
+progress {appearance:none;-webkit-appearance:none;display:block;height:9px;max-width:100%;border:0;border-radius:999px;overflow:hidden;background:hsl(var(--muted));--progress-start:#99567f;--progress-end:#d69dbd;color:var(--progress-end);}
+progress::-webkit-progress-bar{background:hsl(var(--muted));border-radius:999px}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--progress-start),var(--progress-end));border-radius:999px;transition:width .35s ease}
+progress::-moz-progress-bar{background:linear-gradient(90deg,var(--progress-start),var(--progress-end));border-radius:999px}
+progress[data-tone="gita"]{--progress-start:#9c743b;--progress-end:#e0c48b}
+progress[data-tone="skill"]{--progress-start:#8965b5;--progress-end:#c5a1df}
+progress[data-tone="tree"]{--progress-start:#397c57;--progress-end:#83c69a}
+progress[data-tone="academic"]{--progress-start:#6666a9;--progress-end:#a7a6e3}
+.achara-badge-art{clip-path:polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%);background:linear-gradient(145deg,var(--badge-color),#34303b 55%,var(--badge-color));padding:2px;}
+.achara-badge-inner{clip-path:inherit;background:linear-gradient(145deg,#302b38,#19171e);width:100%;height:100%;display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
+
+.achara-profile-frame{position:relative;display:inline-flex;width:100%;height:100%;aspect-ratio:1;align-items:center;justify-content:center;border-radius:50%;padding:3px;background:conic-gradient(from 35deg,var(--frame-color),var(--frame-light),var(--frame-color),#39333f,var(--frame-color),var(--frame-light),var(--frame-color));box-shadow:0 0 0 1px var(--frame-color);isolation:isolate;vertical-align:middle}
+.achara-frame-content{width:100%;height:100%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:hsl(var(--muted));border:1px solid var(--frame-color)}
+.achara-frame-rank{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);font-size:9px;line-height:13px;min-width:17px;padding:0 3px;text-align:center;border:1px solid var(--frame-color);border-radius:5px;background:#201d27;color:var(--frame-color);font-weight:700}
+.achara-profile-frame:after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:#ffffffa0;pointer-events:none;animation:achara-frame-reflect 7s linear infinite}
+@keyframes achara-frame-reflect{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.achara-profile-frame:after{animation:none}}

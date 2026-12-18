@@ -1,3 +1,5 @@
+import {normalizeMath} from "@/lib/normalizeMath";
+import {printStudy} from "@/lib/studyPrint";
 import { getLanguageLocale } from "@/lib/indianLanguages";
 
 import { motion } from "framer-motion";
@@ -30,7 +32,7 @@ const renderMathInText = (text: string): { html: string; hasMath: boolean } => {
   const PLACEHOLDER = (i: number) => `__ACHARA_MATH_${i}__`;
 
   // Extract display math first ($$...$$)
-  let working = text.replace(/\$\$([\s\S]*?)\$\$/g, (_, math) => {
+  let working = normalizeMath(text).replace(/\\\[([\s\S]*?)\\\]/g,(_,x)=>"$$"+x+"$$").replace(/\\\(([^\n]*?)\\\)/g,(_,x)=>"$"+x+"$").replace(/\$\$([\s\S]*?)\$\$/g, (_, math) => {
     hasMath = true;
     let rendered: string;
     try {
@@ -229,19 +231,7 @@ const GeneratedContent = ({ content, type, imageUrl }: GeneratedContentProps) =>
     toast({ title: "Summary downloaded", description: "Your plain text file includes the keywords." });
   };
 
-  const handleDownloadPdf = () => {
-    const printWindow = window.open("", "_blank");
-    if (!printWindow) {
-      toast({ title: "Popup blocked", description: "Allow popups to save the summary as a PDF.", variant: "destructive" });
-      return;
-    }
-    const safeContent = content.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    printWindow.document.write(`<!doctype html><html><head><title>${type} summary</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;color:#222;line-height:1.65;white-space:pre-wrap}h1{font-size:24px}strong{color:#a33b63}</style></head><body><h1>${type.charAt(0).toUpperCase() + type.slice(1)} summary</h1>${safeContent}</body></html>`);
-    printWindow.document.close();
-    printWindow.focus();
-    window.setTimeout(() => printWindow.print(), 250);
-    toast({ title: "PDF download ready", description: "Choose Save as PDF in the print dialog." });
-  };
+  const handleDownloadPdf = () => {void printStudy(type+' study material',content,imageUrl).catch(e=>toast({title:'Export failed',description:String(e),variant:'destructive'}));};
 
   const renderHighlightedText = (text: string) => {
     if (keywords.length === 0) return <MathText text={text} />;

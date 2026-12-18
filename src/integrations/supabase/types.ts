@@ -106,6 +106,10 @@ export type Database = {
       }
       focus_sessions: {
         Row: {
+          study_source: string
+          subject: string
+          topic: string
+          confidence: number | null
           ambient_sound: string | null
           beats_preset: string | null
           break_duration: number
@@ -123,6 +127,10 @@ export type Database = {
           user_id: string | null
         }
         Insert: {
+          study_source?: string
+          subject?: string
+          topic?: string
+          confidence?: number | null
           ambient_sound?: string | null
           beats_preset?: string | null
           break_duration: number
@@ -140,6 +148,10 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          study_source?: string
+          subject?: string
+          topic?: string
+          confidence?: number | null
           ambient_sound?: string | null
           beats_preset?: string | null
           break_duration?: number
@@ -320,9 +332,9 @@ export type Database = {
         ]
       }
       push_subscriptions: {
-        Row: {id:string;user_id:string;endpoint:string;p256dh:string;auth:string;created_at:string}
-        Insert: {id?:string;user_id:string;endpoint:string;p256dh:string;auth:string;created_at?:string}
-        Update: {id?:string;user_id?:string;endpoint?:string;p256dh?:string;auth?:string;created_at?:string}
+        Row: {id:string;user_id:string;endpoint:string;subscription:Json;created_at:string}
+        Insert: {id?:string;user_id:string;endpoint:string;subscription:Json;created_at?:string}
+        Update: {id?:string;user_id?:string;endpoint?:string;subscription?:Json;created_at?:string}
         Relationships: []
       }
       task_completions: {
@@ -345,6 +357,7 @@ export type Database = {
           id: string
           is_active: boolean
           visibility: "public" | "private"
+          workspace: "student" | "teacher"
           mode: string
           name: string
           starts_at: string | null
@@ -358,6 +371,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           visibility?: "public" | "private"
+          workspace?: "student" | "teacher"
           mode?: string
           name: string
           starts_at?: string | null
@@ -371,6 +385,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           visibility?: "public" | "private"
+          workspace?: "student" | "teacher"
           mode?: string
           name?: string
           starts_at?: string | null
@@ -473,6 +488,8 @@ export type Database = {
           phone_verified: boolean
           education_level: string
           institution: string | null
+          academic_board: string | null
+          academic_subjects: string[] | null
           class_name: string | null
           stream: string | null
           bio: string | null
@@ -491,6 +508,8 @@ export type Database = {
           phone_verified?: boolean
           education_level?: string
           institution?: string | null
+          academic_board?: string | null
+          academic_subjects?: string[] | null
           class_name?: string | null
           stream?: string | null
           bio?: string | null
@@ -509,6 +528,8 @@ export type Database = {
           phone_verified?: boolean
           education_level?: string
           institution?: string | null
+          academic_board?: string | null
+          academic_subjects?: string[] | null
           class_name?: string | null
           stream?: string | null
           bio?: string | null
@@ -619,6 +640,14 @@ export type Database = {
       is_room_member: {
         Args: { _room_id: string; _user_id: string }
         Returns: boolean
+      }
+      join_workspace_room: {
+        Args: { _workspace: "student" | "teacher"; _code: string; _display_name?: string }
+        Returns: { host: string; room_code: string; room_id: string; room_name: string }[]
+      }
+      list_workspace_rooms: {
+        Args: { _workspace: "student" | "teacher" }
+        Returns: { code: string; created_at: string; host_id: string; id: string; live_count: number; mode: string; name: string; target_minutes: number }[]
       }
       join_study_room: {
         Args: { _code: string; _display_name?: string }

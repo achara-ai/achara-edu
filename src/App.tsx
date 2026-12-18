@@ -1,10 +1,11 @@
+import StudyStopwatch from "@/components/focus/StudyStopwatch";
 import GreenPage from "./pages/GreenPage";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { Component, lazy, Suspense, type ComponentType, type ErrorInfo, type ReactNode } from "react";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
+import { Component, lazy, Suspense, type ComponentType, type ErrorInfo, type ReactNode, useEffect, useState } from "react";
 import PageSkeleton from "@/components/ui/PageSkeleton";
 import { Button } from "@/components/ui/button";
 import FloatingCopilot from "@/components/copilot/FloatingCopilot";
@@ -13,6 +14,7 @@ import FocusTimerProvider from "@/contexts/FocusTimerContext";
 import StudyAudioProvider from "@/contexts/StudyAudioContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import FocusPage from "./pages/FocusPage";
+import { pendingTeacherMeeting, rememberTeacherMeeting } from "@/lib/meetingWorkspace";
 
 const CHUNK_RECOVERY_KEY = "achara-chunk-recovery-path";
 
@@ -112,8 +114,11 @@ class PageLoadBoundary extends Component<{ children: ReactNode }, { hasError: bo
 
 const AuthPage = lazyPage(() => import("./pages/AuthPage"));
 const PublicInfoPage = lazyPage(() => import("./pages/PublicInfoPage"));
+const TeacherSmartboard = lazyPage(() => import("./components/teacher/Smartboard"));
 const Index = lazyPage(() => import("./pages/Index"));
 const RoutinesPage = lazyPage(() => import("./pages/RoutinesPage"));
+const AnalysisPage = lazyPage(() => import("./pages/AnalysisPage"));
+const AcademicPage = lazyPage(() => import("./pages/AcademicPage"));
 const StudyHub = lazyPage(() => import("./pages/StudyHub"));
 const StudyExtras = lazyPage(() => import("./pages/StudyExtras"));
 const StudyPage = lazyPage(() => import("./pages/StudyPage"));
@@ -136,7 +141,18 @@ const NotFound = lazyPage(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
-function GlobalCopilot(){const {user,loading}=useAuth();const location=useLocation();return !loading&&user&&location.pathname!=="/auth"?<FloatingCopilot key={user.id}/>:null;}
+function FileDropSupport(){useEffect(()=>{
+ const find=(e:DragEvent)=>{const t=e.target;if(!(t instanceof Element))return null;const label=t.closest('label');const input=t instanceof HTMLInputElement&&t.type==='file'?t:label?.querySelector<HTMLInputElement>('input[type=file]');return input&&!input.disabled?input:null};
+ const over=(e:DragEvent)=>{if(find(e)&&e.dataTransfer?.types.includes('Files'))e.preventDefault()};
+ const drop=(e:DragEvent)=>{const input=find(e);if(!input||!e.dataTransfer?.files.length)return;e.preventDefault();e.stopPropagation();const transfer=new DataTransfer();const accept=input.accept.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);for(const f of Array.from(e.dataTransfer.files)){if(accept.length&&!accept.some(a=>a.startsWith('.')?f.name.toLowerCase().endsWith(a):a.endsWith('/*')?f.type.startsWith(a.slice(0,-1)):f.type===a))continue;transfer.items.add(f);if(!input.multiple)break}if(transfer.files.length){input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}))}};
+ document.addEventListener('dragover',over,true);document.addEventListener('drop',drop,true);return()=>{document.removeEventListener('dragover',over,true);document.removeEventListener('drop',drop,true)}},[]);return null;}
+function GlobalCopilot(){const {user,loading}=useAuth();const location=useLocation();return !loading&&user&&location.pathname!=="/auth"&&!location.pathname.startsWith("/teacher")?<FloatingCopilot key={user.id}/>:null;}
+
+function StudentHomeOrTeacherInvite() {
+  const [target] = useState(pendingTeacherMeeting);
+  useEffect(() => { rememberTeacherMeeting(null); }, []);
+  return target ? <Navigate to={target} replace /> : <Index />;
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -154,8 +170,13 @@ const App = () => (
                   <Route path="/terms" element={<PublicInfoPage />} />
                   <Route path="/privacy" element={<PublicInfoPage />} />
                   <Route path="/welcome" element={<PublicInfoPage />} />
-                  <Route path="/" element={<ProtectedRoute><Index /></ProtectedRoute>} />
+                  <Route path="/" element={<ProtectedRoute><StudentHomeOrTeacherInvite /></ProtectedRoute>} />
+                  <Route path="/teacher" element={<ProtectedRoute><TeacherSmartboard /></ProtectedRoute>} />
+                  <Route path="/teacher/meetings" element={<ProtectedRoute><FocusMeetingsPage key="teacher-meetings" /></ProtectedRoute>} />
+                  <Route path="/teacher/meetings/:code" element={<ProtectedRoute><FocusRoomPage key="teacher-room" /></ProtectedRoute>} />
                   <Route path="/routines" element={<ProtectedRoute><RoutinesPage /></ProtectedRoute>} />
+                  <Route path="/study/analysis" element={<ProtectedRoute><AnalysisPage /></ProtectedRoute>} />
+                  <Route path="/study/academic" element={<ProtectedRoute><AcademicPage /></ProtectedRoute>} />
                   <Route path="/study" element={<ProtectedRoute><StudyHub /></ProtectedRoute>} />
                   <Route path="/study/generate" element={<ProtectedRoute><StudyPage /></ProtectedRoute>} />
                   <Route path="/study/:section" element={<ProtectedRoute><StudyExtras /></ProtectedRoute>} />
@@ -164,8 +185,8 @@ const App = () => (
                   <Route path="/focus/timer" element={<ProtectedRoute><FocusTimerPage /></ProtectedRoute>} />
                   <Route path="/focus/music" element={<ProtectedRoute><FocusMusicPage /></ProtectedRoute>} />
                   <Route path="/focus/analysis" element={<ProtectedRoute><FocusAnalysisPage /></ProtectedRoute>} />
-                  <Route path="/focus/meetings" element={<ProtectedRoute><FocusMeetingsPage /></ProtectedRoute>} />
-                  <Route path="/focus/meetings/:code" element={<ProtectedRoute><FocusRoomPage /></ProtectedRoute>} />
+                  <Route path="/focus/meetings" element={<ProtectedRoute><FocusMeetingsPage key="student-meetings" /></ProtectedRoute>} />
+                  <Route path="/focus/meetings/:code" element={<ProtectedRoute><FocusRoomPage key="student-room" /></ProtectedRoute>} />
                   <Route path="/more" element={<ProtectedRoute><MorePage /></ProtectedRoute>} />
                   <Route path="/green" element={<ProtectedRoute><GreenPage /></ProtectedRoute>} />
                   <Route path="/reviews" element={<ProtectedRoute><ReviewsPage /></ProtectedRoute>} />
@@ -180,7 +201,7 @@ const App = () => (
                 </Routes>
               </Suspense>
             </PageLoadBoundary>
-            <GlobalCopilot/>
+            <GlobalCopilot/><StudyStopwatch/><FileDropSupport/>
           </BrowserRouter>
         </TooltipProvider>
         </StudyAudioProvider>

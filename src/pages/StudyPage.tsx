@@ -1,3 +1,4 @@
+import {printStudy} from "@/lib/studyPrint";
 import { shouldSpeak } from "@/lib/speechPreferences";
 import { speakLongText } from "@/components/voice/VoiceButton";
 import { useState, useEffect, useMemo, useRef } from "react";
@@ -260,30 +261,7 @@ const StudyPage = () => {
     toast({ title: "Exported as text!" });
   };
 
-  const escapeHtml = (s: string) =>
-    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-  const exportAsPdf = (item: HistoryItem) => {
-    const win = window.open("", "_blank");
-    if (!win) { toast({ title: "Popup blocked", variant: "destructive" }); return; }
-    const dateStr = format(new Date(item.created_at), "MMMM d, yyyy 'at' h:mm a");
-    const safeTopic = escapeHtml(item.topic);
-    const safeType = escapeHtml(item.study_type.charAt(0).toUpperCase() + item.study_type.slice(1));
-    const htmlContent = escapeHtml(item.content).replace(/\n/g, "<br>");
-    win.document.write(`<!DOCTYPE html><html><head><title>${safeTopic}</title><style>
-      body{font-family:Georgia,serif;max-width:700px;margin:40px auto;padding:0 20px;color:#1a1a1a;line-height:1.7}
-      h1{font-size:24px;margin-bottom:4px}
-      .meta{color:#666;font-size:13px;margin-bottom:24px;border-bottom:1px solid #e5e5e5;padding-bottom:12px}
-      .content{font-size:15px;white-space:pre-wrap}
-    </style></head><body>
-      <h1>${safeTopic}</h1>
-      <div class="meta">${safeType} · ${dateStr}</div>
-      <div class="content">${htmlContent}</div>
-    </body></html>`);
-    win.document.close();
-    setTimeout(() => { win.print(); }, 300);
-    toast({ title: "Print dialog opened!" });
-  };
+  const exportAsPdf = (item: HistoryItem) => {void printStudy(item.topic,item.content,item.image_url).catch(e=>toast({title:'Export failed',description:String(e),variant:'destructive'}));};
 
   const shareItem = async (item: HistoryItem) => {
     const text = `${item.topic}\n\n${item.content.slice(0, 1000)}`;
@@ -525,6 +503,13 @@ const StudyPage = () => {
       if (error) {
         // Enhanced error handling with specific error messages
         let errorMsg = error.message || "Failed to generate content";
+        const response = (error as {context?: Response}).context;
+        if(response instanceof Response){
+          try { const detail = await response.clone().json();
+            if(typeof detail?.error === "string") throw new Error(`${detail.error} (HTTP ${response.status})`);
+          } catch(e) { if(e instanceof Error && e.message.endsWith(`(HTTP ${response.status})`)) throw e; }
+          errorMsg += ` (HTTP ${response.status})`;
+        }
         if (errorMsg.includes("LOVABLE_API_KEY") || errorMsg.includes("LOVABLE_API_KEY")) {
           errorMsg = "Configuration error: AI service not properly configured. Please check the environment configuration.";
         } else if (errorMsg.includes("402") || errorMsg.includes("credit")) {

@@ -3,6 +3,8 @@ import { User, Session } from "@supabase/supabase-js";
 import {guestExpired,guestEnd} from "@/lib/guestAccess";
 import { supabase } from "@/integrations/supabase/client";
 
+import {disablePushNotifications, isolatePushAccount} from "@/lib/pushNotifications";
+
 interface AuthContextType {
   user: User | null;
   session: Session | null;
@@ -37,6 +39,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return;
       }
       setSession(next);setUser(next?.user ?? null);setLoading(false);
+      if(localStorage.getItem("achara-push-owner") && localStorage.getItem("achara-push-owner")!==next?.user.id) void isolatePushAccount(next?.user.id).catch(()=>console.warn("Push account cleanup failed"));
       if (next?.user.is_anonymous) {
         timer=setTimeout(()=>accept(next),Math.max(0,guestEnd(next.user)-Date.now()));
       }
@@ -47,6 +50,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const signOut = async () => {
+    await disablePushNotifications().catch(()=>isolatePushAccount());
     await supabase.auth.signOut();
   };
 

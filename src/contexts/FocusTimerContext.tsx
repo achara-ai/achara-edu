@@ -211,6 +211,7 @@ const FocusTimerProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const toggleTimer = useCallback(() => {
+    try {if(JSON.parse(localStorage.getItem("achara-stopwatch:"+user?.id)||"null")?.start!=null){return;}}catch{}
     setSnapshot((current) => {
       if (current.state === "complete") return current;
       if (current.isRunning) {
@@ -224,7 +225,7 @@ const FocusTimerProvider = ({ children }: { children: ReactNode }) => {
         endsAt: Date.now() + current.timeLeft * 1000,
       };
     });
-  }, []);
+  }, [user?.id]);
 
   const startFreshSession = useCallback((config: FocusTimerConfig) => {
     setSnapshot(current => ({...current,config,state:'focus',timeLeft:config.focusDuration*60,

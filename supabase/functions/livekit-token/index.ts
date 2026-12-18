@@ -7,6 +7,8 @@ import { AccessToken, TrackSource } from "npm:livekit-server-sdk@2";
 const allowedOrigins = new Set([
   "http://localhost:8080",
   "http://127.0.0.1:8080", "http://localhost:8081", "http://127.0.0.1:8081",
+  "http://localhost:8082", "http://127.0.0.1:8082",
+  "http://localhost:5173", "http://127.0.0.1:5173",
   "https://achara-edu.netlify.app",
   ...(Deno.env.get("APP_ORIGIN") ?? "")
     .split(",")
@@ -17,7 +19,7 @@ const allowedOrigins = new Set([
 const corsFor = (req: Request) => {
   const origin = req.headers.get("Origin") ?? "";
   const headers = new Headers({
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Content-Type": "application/json",
     "Vary": "Origin",

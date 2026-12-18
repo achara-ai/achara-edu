@@ -1,3 +1,4 @@
+import {MINIMUM_STREAK_MINUTES,getDailyFocusMinutes,getLocalDateKey} from "@/lib/focusStreak";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, TrendingUp, Target, Sparkles, Flame } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -10,6 +11,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { getNextWeekStartISO, getWeekStartDate, getWeekStartISO, suggestWeeklyTarget } from "@/lib/focusGoals";
 
+import StudyCalendar from "@/components/focus/StudyCalendar";
 interface Session {
   id: string;
   focus_duration: number;
@@ -36,7 +38,7 @@ const FocusAnalysisPage = () => {
   const [dailyTargetInput, setDailyTargetInput] = useState("90");
   const [nextWeekTarget, setNextWeekTarget] = useState(600);
   const [savingTarget, setSavingTarget] = useState(false);
-  const thisWeekStart = useMemo(() => getWeekStartDate(new Date()), []);
+  const thisWeekStart = useMemo(() => {const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6);return d}, []);
   const lastWeekStart = useMemo(() => {
     const date = new Date(thisWeekStart);
     date.setDate(date.getDate() - 7);
@@ -56,7 +58,8 @@ const FocusAnalysisPage = () => {
       const currentWeekKey = getWeekStartISO(thisWeekStart);
       const nextWeekKey = getWeekStartISO(nextWeekStart);
       const followingWeekKey = getNextWeekStartISO(nextWeekStart);
-      const todayKey = new Date().toLocaleDateString("en-CA");
+      const todayKey = getLocalDateKey(new Date());
+  const streakRemaining = Math.max(0, MINIMUM_STREAK_MINUTES-getDailyFocusMinutes(sessions,todayKey));
       const [{ data: sess }, { data: currentGoal }, { data: nextGoal }, { data: todayGoal }] = await Promise.all([
         supabase
           .from("focus_sessions")
@@ -103,7 +106,7 @@ const FocusAnalysisPage = () => {
   const thisWeekMinutes = useMemo(
     () =>
       sessions
-        .filter((s) => s.completed && new Date(s.created_at) >= thisWeekStart && new Date(s.created_at) < nextWeekStart)
+        .filter((s) => new Date(s.created_at) >= thisWeekStart && new Date(s.created_at) < nextWeekStart)
         .reduce((sum, s) => sum + minutesOf(s), 0),
     [sessions, thisWeekStart, nextWeekStart]
   );
@@ -113,7 +116,7 @@ const FocusAnalysisPage = () => {
       sessions
         .filter((s) => {
           const d = new Date(s.created_at);
-          return s.completed && d >= lastWeekStart && d < thisWeekStart;
+          return d >= lastWeekStart && d < thisWeekStart;
         })
         .reduce((sum, s) => sum + minutesOf(s), 0),
     [sessions, lastWeekStart, thisWeekStart]
@@ -123,7 +126,7 @@ const FocusAnalysisPage = () => {
     () =>
       new Set(
         sessions
-          .filter((s) => s.completed && new Date(s.created_at) >= thisWeekStart && new Date(s.created_at) < nextWeekStart)
+          .filter((s) => new Date(s.created_at) >= thisWeekStart && new Date(s.created_at) < nextWeekStart)
           .map((s) => new Date(s.created_at).toDateString())
       ).size,
     [sessions, thisWeekStart, nextWeekStart]
@@ -169,8 +172,9 @@ const FocusAnalysisPage = () => {
     toast.success(`Next week's target: ${formatDuration(suggestedTarget)} 🌸`);
   };
 
-  const todayKey = new Date().toLocaleDateString("en-CA");
-  const todayMinutes = sessions.filter(s => s.completed && new Date(s.created_at).toLocaleDateString("en-CA") === todayKey).reduce((sum, s) => sum + minutesOf(s), 0);
+  const todayKey = getLocalDateKey(new Date());
+  const streakRemaining = Math.max(0, MINIMUM_STREAK_MINUTES-getDailyFocusMinutes(sessions,todayKey));
+  const todayMinutes = sessions.filter(s => getLocalDateKey(s.created_at) === todayKey).reduce((sum, s) => sum + minutesOf(s), 0);
   const dayProgress = Math.min((todayMinutes / Math.max(dailyTarget, 1)) * 100, 100);
   const saveDailyTarget = async () => {
     if (!user) return;
@@ -211,6 +215,7 @@ const FocusAnalysisPage = () => {
           <div className="flex gap-2"><input aria-label="Daily target in minutes" type="number" min="0" max="1440" value={dailyTargetInput} onChange={e => setDailyTargetInput(e.target.value)} className="w-28 rounded-xl bg-muted px-3 py-2 text-sm text-foreground"/><span className="self-center text-xs text-muted-foreground">target minutes</span><button onClick={saveDailyTarget} className="ml-auto px-3 py-2 rounded-xl lotus-gradient text-primary-foreground text-sm">Save daily target</button></div>
         </section>
 
+        {!loading && <p className="text-xs text-muted-foreground flex items-center gap-2 mb-5"><Flame className="w-4 h-4 text-primary"/>{streakRemaining===0?'Today’s streak goal is complete.':`${streakRemaining} minutes remaining for today’s streak goal.`}</p>}
         {/* Weekly target */}
         <section className="glass-card rounded-2xl p-5 mb-5">
           <div className="flex items-center justify-between mb-3">
@@ -239,12 +244,14 @@ const FocusAnalysisPage = () => {
           </div>
         </section>
 
+        <StudyCalendar sessions={sessions}/>
+        <button className="text-primary text-sm mb-4" onClick={()=>navigate("/study/analysis")}>View Study Analysis →</button>
         {/* Charts */}
         {loading ? (
           <div className="glass-card rounded-2xl p-8 text-center text-sm text-muted-foreground">
             Loading your progress…
           </div>
-        ) : sessions.length === 0 ? (
+        ) : false ? (
           <div className="glass-card rounded-2xl p-8 text-center">
             <Flame className="w-6 h-6 text-primary mx-auto mb-3" />
             <p className="text-sm text-muted-foreground">

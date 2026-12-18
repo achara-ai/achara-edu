@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, AreaChart, Area, PieChart, Pie, Cell } from "recharts";
 import { cn, formatDuration } from "@/lib/utils";
-import { getCurrentFocusStreak } from "@/lib/focusStreak";
+import { getCurrentFocusStreak, getLocalDateKey } from "@/lib/focusStreak";
 
 interface FocusSession {
   id: string;
@@ -39,7 +39,7 @@ const FocusAnalytics = ({ sessions }: FocusAnalyticsProps) => {
   const daysBack = range === "week" ? 7 : 30;
   const cutoff = useMemo(() => {
     const date = new Date(now);
-    date.setDate(date.getDate() - daysBack);
+    date.setHours(0,0,0,0);date.setDate(date.getDate() - daysBack + 1);
     return date;
   }, [now, daysBack]);
 
@@ -54,11 +54,11 @@ const FocusAnalytics = ({ sessions }: FocusAnalyticsProps) => {
     for (let i = daysBack - 1; i >= 0; i--) {
       const d = new Date(now);
       d.setDate(d.getDate() - i);
-      const key = d.toISOString().split("T")[0];
+      const key = getLocalDateKey(d);
       map[key] = 0;
     }
     filtered.forEach((s) => {
-      const key = new Date(s.created_at).toISOString().split("T")[0];
+      const key = getLocalDateKey(s.created_at);
       if (map[key] !== undefined) {
         map[key] += s.focus_duration * s.cycles_completed;
       }

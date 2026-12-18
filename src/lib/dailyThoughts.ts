@@ -1,0 +1,96 @@
+// Original Āchāra reflections. No invented celebrity attributions.
+const shared = [
+ 'Change begins with one honest choice, repeated with patience.',
+ 'Kindness costs little, yet it can make someone’s difficult day easier.',
+ 'Let your ambition make room for the wellbeing of others.',
+ 'A meaningful goal may ask you to give up a distraction, never your health or dignity.',
+ 'Humanity grows when we listen before we judge.',
+ 'You can begin again without denying what you have learned.',
+ 'Choose integrity even when nobody is watching.',
+ 'Give your time generously, and remember that your own needs matter too.',
+ 'Courage is asking for help when you need it.',
+ 'A mistake is information, not a verdict on your worth.',
+ 'The way you treat people matters as much as what you achieve.',
+ 'Do what you can today; tomorrow can have a different plan.',
+ 'Let gratitude remind you of what is already good.',
+ 'Forgiveness can make room for peace without excusing harm.',
+ 'Discipline is choosing what matters while leaving time to rest.',
+ 'A little patience can turn disagreement into understanding.',
+ 'Share what you know without making anyone feel small.',
+ 'A life of purpose is built in ordinary, thoughtful moments.',
+ 'Respect differences; another perspective may teach you something.',
+ 'Do not measure your journey by someone else’s timetable.',
+ 'Giving up a small convenience can make room for a bigger purpose.',
+ 'Be responsible for your choices and gentle with your growth.',
+ 'Hope grows through actions, not through pretending difficulties do not exist.',
+ 'Help someone because it matters, not because you expect a reward.',
+ 'Success is more meaningful when it does not come at another person’s expense.',
+ 'Rest is part of perseverance, not its opposite.',
+ 'Choose curiosity over assumptions and compassion over contempt.',
+ 'A better world begins with how we treat the people beside us.',
+ 'Honesty gives trust a place to grow.',
+ 'You can be determined and still change your mind when you learn more.',
+ 'Giving and receiving support are both signs of strength.',
+ 'When life changes, allow yourself time to find a new direction.',
+ 'Celebrate another person’s progress without diminishing your own.',
+ 'Keep your promises, including the ones you make to yourself.',
+ 'Service is meaningful when it is freely chosen, not demanded.',
+ 'Learn to distinguish what is urgent from what is important.',
+ 'Leave the people and places you encounter a little better when you can.',
+ 'A setback can be a reason to adjust your plan, not abandon your values.',
+ 'True confidence leaves room for admitting what you do not know.',
+ 'Let the future inspire you without stealing the peace of today.',
+ 'Practice kindness toward yourself as well as toward others.',
+ 'Every person deserves respect, not only those who agree with you.',
+ 'The strength of a community is in how it cares for its members.',
+ 'Choose progress that you can sustain over progress that exhausts you.',
+ 'A difficult conversation can be an opportunity for understanding.',
+ 'Make decisions that your future self can live with peacefully.',
+ 'Your worth is not measured by marks, productivity or applause.',
+ 'Small acts of fairness can have lasting effects.',
+ 'Stand up for what is right without forgetting to listen.',
+ 'Use knowledge to improve lives, not to prove superiority.',
+ 'Even when the outcome is uncertain, a thoughtful effort has value.',
+ 'Learn from the past, participate in the present and prepare for the future.',
+ 'The world needs your kindness as well as your skills.',
+ 'You can set boundaries and still be a generous person.',
+ 'Choose cooperation when competition would only divide people.',
+ 'A good habit is a gift you give your future self.',
+ 'Make room for wonder in the middle of everyday responsibilities.',
+ 'Treat people as individuals, not as assumptions.',
+ 'When a plan fails, look for the lesson and a different path.',
+ 'A peaceful mind and a caring heart are worth protecting.',
+ 'Let your words build understanding rather than fear.',
+ 'The smallest sincere effort can be the beginning of change.',
+];
+const student = [
+ 'Learn to understand, not only to remember.',
+ 'Ask the question you are unsure about; curiosity is worth protecting.',
+ 'A healthy routine includes study, play, rest and connection.',
+ 'Be proud of a concept understood, not just a page completed.',
+ 'Use your knowledge to help someone else learn.',
+ 'A result shows how one attempt went, not who you are.',
+ 'Choose a steady effort instead of a race against your classmates.',
+ 'Learning is stronger when you can explain it in your own words.',
+];
+const teacher = [
+ 'Teach with patience; every learner arrives with a different story.',
+ 'A classroom becomes stronger when every learner feels welcome.',
+ 'The best explanation invites another thoughtful question.',
+ 'Offer feedback that guides improvement without diminishing confidence.',
+ 'Teach the reason behind the answer, and make room for discovery.',
+ 'A teacher’s kindness can remain with a learner long after a lesson.',
+ 'Give learners time to think and permission to ask for help.',
+ 'Keep learning, even while you teach.',
+];
+// Interleave learning-specific reflections with a broad range of life values.
+function pool(mode: 'student'|'teacher') {
+ const own = mode === 'teacher' ? teacher : student;
+ return shared.flatMap((text, i) => i % 8 === 0 ? [text, own[Math.floor(i / 8)]] : [text]);
+}
+export function dailyThought(mode: 'student'|'teacher', now = new Date()) {
+ const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+ const items = pool(mode);
+ const index = ((day + (mode === 'teacher' ? 17 : 0)) % items.length + items.length) % items.length;
+ return { text: items[index], author: 'Āchāra' };
+}

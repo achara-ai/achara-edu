@@ -1,3 +1,5 @@
+import {EarnedProfileFrame} from "@/components/study/ProfileFrame";
+import {useAuth} from "@/contexts/AuthContext";
 
 import { useEffect, useRef } from "react";
 import {
@@ -18,6 +20,7 @@ export default function ParticipantTile({
   avatarUrl,
   displayName,
 }: ParticipantTileProps) {
+  const {user}=useAuth();
   const cameraRef = useRef<HTMLVideoElement>(null);
   const screenRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -62,6 +65,7 @@ export default function ParticipantTile({
 
   const initial = participantName.charAt(0).toUpperCase();
 
+  const avatar = <div className="achara-meeting-avatar relative overflow-hidden flex items-center justify-center rounded-full bg-white/15 font-semibold">{initial}{avatarUrl&&<img key={avatarUrl} src={avatarUrl} alt="Participant profile" className="absolute inset-0 w-full h-full object-cover" onError={e=>{e.currentTarget.style.display="none";}}/>}</div>;
   // Attach camera video.
   useEffect(() => {
     const element = cameraRef.current;
@@ -102,7 +106,7 @@ export default function ParticipantTile({
   }, [audioTrack, isLocal]);
 
   return (
-    <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
+    <div className="achara-video-tile relative overflow-hidden rounded-xl bg-[#222126]">
 
       {/* Main screen-sharing display */}
       {hasScreenShare && (
@@ -133,16 +137,7 @@ export default function ParticipantTile({
       {/* Avatar when no video is available */}
       {!hasCamera && !hasScreenShare && (
         <div className="absolute inset-0 flex items-center justify-center text-white">
-          <div className="relative overflow-hidden flex h-24 w-24 items-center justify-center rounded-full bg-white/15 text-xl font-semibold">
-            {initial}
-            {avatarUrl&&<img
-              key={avatarUrl}
-              src={avatarUrl}
-              alt="Participant profile"
-              className="absolute inset-0 w-full h-full object-cover"
-              onError={e=>{e.currentTarget.style.display="none";}}
-            />}
-          </div>
+          {isLocal&&user?<div className="achara-meeting-frame"><EarnedProfileFrame owner={user.id}>{avatar}</EarnedProfileFrame></div>:avatar}
         </div>
       )}
 
@@ -165,8 +160,8 @@ export default function ParticipantTile({
       )}
 
       {/* Participant name */}
-      <div className="absolute top-3 right-3 z-20 max-w-[70%] truncate rounded-lg bg-black/75 px-3 py-1 text-sm text-white">
-        {participantName}
+      <div className="absolute bottom-2 left-2 z-20 max-w-[90%] truncate rounded-md bg-black/70 px-2 py-1 text-xs text-white">
+        {audioPublication?.isMuted!==false ? "🔇 " : ""}{participantName}
         {isLocal ? " (You)" : ""}
       </div>
     </div>

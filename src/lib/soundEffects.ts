@@ -75,14 +75,15 @@ export const soundEffectsEnabled = () => {
   }
 };
 
-export const playSound = (effect: SoundEffect, force = false) => {
+export const playSound = async (effect: SoundEffect, force = false) => {
   if (speechActive || (!force && !soundEffectsEnabled()) || Number(localStorage.getItem("achara-sfx-volume")||65)===0) return;
   try {
     const audioWindow = window as Window & { webkitAudioContext?: typeof AudioContext };
     const Ctor = window.AudioContext || audioWindow.webkitAudioContext;
     if (!Ctor) return;
     if (!ctx || ctx.state === "closed") ctx = new Ctor();
-    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    if (ctx.state !== "running") await ctx.resume().catch(() => {});
+    if(ctx.state!=="running"||speechActive||(!force&&!soundEffectsEnabled()))return;
 
     const { freqs, duration, type } = TONES[effect];
     const now = ctx.currentTime;
@@ -107,3 +108,6 @@ export const playSound = (effect: SoundEffect, force = false) => {
     // audio is a nicety — never break the UI
   }
 };
+
+// Unlock audio only after a real user gesture. Never play an unsolicited sound.
+if(typeof window!=='undefined'){const unlock=()=>{try{const Ctor=window.AudioContext||(window as Window & {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;if(!Ctor)return;if(!ctx||ctx.state==='closed')ctx=new Ctor();if(ctx.state!=='running')void ctx.resume().catch(()=>{});}catch{}};window.addEventListener('pointerdown',unlock,{passive:true});window.addEventListener('keydown',unlock);}

@@ -1,5 +1,6 @@
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { teacherMeetingReturn } from '@/lib/meetingWorkspace';
 import PageSkeleton from '@/components/ui/PageSkeleton';
 
 /**
@@ -8,7 +9,9 @@ import PageSkeleton from '@/components/ui/PageSkeleton';
  */
 export default function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
+  const location = useLocation();
+  const returnPath = teacherMeetingReturn(location.pathname);
   if (loading) return <PageSkeleton />;
-  if (!user) return <Navigate to="/auth" replace />;
+  if (!user) return <Navigate to={returnPath ? `/auth?teacherReturn=${encodeURIComponent(returnPath)}` : "/auth"} replace />;
   return <>{children}</>;
 }

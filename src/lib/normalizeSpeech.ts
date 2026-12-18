@@ -1,3 +1,5 @@
+import {normalizeMath} from "./normalizeMath";
+import { verbalizeMath } from "./mathSpeech";
 import {prepareHinglishSpeech} from "./hinglishSpeech";
 
 const supported = [
@@ -55,7 +57,7 @@ export function normalizeSpeechText(
   const name=brand[lang]||brand.en;
   const unit=degree[lang]||degree.en;
 
-  let text=input.normalize("NFKC");
+  let text=verbalizeMath(normalizeMath(input)).normalize("NFKC");
 
   // Preserve the final vowel in the brand name.
   text=text.replace(
@@ -140,6 +142,7 @@ export function normalizeSpeechText(
   text=text.replace(/\*\*([^*]+)\*\*/g,"$1");
   text=text.replace(/^\s*#{1,6}\s*/gm,"");
   text=text.replace(/`([^`]+)`/g,"$1");
+  text=text.replace(/^\s*[-*+]\s+/gm, "").replace(/\*{1,2}([^*]+)\*{1,2}/g,"$1");
 
   if(lang==="hinglish")text=prepareHinglishSpeech(text);
   return text.replace(/[ \t]+/g," ").trim();

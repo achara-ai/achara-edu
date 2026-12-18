@@ -226,12 +226,12 @@ export default function MeetingSettings({
   return <section
     role="dialog"
     aria-label="Meeting settings"
-    className="absolute inset-0 z-30 bg-black/70 flex items-center justify-center p-4">
+    className="achara-meeting-settings">
 
-    <div className="bg-background border rounded-2xl w-full max-w-lg max-h-full overflow-y-auto p-5 space-y-4">
+    <div className="bg-background rounded-xl w-full h-full overflow-y-auto p-4 space-y-4">
 
       <header className="flex items-center justify-between">
-        <h2 className="font-semibold text-lg">Audio & Video</h2>
+        <h2 className="font-semibold text-lg">Meeting settings</h2>
 
         <button className="border rounded-lg px-3 py-2"
           onClick={onClose}>Done</button>

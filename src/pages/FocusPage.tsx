@@ -68,7 +68,7 @@ const FocusPage = () => {
         description="Your calm focus space: Pomodoro and deep-work timers, study music, and live study meetings."
         path="/focus"
       />
-      <div className="min-h-screen px-6 pt-8 pb-24">
+      <div className="achara-focus max-w-5xl mx-auto min-h-screen px-4 sm:px-6 pt-8 pb-24">
         <header className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-3xl font-serif font-semibold text-foreground">Focus</h1>

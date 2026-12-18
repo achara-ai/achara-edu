@@ -1,3 +1,6 @@
+import "./meeting-layout.css";
+import lotusIcon from "@/assets/new-logo.png";
+import MeetingBackgrounds,{backgroundPath,type BackgroundChoice} from "./MeetingBackgrounds";
 import {
   useMeetingModeration,HostPermissions
 } from "./MeetingModeration";
@@ -8,6 +11,7 @@ import {functionError} from "@/lib/speechPreferences";
 import { useCallback, useEffect, useState, useRef } from "react";
 import {
   Room,
+  LocalVideoTrack,
   RoomEvent,
   Track,
   type Participant,
@@ -22,7 +26,7 @@ import {
   PhoneOff,
   Loader2,
   MessageSquare,
-  Send,
+  Send, Users, Maximize, Settings, Hand, Smile, PenLine, X, Link2,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import ParticipantTile from "./ParticipantTile";
@@ -51,8 +55,29 @@ export default function LiveMeeting({
   const [retry,setRetry]=useState(0);
   const [reconnecting,setReconnecting]=useState(false);
   const [activeSpeaker,setActiveSpeaker]=useState("");
-  const [view,setView]=useState<"gallery"|"speaker"|"presentation">("gallery");
+  const [view,setView]=useState<"gallery"|"speaker"|"presentation">("speaker");
   const [settingsOpen,setSettingsOpen]=useState(false);
+  const [peopleOpen,setPeopleOpen]=useState(false),[reactionOpen,setReactionOpen]=useState(false);
+  const [background,setBackground]=useState<BackgroundChoice>('none'),[effectBusy,setEffectBusy]=useState(false);
+  const effectLock=useRef(false);
+  const processorRef=useRef<{track:LocalVideoTrack;processor:Awaited<ReturnType<typeof import('@livekit/track-processors')['BackgroundProcessor']>>}|null>(null);
+  async function applyBackground(choice:BackgroundChoice){
+    if(effectLock.current||!room)return;
+    const track=room.localParticipant.getTrackPublication(Track.Source.Camera)?.track;
+    if(!(track instanceof LocalVideoTrack)||!room.localParticipant.isCameraEnabled){toast.info('Turn on your camera first.');return;}
+    effectLock.current=true;setEffectBusy(true);
+    try{
+      const old=processorRef.current;
+      if(choice==='none'){if(old?.track===track)await old.processor.switchTo({mode:'disabled'});setBackground('none');return;}
+      const sdk=await import('@livekit/track-processors');
+      if(!sdk.supportsBackgroundProcessors())throw Error('Background effects are not available on this device.');
+      const options=choice==='blur'||choice==='strong-blur'?{mode:'background-blur' as const,blurRadius:choice==='blur'?10:22}:{mode:'virtual-background' as const,imagePath:new URL(backgroundPath(choice),window.location.origin).href};
+      if(old?.track===track)await old.processor.switchTo(options);
+      else{const processor=sdk.BackgroundProcessor(options);await track.setProcessor(processor);processorRef.current={track,processor};}
+      setBackground(choice);
+    }catch(error){console.warn('Camera effect failed',error);setBackground('none');try{await room.localParticipant.setCameraEnabled(false);setCameraEnabled(false);await track.stopProcessor().catch(()=>{});processorRef.current=null;}catch{}toast.error('Could not apply the effect. Check your camera before turning it on again.');}
+    finally{effectLock.current=false;setEffectBusy(false);}
+  }
   const [rename,setRename]=useState(roomName);
   const [hostBusy,setHostBusy]=useState(false);
   const hostAction=async(action:'kick'|'mute'|'end'|'delete',identity?:string)=>{
@@ -60,7 +85,7 @@ export default function LiveMeeting({
     setHostBusy(true);
     const {data,error}=await supabase.functions.invoke('meeting-host-action',{body:{roomId,action,identity}});
     setHostBusy(false);
-    if(error||!data?.ok){toast.error(data?.error||await functionError(error,'Host action failed'));return;}
+    if(error||!data?.ok){toast.error(await functionError(error,'Host action failed'));return;}
     toast.success(`Host action ${action} completed`);
     if(action==='end'||action==='delete')onLeave();
   };
@@ -151,14 +176,16 @@ export default function LiveMeeting({
               const body = await context.clone().json() as { error?: string; message?: string };
               detail = body.error || body.message || "";
             } catch { /* non-JSON error response */ }
-            throw new Error(`Meeting service returned HTTP ${context.status}${detail ? `: ${detail}` : ""}.`);
+            console.error("Meeting request failed",context.status,detail);
+            throw new Error(context.status===401?"Your session expired. Sign in again.":context.status===403?"You do not have access to this meeting.":"Unable to join the class. Please reconnect.");
           }
-          throw new Error("Cannot reach the Supabase meeting function. Confirm that livekit-token is deployed to the Supabase project in .env, check your internet connection and browser Console/Network tab.");
+          console.error("Meeting connection request failed",error);
+          throw new Error("Unable to reach the meeting. Check your connection and reconnect.");
         }
 
         if (!data?.token || !data?.serverUrl) {
           throw new Error(
-            data?.error || "Meeting token unavailable"
+            "Unable to connect to the class. Please reconnect."
           );
         }
 
@@ -251,7 +278,7 @@ export default function LiveMeeting({
 
 
         if(!cancelled){
-          setCameraEnabled(false);
+          setCameraEnabled(false);setBackground('none');processorRef.current=null;
           setMicEnabled(false);
           setScreenSharing(false);
         }
@@ -314,10 +341,11 @@ export default function LiveMeeting({
     if (!room) return;
 
     try {
+      if(effectLock.current)return;
       const next = !cameraEnabled;
-
       await room.localParticipant.setCameraEnabled(next);
       setCameraEnabled(next);
+      if(!next){setBackground('none');const old=processorRef.current;if(old){await old.track.stopProcessor().catch(()=>{});processorRef.current=null;}}
     } catch (error) {
       console.error("Camera toggle failed:", error);
       toast.error("Could not change camera settings");
@@ -389,7 +417,7 @@ export default function LiveMeeting({
       const {data,error} = await supabase.functions.invoke("analyze-meeting", {
         body:{roomId,messages:chatMessages.map(({sender,body}) => ({sender,body}))}
       });
-      if(error || !data?.summary) throw new Error(data?.error || "Unable to analyze chat");
+      if(error || !data?.summary) throw new Error("Unable to analyze chat");
       setAnalysis(data.summary);
     } catch(error) { toast.error(error instanceof Error ? error.message : "AI analysis failed"); }
     finally { setAnalyzing(false); }
@@ -454,9 +482,9 @@ export default function LiveMeeting({
   }
 
   return (
-    <div ref={meetingElement} className="fixed inset-0 z-[100] bg-background p-3 flex flex-col gap-3 overflow-hidden">
+    <div ref={meetingElement} className="achara-meeting-room fixed inset-0 z-[100] bg-background p-3 flex flex-col gap-2 overflow-hidden">
       <header className="flex items-center gap-2 flex-wrap shrink-0">
-        <div className="flex-1 min-w-0">
+        <img src={lotusIcon} alt="ĀCHĀRA" className="w-8 h-8 object-contain"/><div className="flex-1 min-w-0">
           <h2 className="font-semibold truncate">{roomName}</h2>
           <p className="text-xs text-muted-foreground">
             {reconnecting?"Reconnecting…":"Connected"}
@@ -474,8 +502,8 @@ export default function LiveMeeting({
         </select>
 
         <button className="border rounded-lg px-3 py-2 text-sm"
-          onClick={()=>setSettingsOpen(true)}>
-          Settings
+          onClick={()=>{setSettingsOpen(v=>!v);setPeopleOpen(false);setChatOpen(false)}} title="Meeting settings" aria-label="Meeting settings">
+          <Settings className="w-4 h-4 inline"/>
           {!!moderation.state?.requests.filter(
             r=>r.status==="pending"
           ).length&&
@@ -493,23 +521,36 @@ export default function LiveMeeting({
               toast.success("Invite link copied");
             }catch{toast.error("Unable to copy invite")}
           }}>
-          Invite
+          <Link2 className="w-4 h-4 inline"/> Invite
         </button>
+        <button className="border rounded-lg p-2" aria-label="Fullscreen" title="Fullscreen" onClick={async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await meetingElement.current?.requestFullscreen()}catch{toast.error("Fullscreen is unavailable on this device")}}}><Maximize className="w-4 h-4"/></button>
       </header>
 
       {reconnecting&&
         <div role="status" className="text-xs border rounded-lg p-2">
-          Connection interrupted. LiveKit is restoring the call.
+          Connection interrupted. Reconnecting…
         </div>}
 
-      <div className="flex flex-wrap gap-2 items-center"><button className="border rounded-lg p-2 text-sm" onClick={async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await meetingElement.current?.requestFullscreen();}catch{toast.error('Fullscreen is unavailable on this device')}}}>Fullscreen</button><button className="border rounded-lg p-2 text-sm" onClick={toggleHand}>{room&&raised[room.localParticipant.identity]?'Lower hand':'Raise hand'} ✋</button><button className="border rounded-lg p-2 text-sm" disabled={!moderation.state?.whiteboard}
-       onClick={()=>setBoardOpen(x=>!x)}>
-       {moderation.state?.whiteboard?"Whiteboard":"Whiteboard disabled"}
-       </button>{REACTIONS.map(emoji=><button key={emoji} className="border rounded-lg p-2" aria-label={'React '+emoji} onClick={()=>{addReaction(displayName+' '+emoji);void sendSignal({kind:'reaction',emoji})}}>{emoji}</button>)}</div>
       {Object.values(raised).length>0&&<p className="text-sm text-primary">Hands raised: {Object.values(raised).join(', ')}</p>}
       <div aria-live="polite" className="flex flex-wrap gap-2">{reactions.map(r=><span key={r.id} className="bg-muted rounded-lg p-2 text-sm">{r.text}</span>)}</div>
-      {boardOpen&&moderation.state?.whiteboard&&<div className="glass-card rounded-2xl p-3 space-y-2"><p className="text-xs text-muted-foreground">Live shared board · strokes are exchanged while connected; earlier strokes are not synced to late joiners.</p><div className="flex gap-2">{['#e879a5','#ffffff','#60a5fa','#4ade80'].map(c=><button key={c} aria-label={'Pen '+c} style={{background:c}} className={'rounded-full w-8 h-8 '+(c===color?'ring-2 ring-primary':'')} onClick={()=>setColor(c)}/>)}<button className="border rounded p-1 text-sm" onClick={()=>{if(confirm('Clear your local view? This does not clear other participants’ boards.'))setStrokes([])}}>Clear local</button></div><svg viewBox="0 0 800 440" className="w-full rounded-xl bg-slate-950 touch-none" onPointerDown={e=>{const r=e.currentTarget.getBoundingClientRect();lastPoint.current={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(!lastPoint.current)return;const r=e.currentTarget.getBoundingClientRect();const next={x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};if(Math.hypot(next.x-lastPoint.current.x,next.y-lastPoint.current.y)<.006)return;const stroke={x1:lastPoint.current.x,y1:lastPoint.current.y,x2:next.x,y2:next.y,color};lastPoint.current=next;setStrokes(old=>[...old.slice(-2999),stroke]);void sendSignal({kind:'stroke',...stroke})}} onPointerUp={()=>lastPoint.current=null} onPointerCancel={()=>lastPoint.current=null}>{strokes.map((s,i)=><line key={i} x1={s.x1*800} y1={s.y1*440} x2={s.x2*800} y2={s.y2*440} stroke={s.color} strokeWidth="3" strokeLinecap="round"/>)}</svg></div>}
-      {isHost && <details className="border rounded-xl p-2 shrink-0 max-h-[35vh] overflow-y-auto" aria-label="Host controls">
+      <div className={'achara-meeting-stage '+((peopleOpen||chatOpen||settingsOpen)?'has-side':'')}>
+        <div className={`achara-meeting-videos ${view==='gallery'?'gallery':'speaker'} ${participants.length===1?'single':''} ${boardOpen?'board-active':''}`} style={{'--film-count':Math.max(1,participants.length-1),'--gallery-columns':Math.max(1,Math.min(3,Math.ceil(Math.sqrt(participants.length)))),'--gallery-rows':Math.max(1,Math.ceil(participants.length/Math.min(3,Math.ceil(Math.sqrt(participants.length))||1)))} as React.CSSProperties}>
+        {participants.map(participant=>{const featured=participant.identity===(participants.find(p=>p.getTrackPublication(Track.Source.ScreenShare)?.track)?.identity||(view==='presentation'?undefined:participants.find(p=>p.identity===activeSpeaker)?.identity)||participants[0]?.identity);return <div key={participant.identity} className={'achara-meeting-cell '+(featured?'featured':'')}><ParticipantTile participant={participant} avatarUrl={moderation.avatars[participant.identity]} displayName={moderation.names[participant.identity]} isLocal={participant.identity===room.localParticipant.identity}/></div>})}
+        </div>
+        {boardOpen&&moderation.state?.whiteboard&&<div className="achara-meeting-board glass-card rounded-xl p-3 space-y-2"><p className="text-xs text-muted-foreground">Live shared board · strokes are exchanged while connected; earlier strokes are not synced to late joiners.</p><div className="flex gap-2">{['#e879a5','#ffffff','#60a5fa','#4ade80'].map(c=><button key={c} aria-label={'Pen '+c} style={{background:c}} className={'rounded-full w-8 h-8 '+(c===color?'ring-2 ring-primary':'')} onClick={()=>setColor(c)}/>)}<button className="border rounded p-1 text-sm" onClick={()=>{if(confirm('Clear your local view? This does not clear other participants’ boards.'))setStrokes([])}}>Clear local</button></div><svg viewBox="0 0 800 440" className="w-full rounded-xl bg-slate-950 touch-none" onPointerDown={e=>{const r=e.currentTarget.getBoundingClientRect();lastPoint.current={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(!lastPoint.current)return;const r=e.currentTarget.getBoundingClientRect();const next={x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};if(Math.hypot(next.x-lastPoint.current.x,next.y-lastPoint.current.y)<.006)return;const stroke={x1:lastPoint.current.x,y1:lastPoint.current.y,x2:next.x,y2:next.y,color};lastPoint.current=next;setStrokes(old=>[...old.slice(-2999),stroke]);void sendSignal({kind:'stroke',...stroke})}} onPointerUp={()=>lastPoint.current=null} onPointerCancel={()=>lastPoint.current=null}>{strokes.map((s,i)=><line key={i} x1={s.x1*800} y1={s.y1*440} x2={s.x2*800} y2={s.y2*440} stroke={s.color} strokeWidth="3" strokeLinecap="round"/>)}</svg></div>}
+      </div>
+      <div className="achara-call-toolbar">
+        <button onClick={toggleMic} aria-label={micEnabled?'Mute microphone':'Enable microphone'} title="Microphone" className={!micEnabled?'inactive':''}>{micEnabled?<Mic/>:<MicOff/>}<span>Mic</span></button>
+        <button disabled={effectBusy} onClick={toggleCamera} aria-label={cameraEnabled?'Turn camera off':'Turn camera on'} title="Camera" className={!cameraEnabled?'inactive':''}>{cameraEnabled?<Video/>:<VideoOff/>}<span>Camera</span></button>
+        <button disabled={moderation.working} onClick={toggleScreenShare} aria-label={shareLabel} title={shareLabel} className={screenSharing?'selected':''}>{screenSharing?<MonitorOff/>:<MonitorUp/>}<span>Share</span></button>
+        <button onClick={()=>{setPeopleOpen(v=>!v);setChatOpen(false);setSettingsOpen(false)}} aria-label="Participants" title="Participants" className={peopleOpen?'selected':''}><Users/><span>People</span></button>
+        <button onClick={()=>{setChatOpen(v=>!v);setPeopleOpen(false);setSettingsOpen(false)}} aria-label="Chat" title="Chat" className={chatOpen?'selected':''}><MessageSquare/><span>Chat</span></button>
+        <button onClick={toggleHand} aria-label="Raise or lower hand" title="Raise hand" className={raised[room.localParticipant.identity]?'selected':''}><Hand/><span>Hand</span></button>
+        <button disabled={!moderation.state?.whiteboard} onClick={()=>setBoardOpen(v=>!v)} aria-label="Whiteboard" title={moderation.state?.whiteboard?'Whiteboard':'Whiteboard unavailable'} className={boardOpen?'selected':''}><PenLine/><span>Board</span></button>
+        <div className="relative"><button onClick={()=>setReactionOpen(v=>!v)} aria-label="Reactions" title="Reactions"><Smile/><span>React</span></button>{reactionOpen&&<div className="absolute bottom-full left-1/2 -translate-x-1/2 z-30 flex bg-card border rounded-xl p-1">{REACTIONS.map(emoji=><button key={emoji} onClick={()=>{addReaction(displayName+' '+emoji);void sendSignal({kind:'reaction',emoji});setReactionOpen(false)}} aria-label={'React '+emoji}>{emoji}</button>)}</div>}</div>
+        <button className="end" onClick={leaveMeeting} title="Leave meeting" aria-label="Leave meeting"><PhoneOff/><span>Leave</span></button>
+      </div>
+      {peopleOpen&&<section className="achara-meeting-side bg-background border rounded-xl p-4 space-y-3" aria-label="Participants"><div className="flex justify-between items-center"><h3 className="font-semibold">Participants ({participants.length})</h3><button onClick={()=>setPeopleOpen(false)} aria-label="Close participants"><X className="w-4"/></button></div>{participants.map(p=><p className="text-sm" key={p.identity}>{moderation.names[p.identity]||p.name||'Participant'}{p.identity===room.localParticipant.identity?' (You)':''}{raised[p.identity]?' ✋':''}</p>)}{isHost && <details className="border rounded-xl p-2 shrink-0 max-h-[35vh] overflow-y-auto" aria-label="Host controls">
         <summary className="cursor-pointer text-sm font-medium">
           Host controls
         </summary>
@@ -518,115 +559,8 @@ export default function LiveMeeting({
         <div className="space-y-2">{participants.filter(p=>p.identity!==room?.localParticipant.identity).map(p=><div key={p.identity} className="flex flex-wrap items-center justify-between gap-2 text-sm"><span>{p.name||p.identity}</span><div className="flex gap-2"><button disabled={hostBusy} className="border rounded-lg p-2" onClick={()=>void hostAction('mute',p.identity)}>Mute</button><button disabled={hostBusy} className="border rounded-lg p-2" onClick={()=>void hostAction('kick',p.identity)}>Remove</button></div></div>)}</div>
         <button disabled={hostBusy} className="rounded-lg bg-red-600 text-white px-3 py-2 text-sm" onClick={()=>void hostAction('end')}>End for everyone</button>
         <button disabled={hostBusy} className="border border-red-500 rounded-lg px-3 py-2 text-sm text-red-500" onClick={()=>void hostAction("delete")}>Delete meeting</button>
-      </details>}
-      {/* Participant video area */}
-      <div className={
-        "min-h-0 flex-1 overflow-y-auto grid gap-2 items-center content-center "+
-        (participants.length===1
-          ?"grid-cols-1"
-          :view!=="gallery"
-          ?"grid-cols-2 lg:grid-cols-4"
-          :"grid-cols-2 lg:grid-cols-3")
-      }>
-        {participants.map((participant) => (
-          <div key={participant.identity}
-            className={
-              (view!=="gallery"&&
-                participant.identity===(
-                  (view==="presentation"
-                    ?participants.find(p=>
-                        p.getTrackPublication(Track.Source.ScreenShare)?.track
-                      )?.identity
-                    :activeSpeaker)
-                  ||participants[0]?.identity
-                )
-                ?"col-span-full order-first ":"")+
-              (participants.length===1?"w-full max-w-5xl mx-auto":"min-w-0")
-            }>
-          <ParticipantTile
-            key={participant.identity}
-            participant={participant}
-            avatarUrl={moderation.avatars[participant.identity]}
-            displayName={moderation.names[participant.identity]}
-            isLocal={
-              participant.identity ===
-              room.localParticipant.identity
-            }
-          />
-          </div>
-        ))}
-      </div>
-
-      {/* Meeting controls */}
-      <div className="glass-card rounded-xl p-2 flex flex-wrap items-center justify-center gap-2 shrink-0">
-        {/* Microphone */}
-        <button
-          onClick={toggleMic}
-          aria-label={
-            micEnabled ? "Mute microphone" : "Enable microphone"
-          }
-          title={
-            micEnabled ? "Mute microphone" : "Enable microphone"
-          }
-          className={`p-3 rounded-full transition-all ${
-            micEnabled
-              ? "bg-muted text-foreground"
-              : "bg-red-500 text-white"
-          }`}
-        >
-          {micEnabled ? <Mic /> : <MicOff />}
-        </button>
-
-        {/* Camera */}
-        <button
-          onClick={toggleCamera}
-          aria-label={
-            cameraEnabled ? "Turn camera off" : "Turn camera on"
-          }
-          title={
-            cameraEnabled ? "Turn camera off" : "Turn camera on"
-          }
-          className={`p-3 rounded-full transition-all ${
-            cameraEnabled
-              ? "bg-muted text-foreground"
-              : "bg-red-500 text-white"
-          }`}
-        >
-          {cameraEnabled ? <Video /> : <VideoOff />}
-        </button>
-
-        {/* Screen sharing */}
-        <button
-          onClick={toggleScreenShare}
-          aria-label={shareLabel}
-          title={shareLabel}
-          disabled={moderation.working}
-          className={`p-3 rounded-full transition-all ${
-            screenSharing
-              ? "bg-primary text-primary-foreground"
-              : "bg-muted text-foreground"
-          }`}
-        >
-          <span className="flex items-center gap-2">
-            {screenSharing ? <MonitorOff /> : <MonitorUp />}
-            <span className="text-xs">{shareLabel}</span>
-          </span>
-        </button>
-
-        <button onClick={() => setChatOpen(!chatOpen)} aria-label="Toggle meeting chat" title="Chat"
-          className="rounded-full bg-muted p-3 text-foreground"><MessageSquare /></button>
-        {/* Leave meeting */}
-        <button
-          onClick={leaveMeeting}
-          aria-label="Leave meeting"
-          title="Leave meeting"
-          className="p-3 rounded-full bg-red-600 text-white hover:bg-red-700 transition-all"
-        >
-          <PhoneOff />
-        </button>
-      </div>
-
-      {chatOpen && <section className="absolute right-3 top-16 bottom-24 z-20 w-[min(92vw,360px)] bg-background border rounded-xl p-4 space-y-3 overflow-y-auto shadow-xl" aria-label="Meeting chat">
+      </details>}</section>}
+      {chatOpen && <section className="achara-meeting-side bg-background border rounded-xl p-4 space-y-3" aria-label="Meeting chat">
         <div className="flex items-center justify-between gap-2"><h3 className="font-medium">Meeting chat</h3>
           <button className="text-xs border rounded-lg p-2"
             onClick={()=>setChatOpen(false)}>Close</button>
@@ -635,7 +569,7 @@ export default function LiveMeeting({
             {analyzing ? "Analyzing…" : "AI study recap"}
           </button>
         </div>
-        <p className="text-xs text-muted-foreground">AI recap sends the visible chat messages to Gemini only when you select it. It does not record or transcribe calls.</p>
+        <p className="text-xs text-muted-foreground">AI recap uses visible chat messages only when you request it. It does not record or transcribe calls.</p>
         {analysis && <div className="rounded-xl border border-border bg-muted/40 p-3 text-sm whitespace-pre-wrap">{analysis}</div>}
         <p className="text-xs text-muted-foreground">Messages are delivered to connected participants only and are not saved.</p>
         <div className="max-h-64 overflow-y-auto space-y-2" aria-live="polite">
@@ -653,17 +587,11 @@ export default function LiveMeeting({
       {settingsOpen&&
         <MeetingSettings room={room}
           onClose={()=>setSettingsOpen(false)}>
+          <MeetingBackgrounds value={background} cameraEnabled={cameraEnabled} busy={effectBusy} onChange={v=>void applyBackground(v)}/>
           <HostPermissions moderation={moderation}
             participants={participants}/>
         </MeetingSettings>}
-      {/* Participant count */}
-      <p className="text-center text-xs text-muted-foreground">
-        {participants.length}{" "}
-        {participants.length === 1
-          ? "participant"
-          : "participants"}{" "}
-        connected
-      </p>
+
     </div>
   );
 }

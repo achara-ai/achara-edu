@@ -272,7 +272,8 @@ export default function CircuitWorkspace(){
     {edges.map((e,i)=>
       <div key={e.id} className="border rounded-xl p-3">
         <p>{nodes[e.a].name} → {nodes[e.b].name}</p>
-        <p>{e.resistance} Ω</p>
+        <label className="block text-sm">Resistance (Ω)<input type="number" min={10} max={1000} value={e.resistance} onChange={ev=>{const n=Number(ev.target.value);if(Number.isFinite(n))E(old=>old.map(x=>x.id===e.id?{...x,resistance:Math.max(10,Math.min(1000,n))}:x))}} className="ml-2 w-24 rounded border bg-background p-1"/></label>
+        {(["a","b"] as const).map(end=><label key={end} className="block text-sm">Terminal {end.toUpperCase()} <select value={e[end]} className="rounded border bg-background p-1" onChange={ev=>{const n=Number(ev.target.value);E(old=>old.map(x=>x.id===e.id?{...x,[end]:n}:x))}}>{nodes.map((node,n)=><option key={n} value={n} disabled={n===e[end==="a"?"b":"a"]}>{node.name}</option>)}</select></label>)}
         <p className="text-sm">
           {solution?.currents[i]==null
             ?"Floating component"

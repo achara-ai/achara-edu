@@ -33,6 +33,9 @@ import { Slider } from "@/components/ui/slider";
 
 const SettingsPage = () => {
   const [darkMode, setDarkMode] = useState(false);
+  const [language,setLanguage]=useState(localStorage.getItem("achara-language")||"en");
+  const [backgroundMotion, setBackgroundMotion]=useState(localStorage.getItem("achara-background-motion")!=="false");
+  const [voiceVolume,setVoiceVolume]=useState(Number(localStorage.getItem("achara-voice-volume")||100));
   const [speechPreference,setSpeechPreference]=useState<SpeechMode>(speechMode);
   const [effectsVolume,setEffectsVolume]=useState(Number(localStorage.getItem("achara-sfx-volume")||65));
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -157,7 +160,7 @@ const SettingsPage = () => {
     try {
       await speak(INDIAN_LANGUAGES.find(l => l.code === lang)?.greeting || INDIAN_LANGUAGES[0].greeting, getLanguageLocale(lang));
     } catch (err) {
-      toast({ title: "Voice unavailable", description: err instanceof Error ? err.message : "The selected voice could not be played.", variant: "destructive" });
+      toast({ title: "Voice unavailable", description: "The selected voice could not be played. Try again.", variant: "destructive" });
     } finally { setVoicePreviewing(false); }
   };
 
@@ -165,8 +168,8 @@ const SettingsPage = () => {
     try{
       if(enabled) await enablePushNotifications();else await disablePushNotifications();
       setNotificationsEnabled(enabled);localStorage.setItem('achara-notifications',String(enabled));
-      toast({title:enabled?'Push reminders subscribed':'Push reminders disabled',description:enabled?'Backend scheduler must also be deployed for closed-app delivery.':'This device will no longer receive task pushes.'});
-    }catch(e){toast({title:'Could not configure notifications',description:e instanceof Error?e.message:'Unknown error',variant:'destructive'});}
+      toast({title:enabled?'Push reminders subscribed':'Push reminders disabled',description:enabled?'Reminders enabled where available.':'Reminders disabled on this device.'});
+    }catch(e){toast({title:'Could not configure notifications',description:'Notifications could not be enabled. Check your permissions and try again.',variant:'destructive'});}
   };
 
   const handleSignOut = async () => {
@@ -181,355 +184,15 @@ const SettingsPage = () => {
     }
   };
 
-  const settingsGroups = [
-    {
-      title: "Appearance",
-      items: [
-        {
-          icon: darkMode ? Moon : Sun,
-          label: "Dark Mode",
-          description: "Switch between light and dark theme",
-          type: "toggle" as const,
-          value: darkMode,
-          onChange: handleDarkModeToggle,
-        },
-      ],
-    },
-    {
-      title: "Audio & Voice",
-      items: [
-        {
-          icon: soundEnabled ? Volume2 : VolumeX,
-          label: "Sound Effects",
-          description: "Gentle completion, focus, and mic cues; never mixed with speaking",
-          type: "toggle" as const,
-          value: soundEnabled,
-          onChange: handleSoundToggle,
-        },
-
-        {
-          icon: UserRound,
-          label: "Voice",
-          description: "Choose your preferred voice (availability varies by language)",
-          type: "gender" as const,
-          value: voiceGender,
-          onChange: handleVoiceGenderChange,
-        },
-      ],
-    },
-    {
-      title: "Notifications",
-      items: [
-        {
-          icon: Bell,
-          label: "Push Notifications",
-          description: "Background task reminders (requires VAPID keys and Supabase scheduler)",
-          type: "toggle" as const,
-          value: notificationsEnabled,
-          onChange: handleNotificationsToggle,
-        },
-      ],
-    },
-    {
-      title: "Localization",
-      items: [
-        {
-          icon: Globe,
-          label: "Language",
-          description: "Change app language",
-          type: "link" as const,
-          path: "/settings/language",
-        },
-      ],
-    },
-  ];
-
-  return (
-    <AppLayout>
-      <SEO title={`Settings — Personalize Āchāra`} description={`Customize voice, language, theme, and notifications to make Āchāra feel like your own mindful study companion.`} path="/settings" />
-      <div className="min-h-screen px-6 pt-8 pb-8">
-        <motion.header
-          className="mb-8"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <h1 className="text-3xl font-serif font-semibold text-foreground mb-2">
-            Settings
-          </h1>
-          <p className="text-muted-foreground">
-            Customize your experience
-          </p>
-        </motion.header>
-
-        <div className="space-y-8">
-          {settingsGroups.map((group, groupIndex) => (
-            <motion.section
-              key={group.title}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: groupIndex * 0.1 }}
-            >
-              <h2 className="text-sm font-medium text-muted-foreground mb-4 uppercase tracking-wider">
-                {group.title}
-              </h2>
-              <div className="space-y-3">
-                {group.items.map((item, index) => {
-                  const Icon = item.icon;
-                  
-                  if (item.type === "link") {
-                    return (
-                      <Link
-                        key={item.label}
-                        to={item.path!}
-                        className={cn(
-                          "glass-card rounded-2xl p-4 flex items-center gap-4",
-                          "hover:shadow-lotus transition-all group"
-                        )}
-                      >
-                        <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center">
-                          <Icon className="w-5 h-5 text-foreground" />
-                        </div>
-                        <div className="flex-1">
-                          <h3 className="font-medium text-foreground">{item.label}</h3>
-                          <p className="text-sm text-muted-foreground">{item.description}</p>
-                        </div>
-                        <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
-                      </Link>
-                    );
-                  }
-
-                  if (item.type === "gender") {
-                    const current = item.value as "male" | "female";
-                    const onChange = item.onChange as (g: "male" | "female") => void;
-                    return (
-                      <motion.div
-                        key={item.label}
-                        className="glass-card rounded-2xl p-4"
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: groupIndex * 0.1 + index * 0.05 }}
-                      >
-                        <div className="flex items-center gap-4 mb-3">
-                          <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center">
-                            <Icon className="w-5 h-5 text-foreground" />
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="font-medium text-foreground">{item.label}</h3>
-                            <p className="text-sm text-muted-foreground">{item.description}</p>
-                          </div>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-muted/50">
-                          <button
-                            onClick={() => onChange("male")}
-                            className={cn(
-                              "flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-medium transition-all",
-                              current === "male"
-                                ? "bg-background text-foreground shadow-sm"
-                                : "text-muted-foreground hover:text-foreground"
-                            )}
-                          >
-                            <User className="w-4 h-4" />
-                            Male
-                          </button>
-                          <button
-                            onClick={() => onChange("female")}
-                            className={cn(
-                              "flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-medium transition-all",
-                              current === "female"
-                                ? "bg-background text-foreground shadow-sm"
-                                : "text-muted-foreground hover:text-foreground"
-                            )}
-                          >
-                            <UserRound className="w-4 h-4" />
-                            Female
-                          </button>
-                        </div>
-                      </motion.div>
-                    );
-                  }
-
-                  return (
-                    <motion.div
-                      key={item.label}
-                      className="glass-card rounded-2xl p-4 flex items-center gap-4"
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: groupIndex * 0.1 + index * 0.05 }}
-                    >
-                      <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-foreground" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-medium text-foreground">{item.label}</h3>
-                        <p className="text-sm text-muted-foreground">{item.description}</p>
-                      </div>
-                      <Switch
-                        checked={item.value as boolean}
-                        onCheckedChange={item.onChange as (v: boolean) => void}
-                      />
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </motion.section>
-          ))}
-        </div>
-
-        <motion.section className="mt-8 space-y-4" initial={{opacity: 0}} animate={{opacity: 1}}>
-          <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Copilot & Voice Preferences</h2>
-          <div className="glass-card rounded-2xl p-5 space-y-4">
-            
-<div className="space-y-3 border-b pb-4">
-  <p className="text-sm font-medium">Adaptive voice engine</p>
-  <p className="text-xs text-muted-foreground">
-    Speech services are selected automatically.
-    Narration may use ElevenLabs or Sarvam.
-    Microphone recordings use one configured provider per request.
-  </p>
-  <div className="flex items-center justify-between gap-3">
-    <div>
-      <p className="text-sm">Device speech fallback</p>
-      <p className="text-xs text-muted-foreground">
-        Use an installed local voice if cloud narration fails.
-      </p>
-    </div>
-    <Switch checked={deviceVoice}
-      onCheckedChange={enabled=>{
-        setDeviceVoice(enabled);
-        localStorage.setItem(
-          "achara-device-voice",String(enabled));
-      }}/>
-  </div>
-</div>
-<label className="block text-sm">AI speech behaviour<select className="w-full bg-background border rounded-lg p-2 mt-2" value={speechPreference} onChange={e=>{const v=e.target.value as SpeechMode;setSpeechPreference(v);setVoiceEnabled(v!=="off");localStorage.setItem("achara-speech-mode",v);localStorage.setItem("achara-voice",String(v!=="off"));cancelSpeech();window.dispatchEvent(new Event("achara:preferences"));}}><option value="auto">Automatically speak</option><option value="request">Speak on request</option><option value="off">Disable speech</option></select></label>
-            <label className="block text-sm">Sound effects volume — {effectsVolume}%<Slider min={0} max={100} step={5} value={[effectsVolume]} onValueChange={([v])=>{setEffectsVolume(v);localStorage.setItem("achara-sfx-volume",String(v));}} /></label>
-            <div className="flex items-center gap-3"><SlidersHorizontal className="w-5 h-5" /><div><h3 className="font-medium">Speaking speed</h3><p className="text-sm text-muted-foreground">{voiceSpeed.toFixed(2)}× — applies to app speech</p></div></div>
-            <Slider min={0.7} max={1.2} step={0.05} value={[voiceSpeed]} onValueChange={([value]) => {cancelSpeech();setVoiceSpeed(value);localStorage.setItem("achara-voice-speed",String(value));window.dispatchEvent(new Event("achara:preferences"));}} />
-            <div className="flex justify-between text-xs text-muted-foreground"><span>Slower</span><span>Normal</span><span>Faster</span></div>
-            <button type="button" disabled={voicePreviewing||speechPreference==="off"} onClick={() => void previewVoice()} className="rounded-lg border px-3 py-2 text-sm hover:bg-muted disabled:opacity-50">{voicePreviewing ? "Preparing / playing preview…" : "Preview selected voice"}</button>
-            <p className="text-xs text-muted-foreground">Voice choices are male/female preferences. The selected speech provider generates narration. Device fallback uses available installed voices. Voice pronunciation varies by language and is not guaranteed; Speech providers are managed automatically.</p>
-          </div>
-          <div className="glass-card rounded-2xl p-5 space-y-3">
-            <label htmlFor="achara-answer-style" className="font-medium">Default AI answer length</label>
-            <select id="achara-answer-style" className="w-full rounded-lg bg-background border p-3" value={answerStyle} onChange={(event) => {setAnswerStyle(event.target.value);localStorage.setItem("achara-answer-style",event.target.value);}}>
-              <option value="short">Short — quick answers</option><option value="balanced">Balanced — clear by default</option><option value="detailed">Detailed — explanations and examples</option>
-            </select>
-            <p className="text-xs text-muted-foreground">Explicit instructions such as “short” or “elaborate” override this preference when supported by the AI tool.</p>
-          </div>
-          <div className="glass-card rounded-2xl p-5 flex items-center justify-between gap-3"><div><h3 className="font-medium">Remember Copilot conversations</h3><p className="text-sm text-muted-foreground">Save Copilot conversations on this device. Turning this off clears saved Copilot history.</p></div><Switch checked={rememberChat} onCheckedChange={(enabled) => {setRememberChat(enabled);localStorage.setItem("achara-chat-history",String(enabled));
-    if(!enabled&&user)localStorage.removeItem("achara-copilot-history:"+user.id);
-    window.dispatchEvent(new Event("achara:preferences"));}} /></div>
-        
-<div className="glass-card rounded-2xl p-5 space-y-3">
-  <h3 className="font-medium">Learning mode</h3>
-  <select
-    className="w-full rounded-xl border bg-background p-3"
-    value={tutorMode}
-    onChange={e=>{
-      setTutorMode(e.target.value);
-      localStorage.setItem(
-        "achara-tutor-mode",e.target.value);
-    }}>
-    <option value="teacher">Personal teacher</option>
-    <option value="revision">Revision companion</option>
-    <option value="quiz">Quiz mode</option>
-    <option value="exam">Exam preparation</option>
-    <option value="assistant">Personal assistant</option>
-  </select>
-</div>
-
-<div className="glass-card rounded-2xl p-5 space-y-3">
-  <h3 className="font-medium">Shared Copilot history</h3>
-  <p className="text-xs text-muted-foreground">
-    Homepage voice and Copilot use the same saved history.
-  </p>
-  <button
-    disabled={!rememberChat}
-    className="border rounded-xl p-3 disabled:opacity-40"
-    onClick={()=>{
-      if(advancedHistory){
-        setAdvancedHistory(false);
-        return;
-      }
-      try{
-        const data=JSON.parse(localStorage.getItem(
-          "achara-copilot-history:"+(user?.id||"guest")
-        )||"[]");
-
-        setAdvancedMessages(Array.isArray(data)
-          ?data.filter(m=>m&&typeof m.text==="string"&&
-            ["user","assistant"].includes(m.role)).slice(-35)
-          :[]);
-      }catch{setAdvancedMessages([]);}
-      setAdvancedHistory(true);
-    }}>
-    {advancedHistory?"Close history":"View conversation history"}
-  </button>
-
-  {rememberChat&&advancedHistory&&
-    <div className="max-h-96 overflow-y-auto space-y-3">
-      {advancedMessages.length===0&&<p>No saved history.</p>}
-      {advancedMessages.map((m,i)=>
-        <article key={i} className="border rounded-xl p-3">
-          <strong className="text-xs">
-            {m.role==="user"?"You":"Copilot"}
-          </strong>
-          <p className="text-sm whitespace-pre-wrap">{m.text}</p>
-        </article>
-      )}
-    </div>}
-</div>
-</motion.section>
-        <section className="glass-card rounded-2xl p-5 space-y-4 mt-7">
-          <h2 className="font-medium">Background and floating controls</h2>
-          <p className="text-xs text-muted-foreground">Android only: overlay permission is optional. Browser and iOS do not support system-wide chat/timer overlays.</p>
-          <div className="flex items-center justify-between gap-3"><label htmlFor="overlay-timer">Display focus timer over other apps</label>
-          <Switch id="overlay-timer" checked={floatingTimer} onCheckedChange={async enabled=>{
-            if(enabled && !overlaySupported()){toast({title:'Android app required'});return;}
-            if(enabled){await TimerOverlay.requestPermission();const permission=await TimerOverlay.checkPermission();if(!permission.granted){toast({title:'Enable overlay permission in Android Settings'});return;}}
-            setFloatingTimer(enabled);localStorage.setItem('achara-android-overlay-timer',String(enabled));window.dispatchEvent(new Event("achara:preferences"));if(!enabled)void TimerOverlay.stop();
-          }}/></div>
-          <div className="flex items-center justify-between gap-3"><div><p className="text-sm">Floating Copilot outside ĀCHĀRA</p><p className="text-xs text-muted-foreground">Coming after native overlay security review; never reads other apps automatically.</p></div><Switch checked={floatingCopilot} disabled aria-label="Outside-app Copilot unavailable" /></div>
-          <p className="text-xs text-muted-foreground">For browser reminders while the page is closed, push subscription and server scheduler must be configured. Permission alone is not sufficient.</p>
-        </section>
-        {/* Account Section */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-        >
-          <h2 className="text-sm font-medium text-muted-foreground mb-4 uppercase tracking-wider">
-            Account
-          </h2>
-          {user && (
-            <p className="text-xs text-muted-foreground mb-3 truncate">
-              Signed in as {user.email}
-            </p>
-          )}
-          <motion.button
-            onClick={handleSignOut}
-            disabled={signingOut}
-            className="w-full glass-card rounded-2xl p-4 flex items-center gap-4 hover:shadow-lotus transition-all group"
-            whileTap={{ scale: 0.98 }}
-          >
-            <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center">
-              {signingOut ? (
-                <Loader2 className="w-5 h-5 text-destructive animate-spin" />
-              ) : (
-                <LogOut className="w-5 h-5 text-destructive" />
-              )}
-            </div>
-            <div className="flex-1 text-left">
-              <h3 className="font-medium text-destructive">Sign Out</h3>
-              <p className="text-sm text-muted-foreground">Log out of your account</p>
-            </div>
-          </motion.button>
-        </motion.section>
-      
-
-</div>
-    </AppLayout>
-  );
+  const row="flex items-center justify-between gap-3 py-2";
+  const group="rounded-2xl border bg-card px-4 py-2 space-y-2";
+  const field="w-full rounded-lg border bg-background p-2.5 text-sm";
+  return <AppLayout><SEO title="Settings | Āchāra" description="Customize your experience." path="/settings"/><div className="achara-settings max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-4"><header><h1 className="font-serif text-3xl">Settings</h1><p className="text-sm text-muted-foreground">Customize your experience. Changes save automatically.</p></header>
+  <section className="space-y-2"><h2 className="text-sm font-medium text-muted-foreground">Appearance</h2><div className={group}><div className={row}><label htmlFor="setting-dark">Dark mode</label><Switch id="setting-dark" checked={darkMode} onCheckedChange={handleDarkModeToggle}/></div><div className={row}><label htmlFor="setting-motion">Background animations</label><Switch id="setting-motion" checked={backgroundMotion} onCheckedChange={v=>{setBackgroundMotion(v);localStorage.setItem('achara-background-motion',String(v));window.dispatchEvent(new Event('achara:preferences'))}}/></div></div></section>
+  <section className="space-y-2"><h2 className="text-sm font-medium text-muted-foreground">Sound & Voice</h2><div className={group}><div className={row}><label htmlFor="setting-sound">Sound effects</label><Switch id="setting-sound" checked={soundEnabled} onCheckedChange={handleSoundToggle}/></div>{soundEnabled&&<label className="block text-sm py-2">Sound volume · {effectsVolume}%<Slider className="mt-3" min={0} max={100} step={5} value={[effectsVolume]} onValueChange={([v])=>{setEffectsVolume(v);localStorage.setItem('achara-sfx-volume',String(v));}}/></label>}<label className="block text-sm">Automatic speech<select className={field} value={speechPreference} onChange={e=>{const v=e.target.value as SpeechMode;setSpeechPreference(v);setVoiceEnabled(v!=='off');localStorage.setItem('achara-speech-mode',v);localStorage.setItem('achara-voice',String(v!=='off'));cancelSpeech();window.dispatchEvent(new Event('achara:preferences'));}}><option value="auto">Automatically speak</option><option value="request">Speak on request</option><option value="off">Off</option></select></label>{speechPreference!=='off'&&<><label className="block text-sm py-2">Voice volume · {voiceVolume}%<Slider className="mt-3" min={0} max={100} step={5} value={[voiceVolume]} onValueChange={([v])=>{setVoiceVolume(v);localStorage.setItem('achara-voice-volume',String(v));}}/></label><div className="flex gap-2">{(['male','female'] as const).map(v=><button key={v} onClick={()=>void handleVoiceGenderChange(v)} className={'flex-1 rounded-lg border p-2 capitalize '+(voiceGender===v?'border-primary bg-primary/10':'')}>{v}</button>)}</div><label className="block text-sm py-2">Speaking speed · {voiceSpeed.toFixed(2)}×<Slider className="mt-3" min={.7} max={1.2} step={.05} value={[voiceSpeed]} onValueChange={([v])=>{cancelSpeech();setVoiceSpeed(v);localStorage.setItem('achara-voice-speed',String(v));window.dispatchEvent(new Event('achara:preferences'));}}/></label><button disabled={voicePreviewing} onClick={()=>void previewVoice()} className="border rounded-lg px-3 py-2 text-sm">{voicePreviewing?'Playing…':'Preview voice'}</button><div className={row}><label htmlFor="device-voice">Use device voice if needed</label><Switch id="device-voice" checked={deviceVoice} onCheckedChange={v=>{setDeviceVoice(v);localStorage.setItem('achara-device-voice',String(v));}}/></div></>}</div></section>
+  <section className="space-y-2"><h2 className="text-sm font-medium text-muted-foreground">Language</h2><div className={group}><label className="block text-sm py-2">App and speaking language<select className={field} value={language} onChange={e=>{const v=e.target.value;cancelSpeech();setLanguage(v);localStorage.setItem('achara-language',v);document.documentElement.lang=v==='hinglish'?'hi':v;window.dispatchEvent(new CustomEvent('achara:preferences',{detail:{language:v}}))}}>{INDIAN_LANGUAGES.map(l=><option key={l.code} value={l.code}>{l.name}</option>)}</select></label></div></section>
+  <section className="space-y-2"><h2 className="text-sm font-medium text-muted-foreground">Copilot</h2><div className={group}><label className="block text-sm py-2">Answer length<select className={field} value={answerStyle} onChange={e=>{setAnswerStyle(e.target.value);localStorage.setItem('achara-answer-style',e.target.value);}}><option value="short">Short</option><option value="balanced">Balanced</option><option value="detailed">Detailed</option></select></label><div className={row}><label htmlFor="history">Remember conversations</label><Switch id="history" checked={rememberChat} onCheckedChange={v=>{if(!v&&!confirm('Turn off and clear saved conversations on this device?'))return;setRememberChat(v);localStorage.setItem('achara-chat-history',String(v));if(!v&&user)localStorage.removeItem('achara-copilot-history:'+user.id);window.dispatchEvent(new Event('achara:preferences'));}}/></div>{rememberChat&&<details><summary className="text-sm cursor-pointer py-2" onClick={()=>{try{const a=JSON.parse(localStorage.getItem('achara-copilot-history:'+(user?.id||'guest'))||'[]');setAdvancedMessages(Array.isArray(a)?a.filter(m=>m&&typeof m.text==='string').slice(-35):[])}catch{setAdvancedMessages([])}}}>Conversation history</summary><div className="max-h-80 overflow-y-auto space-y-2">{advancedMessages.map((m,i)=><div key={i} className="border rounded-lg p-2 text-sm"><strong>{m.role==='user'?'You':'Copilot'}</strong><p className="whitespace-pre-wrap">{m.text}</p></div>)}{!advancedMessages.length&&<p className="text-sm text-muted-foreground">No saved conversations.</p>}</div></details>}<Link to="/profile" className={row}><span>Learning preferences</span><ChevronRight size={16}/></Link></div></section>
+  <section className="space-y-2"><h2 className="text-sm font-medium text-muted-foreground">Notifications</h2><div className={group}><div className={row}><label htmlFor="setting-notifications">Study and routine reminders</label><Switch id="setting-notifications" checked={notificationsEnabled} onCheckedChange={v=>void handleNotificationsToggle(v)}/></div><button className="text-sm text-primary p-3" onClick={async()=>{try{await enablePushNotifications();setNotificationsEnabled(true);localStorage.setItem('achara-notifications','true');const reg=await navigator.serviceWorker.getRegistration('/push/');if(!reg?.active)throw Error('Push worker is not active');await reg.showNotification('ĀCHĀRA notification test',{body:'Notifications can display on this device.',icon:'/pwa-192x192.png'});toast({title:'Local notification test sent',description:'This tests device display, not server delivery.'})}catch(e){toast({title:'Notification test failed',description:e instanceof Error?e.message:'Unknown error',variant:'destructive'})}}}>Repair subscription and test notification</button>{overlaySupported()&&<div className={row}><label htmlFor="overlay-timer">Show focus timer over other apps</label><Switch id="overlay-timer" checked={floatingTimer} onCheckedChange={async v=>{if(v){await TimerOverlay.requestPermission();if(!(await TimerOverlay.checkPermission()).granted)return;}setFloatingTimer(v);localStorage.setItem('achara-android-overlay-timer',String(v));window.dispatchEvent(new Event('achara:preferences'));if(!v)void TimerOverlay.stop();}}/></div>}</div></section>
+  <section className="space-y-2"><h2 className="text-sm font-medium text-muted-foreground">Privacy & Account</h2><div className={group}><Link to="/profile" className={row}>My Profile<ChevronRight size={16}/></Link><Link to="/reviews" className={row}>Help & Support<ChevronRight size={16}/></Link><Link to="/about" className={row}>About ĀCHĀRA<ChevronRight size={16}/></Link><button disabled={signingOut} onClick={()=>void handleSignOut()} className="flex items-center gap-2 text-destructive py-3 text-sm"><LogOut size={16}/>Sign out</button></div></section><p className="text-center text-xs text-muted-foreground">ĀCHĀRA · Version 1.2.0</p></div></AppLayout>;
 };
-
 export default SettingsPage;

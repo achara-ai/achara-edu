@@ -1,3 +1,4 @@
+import GrowingTree from './GrowingTree';
 import {useEffect,useState,useRef} from "react";
 import {Sprout,TreeDeciduous,Bookmark} from "lucide-react";
 import {useAuth} from "@/contexts/AuthContext";
@@ -205,7 +206,7 @@ function TreeCard({tree,onSave,busy}:{
         <strong>{latest.health}%</strong>
       </div>
 
-      <progress max={100} value={latest.health}
+      <progress data-tone="tree" max={100} value={latest.health}
         aria-label="Tree health" className="w-full accent-green-600"/>
 
       {latest.height_cm!==null&&
@@ -243,35 +244,20 @@ export default function GreenAchara(){
   if(!g.user)return null;
 
   const hours=Number(g.data?.minutes||0)/60;
+  const growth=Math.min(200,Math.max(0,hours-(g.next-1)*200));
 
   return <section className="glass-card rounded-2xl p-5 space-y-5">
 
-    <header className="relative overflow-hidden rounded-3xl border border-emerald-400/25 bg-gradient-to-br from-[#071f1a] via-[#123a2a] to-[#16352b] p-6 sm:p-8 text-white">
-      <div aria-hidden="true" className="absolute -right-8 -top-8 h-48 w-48 rounded-full bg-emerald-400/10 blur-3xl"/>
-      <div className="relative flex items-center gap-2 text-xs font-semibold tracking-widest text-emerald-200"><Sprout className="w-5 h-5"/> GREEN ĀCHĀRA</div>
-      <div className="relative grid sm:grid-cols-[1fr_140px] items-center gap-4 mt-5">
-        <div><h2 className="font-serif text-2xl sm:text-3xl leading-tight">Complete 200 hours of study to plant a tree and help save the environment.</h2>
-        <p className="mt-3 text-sm text-emerald-100/80">Learn at your own pace. Every completed study session contributes to your next planting milestone.</p></div>
-        <svg aria-hidden="true" viewBox="0 0 160 160" className="w-32 mx-auto sm:w-full">
-          <defs><radialGradient id="greenAura"><stop stopColor="#a7f3d0" stopOpacity=".25"/><stop offset="1" stopColor="#34d399" stopOpacity="0"/></radialGradient></defs>
-          <circle cx="80" cy="75" r="75" fill="url(#greenAura)"/>
-          <ellipse cx="80" cy="142" rx="52" ry="9" fill="#047857"/>
-          <path d="M80 140V65M80 108L48 80M80 99L108 68" stroke="#b9926c" strokeWidth="9" strokeLinecap="round" fill="none"/>
-          <g fill="#34d399"><circle cx="48" cy="69" r="26"/><circle cx="109" cy="63" r="28"/><circle cx="80" cy="38" r="35"/></g>
-          <g fill="#a7f3d0" opacity=".75"><circle cx="66" cy="31" r="15"/><circle cx="36" cy="62" r="12"/><circle cx="105" cy="50" r="14"/></g>
-        </svg>
-      </div>
-      <p className="relative mt-4 text-xs text-emerald-100/75">Planting requests are fulfilled by the team after verification and subject to available resources.</p>
-    </header>
+    <header className="rounded-2xl bg-[#151e18] text-white p-5 text-center"><h2 className="font-serif text-2xl">Green ĀCHĀRA</h2><p className="text-sm text-[#b8c9b1] mt-1">Grow at your own pace.</p>{g.data&&<GrowingTree hours={growth}/>}<p className="text-xs text-[#b8c9b1]">Each 200-hour milestone lets you request a real tree, subject to team review and available resources.</p></header>
 
     {g.error&&<p role="alert" className="text-destructive">
-      {g.error}
+      Unable to load garden data. Please try again later.
     </p>}
 
     {!g.data?<p>Loading green dashboard...</p>:<>
       <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-5 space-y-3">
         <div className="flex items-end justify-between gap-2"><div><p className="text-xs uppercase tracking-wider text-muted-foreground">Next planting request</p><strong className="text-3xl">{Math.min(200,Math.max(0,hours-(g.next-1)*200)).toFixed(1)}</strong><span className="text-muted-foreground"> / 200 h</span></div><span className="text-xs text-emerald-600 dark:text-emerald-300">Milestone {g.next}</span></div>
-        <progress aria-label="Study progress toward next planting request" className="w-full h-3 accent-emerald-600" value={Math.min(200,Math.max(0,hours-(g.next-1)*200))} max={200}/>
+        <progress data-tone="tree" aria-label="Study progress toward next planting request" className="w-full h-3 accent-emerald-600" value={Math.min(200,Math.max(0,hours-(g.next-1)*200))} max={200}/>
         <p className="text-sm text-muted-foreground">{g.earned>=g.next?"Milestone reached — request planting when ready.":`${Math.max(0,g.next*200-hours).toFixed(1)} hours remaining at your own pace.`}</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {[{label:"Recorded study hours",value:hours.toFixed(1)},{label:"Milestones reached",value:g.earned},{label:"Confirmed planted trees",value:g.own.filter(t=>t.status==="planted").length}].map(item=><div key={item.label} className="rounded-xl border bg-background/70 p-3"><strong className="text-xl">{item.value}</strong><p className="text-xs text-muted-foreground">{item.label}</p></div>)}

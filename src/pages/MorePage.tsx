@@ -60,16 +60,15 @@ const MorePage = () => {
   return (
     <AppLayout>
       <SEO title={`More — Settings, resources & support | Āchāra`} description={`Explore more of Āchāra: settings, support, feedback, and resources for your study tools.`} path="/more" />
-      <div className="min-h-screen px-6 pt-8">
+      <div className="achara-more max-w-5xl mx-auto min-h-screen px-4 sm:px-6 pt-8">
         <motion.header
           className="flex flex-col items-center mb-10"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
         >
           <motion.div
-            className="w-24 h-24 mb-4 rounded-full bg-card shadow-lotus flex items-center justify-center overflow-hidden"
-            animate={{ scale: [1, 1.05, 1], rotate: [0, 2, -2, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="achara-logo-motion w-24 h-24 mb-4 rounded-full bg-card shadow-lotus flex items-center justify-center overflow-hidden"
+            
           >
             <img src={lotusIcon} alt="Āchāra" className="w-[78%] h-[78%] object-cover" />
           </motion.div>
@@ -128,7 +127,7 @@ const MorePage = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
         >
-          <p className="text-xs text-muted-foreground">Version 2.0.0</p>
+          <p className="text-xs text-muted-foreground">Version 1.2.0</p>
           <p className="text-xs text-muted-foreground mt-1">
             Made with 🪷 for students everywhere
           </p>

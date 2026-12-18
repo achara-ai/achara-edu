@@ -4,7 +4,8 @@ project_id = "ogzuqerqardvnxpkflhv"
 verify_jwt = false
 
 [functions.livekit-token]
-verify_jwt = true
+# The function verifies the authenticated user and room membership internally.
+verify_jwt = false
 
 [functions.analyze-meeting]
 verify_jwt = true
@@ -21,4 +22,12 @@ verify_jwt = false
 verify_jwt = false
 # Invoked by an authenticated scheduler only; requires REMINDER_CRON_SECRET.
 [functions.dispatch-task-reminders]
+verify_jwt = false
+
+# Validates bearer token using auth.getUser inside the function.
+[functions.achara-visual-search]
+verify_jwt = false
+
+[functions.achara-lesson-vision]
+# The function checks the bearer token using auth.getUser.
 verify_jwt = false

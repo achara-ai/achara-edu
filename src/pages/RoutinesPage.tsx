@@ -188,7 +188,7 @@ const RoutinesPage = () => {
   return (
     <AppLayout>
       <SEO title={`Routines — Daily habits & tasks | Āchāra`} description={`Plan your day with Āchāra. Add tasks, build routines, and stay accountable with a calm, voice-first study companion.`} path="/routines" />
-      <div className="min-h-screen px-6 pt-8">
+      <div className="achara-routines max-w-5xl mx-auto min-h-screen px-4 sm:px-6 pt-8">
         {/* Header */}
         <motion.header className="mb-6" initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
           <h1 className="text-3xl font-serif font-semibold text-foreground mb-2">My Routines</h1>

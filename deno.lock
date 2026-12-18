@@ -6430,6 +6430,7 @@
         "npm:lucide-react@0.462",
         "npm:mermaid@^12.3.0",
         "npm:next-themes@0.3",
+        "npm:pdfjs-dist@5.7.284",
         "npm:postcss@^8.5.6",
         "npm:postgres@4",
         "npm:react-day-picker@^8.10.1",

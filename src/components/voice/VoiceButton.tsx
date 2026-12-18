@@ -1,3 +1,5 @@
+import {prepareSpeechAudio,markSpeechPlayed} from '@/lib/prepareSpeechAudio';
+import { firstSpeechBoundary } from "@/lib/mathSpeech";
 import {normalizeSpeechText,resolveSpeechLanguage} from "@/lib/normalizeSpeech";
 import {regionalVoiceExamples} from "@/lib/regionalVoiceCommands";
 import { functionError, speechMode } from "@/lib/speechPreferences";
@@ -111,6 +113,7 @@ async function speakOnDevice(text:string,language:string) {
     const utterance=new SpeechSynthesisUtterance(text);
     utterance.voice=voice;
     utterance.lang=voice.lang;
+    const v=Number(localStorage.getItem("achara-voice-volume")||100);utterance.volume=Number.isFinite(v)?Math.max(0,Math.min(1,v/100)):1;
     utterance.rate=Math.max(.7,Math.min(1.2,
       Number(localStorage.getItem("achara-voice-speed"))||1));
 
@@ -159,26 +162,36 @@ const playAudioUrl = (audioUrl: string): Promise<void> =>
       currentAudio = null;
     }
     const audio = new Audio(audioUrl);
-    audio.playbackRate = Math.max(.7,Math.min(1.2,Number(localStorage.getItem("achara-voice-speed"))||1));
+    audio.preload="auto";
+    const volume=Number(localStorage.getItem("achara-voice-volume")||100);
+    audio.volume=Number.isFinite(volume)?Math.max(0,Math.min(1,volume/100)):1;
+    audio.playbackRate = 1; // Sarvam has already applied the selected pace.
     audio.preservesPitch = true;
     currentAudio = audio;
     let settled = false;
+    let startupTimer:number|undefined;
     const cleanup = (failure?:unknown) => {
       if (settled) return;
       settled = true;
+      window.clearTimeout(startupTimer);
+      audio.oncanplaythrough=null;
       URL.revokeObjectURL(audioUrl);
       if (currentAudio === audio) { currentAudio = null; settleCurrentAudio = null; }
       if (playbackState !== "idle") setPlaybackState("idle");
       if(failure instanceof Error)reject(failure);else resolve();
     };
     settleCurrentAudio = cleanup;
-    audio.onended = () => cleanup();
+    audio.onended = () => {markSpeechPlayed();cleanup();};
     audio.onerror = () => cleanup(new Error("Audio decoding failed"));
-    audio.play().then(() => { if (currentAudio === audio) setPlaybackState("playing"); }).catch(() => { cleanup(new Error("Browser blocked audio playback. Click Listen again.")); });
+    let started=false;
+    const start=()=>{if(started||settled||currentAudio!==audio)return;started=true;window.clearTimeout(startupTimer);audio.currentTime=0;void audio.play().then(()=>{if(currentAudio===audio)setPlaybackState("playing");}).catch(()=>cleanup(new Error("Audio could not play. Tap Listen again.")));};
+    audio.oncanplaythrough=start;
+    startupTimer=window.setTimeout(()=>{if(audio.readyState>=2)start();else cleanup(new Error("Audio could not load. Try again."));},8000);
+    if(audio.readyState>=4)start();else audio.load();
   });
 
 // Single speech engine for the selected language and voice gender. No silent voice switching.
-export const speak = async (text:string,lang:string='',preserveLongSession=false):Promise<void> => {
+export const speak = async (text:string,lang:string='',preserveLongSession=false,alreadyNormalized=false):Promise<void> => {
 
   if(speechMode()==="off")return;
   // Cancel any previous playback before starting a new utterance.
@@ -191,12 +204,11 @@ export const speak = async (text:string,lang:string='',preserveLongSession=false
     const {supabase}=await import('@/integrations/supabase/client');
     const {data:{session}}=await supabase.auth.getSession();
     if(!session)throw new Error('Sign in to use speech');
-    const selected=localStorage.getItem('achara-language')||'en';
-    const requested=lang?lang.split('-')[0]:selected;
     const language=resolveSpeechLanguage(lang);
-    text=normalizeSpeechText(text,language);
+    if(!alreadyNormalized)text=normalizeSpeechText(text,language);
+    if(!text.trim())return;
     const gender=localStorage.getItem('achara-voice-gender')==='female'?'female':'male';
-    const speed=Math.max(.7,Math.min(1.2,Number(localStorage.getItem('achara-voice-speed')||1)));
+    const speed=Math.max(.7,Math.min(1.2,Number(localStorage.getItem('achara-voice-speed'))||1));
     const provider="auto";
 
     const owner=session.user.id;
@@ -247,7 +259,9 @@ export const speak = async (text:string,lang:string='',preserveLongSession=false
 
     if(speechCancelled||generation!==speechGeneration)return;
 
-    await playAudioUrl(URL.createObjectURL(audio));
+    const prepared=await prepareSpeechAudio(audio);
+    if(speechCancelled||generation!==speechGeneration)return;
+    await playAudioUrl(URL.createObjectURL(prepared));
   } finally {endSpeech(speechId); if (generation === speechGeneration && !currentAudio) setPlaybackState("idle");}
 };
 
@@ -258,7 +272,7 @@ export const speakEducational = async (text: string, lang: string = ""): Promise
 
 // Split long text into short speakable chunks at sentence boundaries
 const chunkForSpeech = (text: string, maxChars = 240): string[] => {
-  const sentences = text.match(/[^.!?।॥]+[.!?।॥]*\s*/g) || [text];
+  const sentences = text.split(/(?<=[.!?।॥])\s+(?=\S)/).map((part,i)=>i===0?part:" "+part);
   const chunks: string[] = [];
   let current = "";
   for (const sentence of sentences) {
@@ -287,21 +301,38 @@ const chunkForSpeech = (text: string, maxChars = 240): string[] => {
 
 /**
  * Read a long passage aloud, starting playback as soon as the first short chunk
- * is ready while the next chunk is fetched in the background. Stops instantly
+ * is ready, without waiting for the rest of the answer. Stops instantly
  * when stopSpeaking() is called.
  */
+// Incremental narration: first complete sentence can be sent to Sarvam while
+// the rest of the AI answer is still arriving. Never split raw math markup.
+export function createSpeechQueue(lang='',onError?:(e:unknown)=>void) {
+  stopSpeaking();
+  const serial=longSpeechSerial;
+  let raw='', closed=false, first=true;
+  let chain=Promise.resolve();
+  const valid=()=>serial===longSpeechSerial&&speechMode()!=="off";
+  const enqueue=(part:string)=>{
+    const clean=normalizeSpeechText(part,resolveSpeechLanguage(lang));
+    if(!clean)return;
+    const chunks=chunkForSpeech(clean,first?220:650);first=false;
+    for(const chunk of chunks){
+      chain=chain.then(async()=>{if(valid())await speak(chunk,lang,true,true);}).catch(e=>{if(valid()){closed=true;stopSpeaking();onError?.(e);}});
+    }
+  };
+  return {
+    push(delta:string){if(closed||!valid())return;raw+=delta;let end=firstSpeechBoundary(raw);while(end){enqueue(raw.slice(0,end));raw=raw.slice(end);end=firstSpeechBoundary(raw);}},
+    finish(){if(!closed&&valid()){closed=true;enqueue(raw);raw='';}return chain;},
+    cancel(){closed=true;raw='';if(valid())stopSpeaking();}
+  };
+}
 export const speakLongText = async(text:string,lang='',onStart?:()=>void):Promise<void>=>{
-
-  onStart?.();
-  // Chunks read sequentially; a user stop invalidates the entire sequence.
   if(speechMode()==="off")return;
-  const serial=++longSpeechSerial;
-  const clean=text.replace(/```[\s\S]*?```/g," ").replace(/[#*_|>`]/g," ").trim();
-  for(const chunk of chunkForSpeech(clean,1400)) {
-    if(serial!==longSpeechSerial)return;
-    await speak(chunk,lang,true);
-    if(serial!==longSpeechSerial)return;
-  }
+  onStart?.();
+  let error:unknown;
+  const queue=createSpeechQueue(lang,e=>{error=e;});
+  queue.push(text);await queue.finish();
+  if(error)throw error;
 };
 
 export const stopSpeaking = (preserveLongSession=false) => {

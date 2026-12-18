@@ -8,10 +8,13 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useFocusTimer } from "@/contexts/FocusTimerContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import {readLearning,saveLearning,validateLog,day,uid} from "@/lib/learningProgress";
 import { persistNextWeekTarget } from "@/lib/focusGoals";
 import AudioControlPanel from "./AudioControlPanel";
 import BreathingExercise from "./BreathingExercise";
 
+import SessionDetails,{type Details} from "./SessionDetails";
+import {readAcademic} from "@/lib/academicProfile";
 interface FocusTimerProps {
   focusDuration?: number;
   breakDuration?: number;
@@ -30,6 +33,7 @@ const FocusTimer = ({
   onSaved,
 }: FocusTimerProps) => {
   const [showAudioPanel, setShowAudioPanel] = useState(false);
+  const [detailsOpen,setDetailsOpen]=useState(false);
   const [saving, setSaving] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
   const { ambient, lofi } = useStudyAudio();
@@ -69,7 +73,7 @@ const FocusTimer = ({
     return fullCycles * config.focusDuration + partial;
   }, [config, currentCycle, state, timeLeft]);
 
-  const saveNow = async () => {
+  const saveNow = async (details:Details) => {
     if (!user) {
       toast.error("Please sign in to save your study time");
       return;
@@ -81,6 +85,7 @@ const FocusTimer = ({
     setSaving(true);
     try {
       const { error } = await supabase.from("focus_sessions").insert({
+        ...details,
         user_id: user.id,
         focus_duration: minutesStudied,
         break_duration: config.breakDuration,
@@ -107,9 +112,10 @@ const FocusTimer = ({
       // Saving wraps up the session: the timer goes back to its starting state
       // and the save button returns to "Save session".
       timer.resetTimer();
-      setJustSaved(true);
-    } catch {
-      toast.error("Couldn't save right now — please try again");
+      setJustSaved(true);setDetailsOpen(false);
+    } catch (error) {
+      console.error("Focus session save failed", (error as {code?:string})?.code || "unknown");
+      throw new Error("Could not save");
     } finally {
       setSaving(false);
     }
@@ -142,6 +148,7 @@ const FocusTimer = ({
 
   return (
     <div className="flex flex-col items-center gap-6">
+      {detailsOpen&&<SessionDetails minutes={minutesStudied} subjects={readAcademic(user?.id||"").subjects} initial={{study_source:"self",subject:"Unknown",topic:"",confidence:null}} onSave={saveNow} onDiscard={()=>{setDetailsOpen(false);timer.resetTimer()}}/>}
       <div className="relative w-72 h-72">
         <svg className="w-full h-full transform -rotate-90">
           <circle cx="144" cy="144" r="120" fill="none" stroke="hsl(var(--muted))" strokeWidth="8" />
@@ -193,7 +200,7 @@ const FocusTimer = ({
         </motion.button>
       </div>
 
-      <motion.button onClick={saveNow} disabled={saving} className={cn("flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all", "lotus-gradient text-primary-foreground shadow-lotus disabled:opacity-60")} whileTap={{ scale: 0.95 }}>
+      <motion.button onClick={()=>{if(minutesStudied<1){toast("Study for at least a minute before saving");return}timer.pauseTimer();setDetailsOpen(true)}} disabled={saving} className={cn("flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all", "lotus-gradient text-primary-foreground shadow-lotus disabled:opacity-60")} whileTap={{ scale: 0.95 }}>
         <Save className="w-4 h-4" />
         {saving ? "Saving…" : justSaved ? "Saved ✓" : `Save session${minutesStudied > 0 ? ` (${minutesStudied} min)` : ""}`}
       </motion.button>

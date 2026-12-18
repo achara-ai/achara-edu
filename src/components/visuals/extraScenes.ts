@@ -1,0 +1,86 @@
+import {sphere,box,tube,curved,path,ring,physics,type Body,type Scene,type Vec} from '@/components/study/labModels';
+export const geographyNames=['Earth layers','Water cycle','Plate boundaries','Latitude and longitude','Moon phases','Planetary orbit','Solar system','Earth seasons','Solar and lunar eclipses','River basin','Volcano cross-section','Glacier valley'] as const;
+export const extraBiologyNames=['Human lungs','Flower anatomy'] as const;
+export const extraMathNames=['Geometric solids','Unit circle','Vector addition','Parabola and tangent','3D coordinates','Cube cross-sections'] as const;
+export const animatedExtras=['Water cycle','Plate boundaries','Moon phases','Human lungs','Planetary orbit','Solar system','Earth seasons','Solar and lunar eclipses','Unit circle','Vector addition','Parabola and tangent','3D coordinates','Cube cross-sections'];
+export const extraNames=[...geographyNames,...extraBiologyNames,...extraMathNames];
+const schematic='Original ĀCHĀRA schematic teaching model. Colours, relative distances and shapes are illustrative, not a measured atlas or experimental result.';
+const part=(p:Vec,s:Vec|number,c:string,n:string,info:string='')=>sphere(p,s,c,n,info);
+const cut=(r:number,c:string,n:string,info:string):Body=>({...part([0,0,0],r,c,n,info),kind:'cellCut'});
+export function extraScene(name:string,t=0):Scene {
+ t=Math.max(0,Math.min(.999,Number.isFinite(t)?t:0)); let parts:Body[]=[]; let description='',detail='';
+ if(name==='Earth layers'){
+  parts=[cut(1.50,'#729a92','Crust','Thin solid outer layer; thickness exaggerated for teaching.'),cut(1.42,'#cb8052','Mantle','Mostly solid rock that deforms slowly over geological time.'),cut(.80,'#e9a143','Outer core','Liquid iron-rich alloy.'),part([0,0,0],.42,'#f5d899','Inner core','Solid iron-rich alloy under extreme pressure.')];
+  description='Rotate the cutaway to compare Earth’s crust, mantle, liquid outer core and solid inner core.';detail='Layer boundaries are based on seismic evidence. The crust is deliberately exaggerated; radii and colours are schematic.';
+ }else if(name==='Water cycle'){
+  parts=[box([-.85,-.9,0],[1.05,.10,.72],'#4285b4','Ocean','Surface water evaporates.'),box([1.05,-.9,0],[.85,.10,.72],'#78945d','Land','Runoff and infiltration return water to rivers and groundwater.'),part([1.15,-.55,-.10],[.65,.43,.56],'#827d69','High ground','Water moves downhill.'),part([-1.4,1.1,-.1],.26,'#eac467','Sun','Solar energy drives evaporation.')];
+  for(let i=0;i<5;i++){parts.push(part([-.25+i*.26,.65+.08*Math.sin(i),0],[.25,.16,.22],'#dce4e9','Cloud','Condensed water droplets or ice crystals.')); const f=(t+i/5)%1;parts.push(part([-.85+i*.085,-.7+1.25*f,.3],.045,'#80d4e7','Evaporation','Water vapour rises; blue markers show an illustrative path.'),part([.55+i*.15,.52-1.1*f,.3],.047,'#4f9fdf','Precipitation','Water falls from clouds.'));}
+  parts.push(...curved([[1.45,-.4,.55],[1,-.60,.55],[.55,-.78,.55],[-.25,-.79,.55]],.06,'#54a9d6','Surface runoff','Water flows toward lower ground.'));description='Follow evaporation, condensation, precipitation and runoff. Move the stage slider to observe the cycle.';detail='Water vapour itself is invisible. The moving markers are explanatory symbols, not a weather prediction.';
+ }else if(name==='Plate boundaries'){
+  const gap=.1+.38*t;parts=[box([0,-.7,0],[1.75,.3,.8],'#b46f56','Upper mantle','Hot, mostly solid rock that flows slowly over time.'),box([-.79-gap/2,-.23,0],[.70,.18,.72],'#7b9e79','Left lithospheric plate','Rigid crust and uppermost mantle.'),box([.79+gap/2,-.23,0],[.70,.18,.72],'#7895b1','Right lithospheric plate','Moves away at a divergent boundary.'),...path([[-.12,.2,0],[-.75,.2,0],[-.52,.34,0]],.035,'#e9bf75','Divergence'),...path([[.12,.2,0],[.75,.2,0],[.52,.34,0]],.035,'#e9bf75','Divergence'),part([0,-.4,0],[.09+.10*t,.25,.25],'#dca05e','Upwelling mantle','Material rises below spreading ridges.')];description='Explore a divergent plate boundary. Increase the stage to separate the two plates.';detail='The model shows relative motion only; the speed and scale are exaggerated. It does not represent convergent or transform boundaries.';
+ }else if(name==='Latitude and longitude'){
+  parts=[part([0,0,0],1.16,'#315d79','Globe','An idealized globe with reference lines, not a political map.'),...path(ring([0,0,0],1.17,'xz',48),.025,'#f1cf70','Equator','0° latitude.')];
+  for(const deg of [-60,-30,30,60]){const a=deg*Math.PI/180;parts.push(...path(ring([0,1.17*Math.sin(a),0],1.17*Math.cos(a),'xz',48),.012,'#8bc3ca',`${Math.abs(deg)}° ${deg>0?'N':'S'}`,'Parallel of latitude.'));}
+  for(let i=0;i<4;i++){const a=i*Math.PI/4;parts.push(...path(ring([0,0,0],1.17,'xy',48).map(([x,y])=>[x*Math.cos(a),y,x*Math.sin(a)] as Vec),.012,'#e3a5b3',i===0?'Prime meridian and opposite meridian':'Meridian pair','Longitude measured east or west of the prime meridian.'));}description='Rotate the globe to compare parallels and meridians.';detail='The equator divides north and south; meridians meet at the poles.';
+ }else if(name==='Moon phases'){
+  const a=t*2*Math.PI;parts=[part([-1.75,0,0],.36,'#f3c76e','Sun','Light illuminates one hemisphere of the Moon.'),part([.4,0,0],.34,'#6fa6b7','Earth','Viewpoint for observing lunar phases.'),...path(ring([.4,0,0],.92,'xz',48),.014,'#8f8ca4','Lunar orbit','Orbit represented as a circle.'),part([.4+.92*Math.cos(a),0,.92*Math.sin(a)],.14,'#d6d9de','Moon','Phase depends on the Sun–Earth–Moon angle.')];description='Change the Moon’s orbital position and reason about which illuminated portion is visible from Earth.';detail='This is a positional model, not a photometric phase renderer. Sizes, distances and orbital inclination are not to scale.';
+ }else if(name==='Human lungs'){
+  const expansion=1+.07*Math.sin(2*Math.PI*t);parts=[part([-.62,-.03,-.15],[.53*expansion,.85*expansion,.42],'#c995a1','Right lung (illustrated left)','Receives air through the right main bronchus.'),part([.58,-.03,-.15],[.47*expansion,.80*expansion,.39],'#bb8998','Left lung (illustrated right)','Smaller to accommodate the heart.'),tube([0,1.28,.18],[0,.48,.18],.13,'#a7c8ce','Trachea','Conducts air toward the bronchi.')];
+  for(const side of [-1,1]){parts.push(...curved([[0,.48,.18],[side*.28,.22,.25],[side*.60,.12,.29]],.085,'#c4d9d8','Main bronchus','Carries air into the lung.'));for(let i=0;i<4;i++){const end:Vec=[side*(.49+.10*(i%2)),.30-i*.28,.36];parts.push(tube([side*.32,.15,.3],end,.033,'#c3ded5','Bronchioles','Smaller air passages.'));for(let j=0;j<3;j++)parts.push(part([end[0]+.07*Math.cos(j*2.1),end[1]+.06*Math.sin(j*2.1),.43],.058,'#f4c8a6','Alveoli','Gas exchange across thin alveolar-capillary surfaces.'));}}
+  parts.push(part([0,-.96-.06*Math.sin(t*2*Math.PI),0],[1.12,.12,.51],'#9b6f7d','Diaphragm','Contracts and moves downward during inspiration.'));description='Inspect major airways and simplified lung expansion.';detail='Anterior view; branching and alveolar clusters are schematic, not clinically accurate anatomy.';
+ }else if(name==='Flower anatomy'){
+  parts=[tube([0,-1.4,0],[0,.0,0],.09,'#6c9865','Stem','Supports the flower.'),part([0,.07,0],[.33,.15,.33],'#769d58','Receptacle','Base that supports floral organs.'),part([0,.32,0],[.20,.24,.20],'#9bc36d','Ovary','Contains ovules.'),tube([0,.40,0],[0,1.02,0],.048,'#a5bc74','Style','Connects stigma and ovary.'),part([0,1.06,0],[.13,.07,.13],'#e2cb86','Stigma','Receives pollen.')];
+  for(let i=0;i<6;i++){const a=i*Math.PI/3,x=Math.cos(a),z=Math.sin(a);parts.push(part([.60*x,.16,.60*z],[.29,.12,.29],'#c88bb2','Petal','May attract pollinators.'),tube([.29*x,.14,.29*z],[.37*x,.79,.37*z],.032,'#cebe80','Filament','Supports an anther.'),part([.37*x,.84,.37*z],[.085,.07,.085],'#e4b75d','Anther','Produces pollen.'));}description='Rotate a generalized flower and identify its reproductive and supporting structures.';detail='Organ counts and shapes vary among plant species.';
+ }else if(name==='Geometric solids'){
+  parts=[box([-1.05,.0,0],[.46,.46,.46],'#a384d0','Cube','Six equal square faces; volume a³.'),part([.15,0,0],.48,'#70b3ad','Sphere','All surface points equidistant from centre; volume 4πr³/3.'),tube([1.24,-.50,0],[1.24,.50,0],.36,'#e1ad76','Cylinder','Circular base and uniform height; volume πr²h.')];description='Rotate and compare three common solids.';detail='The solids use arbitrary illustrative dimensions, so the displayed geometry is not a measurement instrument.';
+ }else if(name==='Planetary orbit'){
+  return physics('Planetary orbit',t,1);
+ }else if(name==='Solar system'){
+  const planetNames=['Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune'];
+  const colors=['#b9aba4','#e2b87c','#5e9dc7','#cb765b','#d0a682','#e4cf99','#91cfcc','#647ed0'];
+  const periods=[.241,.615,1,1.881,11.86,29.46,84.01,164.8];
+  const radii=[.045,.07,.075,.055,.17,.145,.10,.10];
+  parts=[part([0,0,0],.23,'#f8c66f','Sun','The star at the centre of the Solar System.')];
+  for(let i=0;i<8;i++){const r=.41+i*.19,a=i*.93+t*Math.PI*2/periods[i],p:Vec=[r*Math.cos(a),0,r*Math.sin(a)];parts.push(...path(ring([0,0,0],r,'xz',40),.006,'#6c7080',planetNames[i]+' orbit'),part(p,radii[i],colors[i],planetNames[i],`Orbital period about ${periods[i]} Earth years.`));if(i===5)parts.push(...path(ring(p,.20,'xz',32),.012,'#dac6a4','Saturn rings'));}
+  description='Explore the eight planets in order from the Sun. Change time across one illustrative Earth year.';detail='Relative orbital periods are approximate; sizes, orbit spacing and initial positions are illustrative. Not a live ephemeris.';
+ }else if(name==='Earth seasons'){
+  const a=2*Math.PI*t,p:Vec=[1.23*Math.cos(a),0,1.23*Math.sin(a)];
+  const tilt=23.44*Math.PI/180,dx=Math.sin(tilt)*.44,dy=Math.cos(tilt)*.44;
+  const toward=-Math.cos(a)*Math.sin(tilt);
+  parts=[part([0,0,0],.27,'#f4c16e','Sun','Earth receives energy from sunlight.'),...path(ring([0,0,0],1.23,'xz',48),.012,'#80839a','Earth orbit'),part(p,.26,'#6398bd','Earth',toward>.10?'Northern hemisphere tilted toward Sun.':toward<-.10?'Southern hemisphere tilted toward Sun.':'Near an equinox.'),tube([p[0]-dx,-dy,p[2]],[p[0]+dx,dy,p[2]],.025,'#ebc58a','Rotation axis','Tilt approximately 23.44°; direction held fixed during orbit.'),part([p[0]+dx,dy,p[2]],.045,'#ebc58a','North pole','Northern end of axis.')];
+  description='Observe how Earth’s fixed axial tilt changes the angle of sunlight over its orbit.';detail='Seasons result from axial tilt, not changes in Earth–Sun distance. Orbit and bodies are not to scale.';
+ }else if(name==='Solar and lunar eclipses'){
+  const a=2*Math.PI*t,p:Vec=[.42+.74*Math.cos(a),0,.74*Math.sin(a)];
+  parts=[part([-1.5,0,0],.32,'#f4c36d','Sun','Light source.'),part([.42,0,0],.24,'#6398bd','Earth','Earth casts a shadow away from the Sun.'),...path(ring([.42,0,0],.74,'xz',48),.012,'#81869a','Lunar orbit'),part(p,.085,'#d4d5d9','Moon','A solar eclipse is possible near new moon; a lunar eclipse is possible near full moon.'),tube([-1.16,-.38,0],[1.63,-.38,0],.012,'#e4cb8c','Sun–Earth alignment reference','Compare the Moon position with the alignment.')];
+  description='Move the Moon from full-moon alignment to new-moon alignment and back.';detail='A solar eclipse requires the Moon between Earth and Sun; a lunar eclipse requires Earth between Sun and Moon. The real lunar orbit is tilted, so eclipses do not happen each month. Shadow cones and relative sizes are not rendered to scale.';
+ }else if(name==='River basin'){
+  parts=[box([0,-.77,0],[1.65,.14,1.02],'#7a9571','Drainage basin','Area that drains to a common outlet.')];
+  for(const side of [-1,1]){parts.push(part([side*1.05,-.35,-.55],[.48,.48,.42],'#9a8c77','High ground','Watershed divides separate drainage areas.'));parts.push(...curved([[side*1.15,-.32,-.55],[side*.65,-.48,-.15],[0,-.58,.18]],.04,'#70b9df','Tributary','Smaller stream joining the main river.'));}
+  parts.push(...curved([[0,-.58,.18],[.25,-.60,.45],[.04,-.61,.95]],.065,'#55a7da','Main river','Water drains toward the outlet.'),box([.04,-.62,.98],[.30,.035,.14],'#458abd','Outlet','Water leaves this basin here.'));
+  description='Inspect tributaries, higher ground, the confluence and the main outlet.';detail='Conceptual terrain sketch, not geographic survey data.';
+ }else if(name==='Unit circle'){
+  const a=2*Math.PI*t,x=Math.cos(a),y=Math.sin(a);
+  parts=[tube([-1.3,0,0],[1.3,0,0],.012,'#9b9aab','x axis'),tube([0,-1.3,0],[0,1.3,0],.012,'#9b9aab','y axis'),...path(ring([0,0,0],1,'xy',64),.015,'#8f9eb9','Unit circle','Radius = 1.'),tube([0,0,0],[x,y,0],.026,'#e9be78','Radius','Angle measured counterclockwise from positive x axis.'),tube([0,0,0],[x,0,0],.032,'#8ed0bf','Cosine',`cos θ = ${x.toFixed(3)}`),tube([x,0,0],[x,y,0],.032,'#e38dab','Sine',`sin θ = ${y.toFixed(3)}`),part([x,y,0],.055,'#f5e6be','Point',`(${x.toFixed(3)}, ${y.toFixed(3)})`)];
+  description=`Angle ${(360*t).toFixed(0)}° · cosine ${x.toFixed(3)} · sine ${y.toFixed(3)}`;detail='The point has coordinates (cos θ, sin θ), and cos² θ + sin² θ = 1.';
+ }else if(name==='Vector addition'){
+  const a:Vec=[.75,.35,0],ang=2*Math.PI*t,b:Vec=[.65*Math.cos(ang),.65*Math.sin(ang),0],c:Vec=[a[0]+b[0],a[1]+b[1],0];
+  parts=[tube([0,0,0],a,.032,'#82bce2','Vector A','Fixed vector.'),tube(a,c,.032,'#e3b878','Vector B','Translated to the tip of A.'),tube([0,0,0],c,.022,'#d98ab0','Resultant A + B',`(${c[0].toFixed(2)}, ${c[1].toFixed(2)})`),part(a,.055,'#82bce2','Tip of A'),part(c,.055,'#d98ab0','Tip of resultant')];
+  description='Rotate vector B to explore the head-to-tail rule.';detail='A + B = (Ax + Bx, Ay + By). Translating a free vector does not change its components.';
+ }else if(name==='Parabola and tangent'){
+  const x=2*t-1,y=x*x,m=2*x;
+  parts=[tube([-1.5,0,0],[1.5,0,0],.012,'#9198a8','x axis'),tube([0,-.55,0],[0,1.65,0],.012,'#9198a8','y axis'),...path(Array.from({length:61},(_,i)=>{const u=-1.2+2.4*i/60;return [u,u*u,0] as Vec}),.022,'#8ccab8','y = x²'),tube([x-.30,y-.30*m,0],[x+.30,y+.30*m,0],.025,'#e7be79','Tangent',`Slope = ${m.toFixed(3)}`),part([x,y,0],.058,'#e38cae','Point of tangency')];
+  description=`x = ${x.toFixed(2)} · y = ${y.toFixed(2)} · tangent slope = ${m.toFixed(2)}`;detail='For y = x², the derivative is 2x. The tangent line has slope 2x at the selected point.';
+ }else if(name==='3D coordinates'){
+  const x=.9*Math.cos(2*Math.PI*t),y=.75*Math.sin(2*Math.PI*t),z=.55;
+  parts=[tube([-1.2,0,0],[1.2,0,0],.018,'#dc8ba8','x axis'),tube([0,-1.2,0],[0,1.2,0],.018,'#8bcab4','y axis'),tube([0,0,-1.2],[0,0,1.2],.018,'#91b5dd','z axis'),tube([0,0,0],[x,0,0],.028,'#dc8ba8','x component'),tube([x,0,0],[x,y,0],.028,'#8bcab4','y component'),tube([x,y,0],[x,y,z],.028,'#91b5dd','z component'),part([x,y,z],.075,'#f1cc80','Point',`(${x.toFixed(2)}, ${y.toFixed(2)}, ${z.toFixed(2)})`)];
+  description='Rotate the scene and trace the three coordinate components to locate a point.';detail='The viewer uses a right-handed Cartesian coordinate system; the components are signed.';
+ }else if(name==='Volcano cross-section'){
+  parts=[box([0,-.95,0],[1.45,.16,1.1],'#777e71','Bedrock','Underlying rock.'),part([0,-.58,0],[.52,.26,.36],'#cd7554','Magma storage region','Molten rock stored below the surface.'),tube([0,-.52,0],[0,.85,0],.11,'#eb9d52','Central conduit','A conceptual passage through which magma can rise.')];
+  for(let i=0;i<9;i++){const a=i*Math.PI/8;const outer:Vec=[1.3*Math.cos(a),-.78,1.05*Math.sin(a)];const top:Vec=[.23*Math.cos(a),.82,.23*Math.sin(a)];parts.push(tube(outer,top,.075,'#a3957e','Volcanic slope','Schematic cutaway of a volcanic cone.'));}parts.push(...path(ring([0,.82,0],.23,'xz',48),.04,'#c98c66','Crater','Opening near the summit.'));description='Rotate a simplified cutaway of a volcanic cone to identify the crater, conduit and magma storage region.';detail='The open framework is a conceptual section, not a realistic terrain or a prediction of eruptions.';
+ }else if(name==='Glacier valley'){
+  parts=[box([0,-.98,0],[1.45,.12,1.1],'#7d8175','Bedrock','Valley floor.'),part([-1,-.13,0],[.55,.85,1.05],'#938b7b','Valley wall','Rock sides of a glacially carved valley.'),part([1,-.13,0],[.55,.85,1.05],'#938b7b','Valley wall','U-shaped valley side.'),box([0,-.66,0],[.58,.16,.88],'#8ed0e4','Glacier ice','Accumulated ice occupying the valley.'),...path([[-.24,-.45,-.7],[-.24,-.45,.62],[-.41,-.45,.35]],.032,'#d5ecf1','Ice flow direction','Gravity drives slow flow down the valley.')];description='Explore a simplified U-shaped glacial valley and its ice flow.';detail='Shape and colour are illustrative; real glacial erosion is slow and varies by terrain.';
+ }else if(name==='Cube cross-sections'){
+  const y=-.95+1.9*t;for(const x of [-1,1])for(const z of [-1,1])parts.push(tube([x,-1,z],[x,1,z],.025,'#8cb2cb','Vertical edge'));for(const h of [-1,1])parts.push(...path([[-1,h,-1],[1,h,-1],[1,h,1],[-1,h,1],[-1,h,-1]],.025,'#8cb2cb','Cube edge'));parts.push(box([0,y,0],[.99,.025,.99],'#e7b77e','Horizontal cross-section','A square parallel to a face of the cube.'));description=`Horizontal slice at y = ${y.toFixed(2)}. Each interior slice has area 4 square units for a cube of side 2.`;detail='The model shows horizontal cross-sections only, not arbitrary cutting planes.';
+ }else throw new Error('Unknown educational model');
+ return {title:name,description,parts,detail,source:schematic};
+}

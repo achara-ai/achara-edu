@@ -1,0 +1,2 @@
+import {Link} from 'react-router-dom';import StudyLogPanel from '@/components/focus/StudyLogPanel';
+export default function PublicStudyPlanner(){return <main className="min-h-screen bg-background text-foreground max-w-4xl mx-auto px-4 py-6"><h1 className="font-serif text-3xl">ĀCHĀRA · Study planner</h1><p className="text-muted-foreground">Track your learning without signing in.</p><StudyLogPanel/><Link className="text-primary underline" to="/auth">Sign in for additional ĀCHĀRA tools</Link></main>}

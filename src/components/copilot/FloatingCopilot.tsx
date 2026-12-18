@@ -1,3 +1,7 @@
+import {learningContext} from '@/lib/assessmentHistory';
+import { streamCopilot } from "@/lib/copilotStream";
+import VisualSearch from "@/components/visuals/VisualSearch";
+import {suggestedTopic} from "@/components/visuals/topics";
 import CopilotMessageText from "./CopilotMessageText";
 import {parseMusicCommand} from "@/lib/musicCommands";
 import {resolveRegionalCommand,regionalCommandFeedback} from "@/lib/regionalVoiceCommands";
@@ -9,12 +13,12 @@ import {VoiceSessionControls} from "@/components/voice/VoiceButton";
 import { beginVoiceRecording, getRecordingState } from "@/lib/elevenLabsSTT";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Bot, Mic, MicOff, Send, X, Maximize2, Minimize2, Trash2, Loader2 } from "lucide-react";
+import { Camera, Bot, Mic, MicOff, Send, X, Maximize2, Minimize2, Trash2, Loader2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useFocusTimer } from "@/contexts/FocusTimerContext";
 import { useStudyAudio } from "@/contexts/StudyAudioContext";
 import { supabase } from "@/integrations/supabase/client";
-import { speak, speakLongText, stopSpeaking } from "@/components/voice/VoiceButton";
+import { speak, speakLongText, stopSpeaking, createSpeechQueue } from "@/components/voice/VoiceButton";
 import { getLanguageLocale } from "@/lib/indianLanguages";
 import { parseRoutineCommand, routinePayloads } from "@/lib/copilotActions";
 import ReactiveMascot from "./ReactiveMascot";
@@ -22,7 +26,7 @@ import { shouldSpeak } from "@/lib/speechPreferences";
 import { toast } from "sonner";
 import { playSound } from "@/lib/soundEffects";
 
-type Message = {role:"user"|"assistant";text:string};
+type Message = {role:"user"|"assistant";text:string;visualTopic?:string};
 const fallback={x:16,y:120};
 const getPageContext = (path:string):string => {
   if (!path.startsWith("/study")) return `Current section: ${path}. No study notes are currently in view.`;
@@ -47,8 +51,11 @@ export default function FloatingCopilot(){
   const [voiceMode,setVoiceMode]=useState(false);
   const [listening,setListening]=useState(false);
   const [draft,setDraft]=useState("");
+  const [attachment,Attach]=useState<{src:string;mime:string}|null>(null);const fileInput=useRef<HTMLInputElement>(null);
   const [busy,setBusy]=useState(false);
   const requestLock=useRef(false);
+  const pendingRequest=useRef<AbortController|null>(null);
+  const [streamPreview,setStreamPreview]=useState("");
   const [feedback,setFeedback]=useState("");
   const [teaching,setTeaching]=useState(false);
   const feedbackTimer=useRef<ReturnType<typeof setTimeout>>();
@@ -73,8 +80,9 @@ useEffect(()=>{
   const storeKey=`achara-copilot-history:${user?.id||"guest"}`;
   useEffect(()=>{try {setMessages((localStorage.getItem("achara-chat-history")==="false"?[]:JSON.parse(localStorage.getItem(storeKey)||"[]").slice(-35)));}catch{setMessages([]);}setLoadedKey(storeKey);},[storeKey]);
   useEffect(()=>{if(loadedKey===storeKey&&localStorage.getItem("achara-chat-history")!=="false")try{localStorage.setItem(storeKey,JSON.stringify(messages.slice(-35)));}catch{/* quota or privacy mode */}},[messages,storeKey,loadedKey]);
-  useEffect(()=>()=>{stopRecording.current?.();stopSpeaking();},[]);
-  const respond=(text:string,spoken:boolean)=>{setMessages(m=>[...m,{role:"assistant",text}]);window.dispatchEvent(new CustomEvent("achara:copilot-response",{detail:{text}}));const failed=/^(could not|couldn't|failed|unauthorized|error:|copilot backend)/i.test(text);setFeedback(failed?'error':'success');clearTimeout(feedbackTimer.current);feedbackTimer.current=setTimeout(()=>setFeedback(''),2500);if(shouldSpeak(spoken)&&!failed)void speakLongText(text,getLanguageLocale(localStorage.getItem("achara-language")||"en")).catch(e=>toast.error(String(e)));};
+  useEffect(()=>()=>{pendingRequest.current?.abort();stopRecording.current?.();stopSpeaking();},[]);
+  const respond=(text:string,spoken:boolean,alreadyNarrated=false,visualTopic?:string)=>{setMessages(m=>[...m,{role:"assistant",text,visualTopic}]);window.dispatchEvent(new CustomEvent("achara:copilot-response",{detail:{text}}));const failed=/^(could not|couldn't|failed|unauthorized|error:|copilot backend)/i.test(text);setFeedback(failed?'error':'success');clearTimeout(feedbackTimer.current);feedbackTimer.current=setTimeout(()=>setFeedback(''),2500);if(!alreadyNarrated&&shouldSpeak(spoken)&&!failed)void speakLongText(text,getLanguageLocale(localStorage.getItem("achara-language")||"en")).catch(e=>toast.error(String(e)));};
+  async function solveAttached(){if(!attachment||requestLock.current)return;requestLock.current=true;setBusy(true);stopSpeaking();const selected=attachment;Attach(null);setMessages(m=>[...m,{role:'user',text:'[Image question]'}]);try{const {data,error}=await supabase.functions.invoke('solve-question',{body:{imageBase64:selected.src.split(',')[1],mimeType:selected.mime,language:localStorage.getItem('achara-language')||'en',preferredDepth:'detailed'}});if(error||data?.error)throw Error(data?.error||error?.message||'Image analysis failed');const text=Array.isArray(data?.questions)&&data.questions.length?data.questions.map((q:{questionText:string;answer:string;explanation:string})=>`**${q.questionText}**\n${q.answer}\n${q.explanation}`).join('\n\n'):[data?.answer,data?.explanation].filter(Boolean).join('\n');respond(text||'The question was unclear. Try a clearer image.',true)}catch(e){toast.error(String(e));Attach(selected)}finally{requestLock.current=false;setBusy(false)}}
   async function handle(text:string,spoken=false){
     if(!text.trim())return;
 
@@ -106,6 +114,8 @@ useEffect(()=>{
     if(regional?.path){navigate(regional.path);respond(regional.feedback,spoken);return;}
     const command=regional?.command || query;
     const q=command.toLowerCase();setTeaching(/explain|teach|learn|understand/.test(q));setFeedback("");
+    const modeRequest=q.match(/^(?:please\s+)?(?:switch(?:\s+to)?|change(?:\s+to)?|set(?:\s+mode\s+to)?|enable|activate|use)\s+(?:the\s+)?(personal(?: assistant)?|assistant|exam(?: preparation)?|teacher|revision|quiz)(?:\s+mode)?[.!?]*$/i);
+    if(modeRequest){const requested=modeRequest[1];const mode=requested.startsWith('personal')?'assistant':requested.startsWith('exam')?'exam':requested;try{localStorage.setItem('achara-tutor-mode',mode);window.dispatchEvent(new Event('achara:preferences'));respond(`Switched to ${mode==='assistant'?'personal':mode} learning mode.`,spoken);}catch{respond('Could not save the learning mode.',spoken);}return;}
     // Music commands are resolved locally before timer/AI intents (e.g. Play Deep Focus).
     const music=parseMusicCommand(command,!!audio.currentId);
     if(music){
@@ -195,7 +205,7 @@ useEffect(()=>{
       }catch(e){respond(`Couldn't mark task complete: ${e instanceof Error?e.message:'Unknown error'}`,false);}
       finally{setBusy(false);}return;
     }
-    if(/^(?:please\s+)?(?:add|create|schedule|set|remind me to|make)\b/i.test(q)){
+    if(/^(?:please\s+)?(?:add|create|schedule|set|remind me to|make)\b/i.test(q)&&! /\b(questions?|flashcards?|notes|mind maps?|flowcharts?|study material|diagrams?)\b/i.test(q)){
       const task = parseRoutineCommand(query);
       if(!task){respond('Tell me a task and time, for example: Add football at 6 PM today, or Add revision every Monday at 7 PM.',spoken);return;}
       if(!user){respond('Sign in to save a routine.',spoken);return;}
@@ -212,27 +222,27 @@ useEffect(()=>{
     setBusy(true);
     try{
       const history=messages.filter(m=>!/^(copilot backend|copilot connection failed|gemini returned|AI generated no response|I couldn't generate that response|Gemini stopped this response|AI service request failed|Could not contact Copilot|Could not reach Copilot)/i.test(m.text.trim())).slice(-6).map(({role,text})=>({role,text}));
-      const {data,error}=await supabase.functions.invoke("copilot-chat",{body:{message:query,
-        libraryEvidence:await getLibraryEvidence(
-          user?.id||"",query
-        ).catch(()=>null),history,spoken,
-      tutorMode:localStorage.getItem("achara-tutor-mode")||"teacher",
-      context:getPageContext(path.pathname),language:localStorage.getItem("achara-language")||"en",style:localStorage.getItem("achara-answer-style")||"balanced"}});
-      if (error) {
-        let detail = error.message || "Request failed";
-        const response = (error as {context?: unknown}).context;
-        if (response instanceof Response) {
-          try {
-            const payload = await response.clone().json() as {error?: string; code?: string};
-            detail = payload.error || detail;
-          } catch { /* no JSON response */ }
-          throw new Error(`Copilot backend (${response.status}): ${detail}`);
-        }
-        throw new Error(`Copilot connection failed: ${detail}`);
-      }
-      if (!data?.reply) throw new Error(data?.error || "Copilot returned no reply. Check the copilot-chat invocation logs.");
-      respond(String(data.reply),spoken);
-    }catch(e){respond(e instanceof Error?e.message:"Could not contact Copilot.",false);}finally{setBusy(false);}
+      const language=localStorage.getItem("achara-language")||"en";
+      const auto=shouldSpeak(spoken);
+      const queue=auto?createSpeechQueue(getLanguageLocale(language),e=>toast.error(String(e))):null;
+      const controller=new AbortController();pendingRequest.current=controller;
+      let partial='';const started=performance.now();let firstText=false;
+      const logSpeech=(e:Event)=>{if((e as CustomEvent).detail?.state==='playing'){console.info('Copilot first audio ms:',Math.round(performance.now()-started));window.removeEventListener('achara:speech-state',logSpeech);}};
+      if(auto)window.addEventListener('achara:speech-state',logSpeech);
+      const removeMetric=()=>window.removeEventListener('achara:speech-state',logSpeech);
+      try {
+        const reply=await streamCopilot({message:query,
+          libraryEvidence:await getLibraryEvidence(user?.id||"",query).catch(()=>null),history,spoken:auto,
+          tutorMode:localStorage.getItem("achara-tutor-mode")||"teacher",context:getPageContext(path.pathname),learningEvidence:learningContext(user?.id||""),language,
+          style:localStorage.getItem("achara-answer-style")||"balanced"},delta=>{
+          if(controller.signal.aborted)return;
+          if(!firstText){firstText=true;console.info('Copilot first text ms:',Math.round(performance.now()-started));}
+          partial+=delta;setStreamPreview(partial);queue?.push(delta);
+        },controller.signal);
+        if(!controller.signal.aborted){respond(reply,spoken,Boolean(queue),suggestedTopic(query)||((/\b(explain|describe|show|diagram|visualize|how does|how do|illustrate)\b/i.test(query))?suggestedTopic(reply):undefined));void queue?.finish().finally(removeMetric);if(!queue)removeMetric();}
+      }catch(e){queue?.cancel();removeMetric();if(!controller.signal.aborted)throw e;}
+      finally{if(pendingRequest.current===controller)pendingRequest.current=null;setStreamPreview('');}
+    }catch(e){respond(e instanceof Error?e.message:"Could not contact Copilot.",false,true);}finally{setBusy(false);}
   }
   // Homepage microphone sends commands here without opening the Copilot panel.
   useEffect(()=>{
@@ -271,10 +281,10 @@ useEffect(()=>{
     {open&&<section role="dialog" aria-label="ĀCHĀRA Copilot" style={{position:"fixed",right:12,bottom:95,zIndex:79,width:large?"min(96vw,690px)":"min(92vw,390px)",height:large?"min(78vh,650px)":"min(67vh,460px)"}} className="flex flex-col rounded-2xl border border-violet-500/40 bg-background shadow-2xl overflow-hidden">
       <header className="flex items-center justify-between px-3 py-3 border-b bg-muted/40"><span className="font-semibold flex items-center gap-2"><Bot className="h-5 w-5"/>ĀCHĀRA Copilot</span><div className="flex gap-1"><button aria-label="Clear chat history" onClick={()=>{setMessages([]);localStorage.removeItem(storeKey);}} className="p-1"><Trash2 className="w-4 h-4"/></button><button aria-label="Resize chat" onClick={()=>setLarge(v=>!v)} className="p-1">{large?<Minimize2 className="w-4 h-4"/>:<Maximize2 className="w-4 h-4"/>}</button><button aria-label="Minimize chat" onClick={()=>setOpen(false)} className="p-1"><X className="w-4 h-4"/></button></div></header>
       <p className="text-xs px-3 py-1 text-muted-foreground">Context: {path.pathname.startsWith("/study")?"Current study notes":"Current section"} · {voiceMode?"Voice mode":"Text mode"}</p>
-      <div ref={chatScroll} className="flex-1 overflow-y-auto p-3 space-y-3" aria-live="polite">{messages.length===0&&<div className="text-sm text-muted-foreground">Ask about your notes, start a focus timer, play available study music, or open Routines.</div>}{messages.map((m,i)=><div key={i} className={`max-w-[93%] rounded-xl px-3 py-2 text-sm whitespace-pre-wrap ${m.role==="user"?"ml-auto bg-violet-600 text-white":"bg-muted text-foreground"}`}><MessageText text={m.text}/>{m.role==="assistant"&&<button className="mt-1 text-xs text-primary" onClick={()=>{if(shouldSpeak(true))void speakLongText(m.text,getLanguageLocale(localStorage.getItem("achara-language")||"en")).catch(e=>toast.error(String(e)));else toast.error("Speech disabled in Settings")}}>Listen</button>}</div>)}{busy&&<Loader2 className="w-5 h-5 animate-spin"/>}</div>
+      <div ref={chatScroll} className="flex-1 overflow-y-auto p-3 space-y-3" aria-live="polite">{messages.length===0&&<div className="text-sm text-muted-foreground">Ask about your notes, start a focus timer, play available study music, or open Routines.</div>}{messages.map((m,i)=><div key={i} className={`max-w-[93%] rounded-xl px-3 py-2 text-sm whitespace-pre-wrap ${m.role==="user"?"ml-auto bg-violet-600 text-white":"bg-muted text-foreground"}`}><MessageText text={m.text}/>{m.role==="assistant"&&m.visualTopic&&i===messages.length-1&&<VisualSearch key={m.visualTopic+":"+i} topicId={m.visualTopic} automatic compact/>}{m.role==="assistant"&&<button className="mt-1 text-xs text-primary" onClick={()=>{if(shouldSpeak(true))void speakLongText(m.text,getLanguageLocale(localStorage.getItem("achara-language")||"en")).catch(e=>toast.error(String(e)));else toast.error("Speech disabled in Settings")}}>Listen</button>}</div>)}{streamPreview&&<div className="max-w-[93%] rounded-xl px-3 py-2 text-sm whitespace-pre-wrap bg-muted text-foreground">{streamPreview}</div>}{busy&&<Loader2 className="w-5 h-5 animate-spin"/>}</div>
       <VoiceSessionControls/>
       <LibraryScope owner={user?.id||""}/>
-<form onSubmit={e=>{e.preventDefault();void handle(draft,false);}} className="border-t p-2 flex gap-2"><input aria-label="Message Copilot" placeholder="Ask a question or give a command" className="min-w-0 flex-1 rounded-xl border bg-background px-3 text-sm" value={draft} onChange={e=>setDraft(e.target.value)}/><button type="button" aria-label={listening?"Stop listening":"Speak to Copilot"} onClick={listen} className="p-2 rounded-lg bg-muted">{listening?<MicOff className="w-5 h-5 text-red-500"/>:<Mic className="w-5 h-5"/>}</button><button aria-label="Send message" disabled={busy||!draft.trim()} className="p-2 rounded-lg bg-primary text-primary-foreground"><Send className="w-5 h-5"/></button></form>
+{attachment&&<div className="flex items-center gap-2 p-2 border-t"><img className="h-20 max-w-[120px] object-contain" src={attachment.src} alt="Preview question before sending"/><button className="rounded-lg bg-primary px-3 py-2 text-xs" onClick={()=>void solveAttached()}>Solve image</button><button aria-label="Remove image" onClick={()=>Attach(null)}><X size={16}/></button></div>}<input ref={fileInput} type="file" className="hidden" accept="image/jpeg,image/png,image/webp" onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;if(f.size>8*1024*1024||!['image/jpeg','image/png','image/webp'].includes(f.type)){toast.error('Choose a supported image under 8 MB');return}const r=new FileReader();r.onload=()=>Attach({src:String(r.result),mime:f.type});r.readAsDataURL(f)}}/><form onSubmit={e=>{e.preventDefault();void handle(draft,false);}} className="border-t p-2 flex gap-2"><input aria-label="Message Copilot" placeholder="Ask a question or give a command" className="min-w-0 flex-1 rounded-xl border bg-background px-3 text-sm" value={draft} onChange={e=>setDraft(e.target.value)}/><button type="button" title="Camera question solver" aria-label="Camera question solver" className="p-2 rounded-lg bg-muted" onClick={()=>fileInput.current?.click()}><Camera className="w-5 h-5"/></button><button type="button" aria-label={listening?"Stop listening":"Speak to Copilot"} onClick={listen} className="p-2 rounded-lg bg-muted">{listening?<MicOff className="w-5 h-5 text-red-500"/>:<Mic className="w-5 h-5"/>}</button><button aria-label="Send message" disabled={busy||!draft.trim()} className="p-2 rounded-lg bg-primary text-primary-foreground"><Send className="w-5 h-5"/></button></form>
     </section>}
   </>;
 }

@@ -445,7 +445,7 @@ function GitaReader({owner}:{owner:string}){
         18 chapters · {TOTAL} source entries
       </p>
 
-      <progress className="w-full"
+      <progress data-tone="gita" className="w-full"
         value={versePassed.size} max={TOTAL}/>
 
       <p className="text-xs text-muted-foreground">
@@ -581,7 +581,7 @@ function GitaReader({owner}:{owner:string}){
 
             </div>
 
-            <progress className="w-full"
+            <progress data-tone="gita" className="w-full"
               value={count} max={c.verses.length}/>
 
             <p className="text-xs text-muted-foreground">

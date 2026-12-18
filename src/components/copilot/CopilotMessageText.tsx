@@ -1,6 +1,7 @@
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import type { ReactNode } from "react";
+import {normalizeMath} from "@/lib/normalizeMath";
 
 // Render only trusted KaTeX output; ordinary text remains escaped by React.
 function Formula({ source, display = false }: { source: string; display?: boolean }) {
@@ -26,7 +27,7 @@ function inline(text: string): ReactNode[] {
 }
 
 export default function CopilotMessageText({ text }: { text: string }) {
-  const blocks = text.replace(/\r\n/g, "\n").split(/(```[\s\S]*?```|\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\])/g);
+  const blocks = normalizeMath(text).replace(/\r\n/g, "\n").split(/(```[\s\S]*?```|\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\])/g);
   return <div className="space-y-1 break-words min-w-0">
     {blocks.map((block, i) => {
       if (!block.trim()) return null;

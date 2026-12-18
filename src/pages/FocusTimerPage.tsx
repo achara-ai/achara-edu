@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, History } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import FocusTimer from "@/components/focus/FocusTimer";
 import { cn, formatDuration } from "@/lib/utils";
@@ -16,7 +16,9 @@ const basePresets = [
 
 const FocusTimerPage = () => {
   const [sessionsCompleted, setSessionsCompleted] = useState(0);
-  const [custom, setCustom] = useState({ name: "Custom", focus: 180, break: 5, cycles: 4 });
+  const [params,setParams]=useSearchParams();
+  const [custom, setCustom] = useState(()=>{const defaults={name:"Custom",focus:180,break:5,cycles:4};try{const v=JSON.parse(localStorage.getItem("achara-custom-timer")||"null");return v&&Number.isFinite(v.focus)&&v.focus>=60&&v.focus<=720&&Number.isInteger(v.break)&&v.break>=1&&v.break<=60&&Number.isInteger(v.cycles)&&v.cycles>=1&&v.cycles<=10?{...defaults,focus:v.focus,break:v.break,cycles:v.cycles}:defaults}catch{return defaults}});
+  useEffect(()=>{if(params.get("mode")==="stopwatch")setParams({}, {replace:true});if(localStorage.getItem("achara-last-timer-mode")==="stopwatch")localStorage.removeItem("achara-last-timer-mode");},[params,setParams]);
   const timer = useFocusTimer();
   const [selectedName, setSelectedName] = useState(timer.config.presetName);
   const navigate = useNavigate();
@@ -33,6 +35,7 @@ const FocusTimerPage = () => {
 
   const selectPreset = (name: string) => {
     if (timer.isRunning) return;
+    setParams({});localStorage.setItem("achara-last-timer-mode",name);
     setSelectedName(name);
     const preset = presets.find((item) => item.name === name);
     if (preset) {
@@ -51,7 +54,7 @@ const FocusTimerPage = () => {
     const bounded = Math.min(max, Math.max(min, value || min));
     const storedValue = key === "focus" ? Math.round(bounded * 60) : bounded;
     const nextCustom = { ...custom, [key]: storedValue };
-    setCustom(nextCustom);
+    setCustom(nextCustom);localStorage.setItem("achara-custom-timer",JSON.stringify(nextCustom));
     if (!timer.isRunning) {
       timer.configureTimer({
         focusDuration: nextCustom.focus,
@@ -174,13 +177,13 @@ const FocusTimerPage = () => {
         )}
 
         {/* Timer */}
-        <FocusTimer
+        {<FocusTimer
           focusDuration={selectedPreset.focus}
           breakDuration={selectedPreset.break}
           cycles={selectedPreset.cycles}
           presetName={selectedPreset.name}
           onComplete={() => setSessionsCompleted((p) => p + 1)}
-        />
+        />}
 
         {overlaySupported() && (
           <button

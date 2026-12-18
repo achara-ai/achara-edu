@@ -482,6 +482,390 @@
           "Only a title"
         ],
         1
+      ],
+      [
+        "List comprehensions",
+        "Build a new list by evaluating an expression for each item; a trailing condition filters items.",
+        "[n*n for n in range(5) if n%2==0] gives [0,4,16].",
+        "Which clause filters items?",
+        [
+          "if",
+          "return",
+          "import"
+        ],
+        0
+      ],
+      [
+        "Dictionary aggregation",
+        "Accumulate counts by key using get with a default.",
+        "counts[word] = counts.get(word, 0) + 1",
+        "What default is useful for counting?",
+        [
+          "0",
+          "None",
+          "-1"
+        ],
+        0
+      ],
+      [
+        "Generators",
+        "A generator yields values lazily, retaining its execution state between iterations.",
+        "sum(n*n for n in range(100))",
+        "Which keyword suspends a generator?",
+        [
+          "yield",
+          "break",
+          "class"
+        ],
+        0
+      ],
+      [
+        "Unit testing",
+        "A unit test checks a small behaviour with a known expected result.",
+        "assert abs(-3) == 3",
+        "What should a test compare?",
+        [
+          "Actual and expected results",
+          "File names",
+          "Editor themes"
+        ],
+        0
+      ],
+      [
+        "Exceptions and cleanup",
+        "Use finally for cleanup whether an exception occurs or not. Prefer with for files.",
+        "try: ... finally: ...",
+        "Which block runs during normal and exceptional exit?",
+        [
+          "finally",
+          "except only",
+          "else only"
+        ],
+        0
+      ],
+      [
+        "Type hints",
+        "Annotations document expected types; Python does not enforce them automatically.",
+        "def total(xs: list[int]) -> int: return sum(xs)",
+        "Do annotations automatically validate every runtime value?",
+        [
+          "No",
+          "Yes",
+          "Only lists"
+        ],
+        0
+      ],
+      [
+        "Sequence unpacking",
+        "Unpacking assigns elements of a sequence to separate names.",
+        "x, y = (3, 8)",
+        "What is y?",
+        [
+          "11",
+          "8",
+          "3"
+        ],
+        1
+      ],
+      [
+        "Enumerate",
+        "enumerate pairs each item with its index.",
+        "list(enumerate(['a','b']))",
+        "What is the first index by default?",
+        [
+          "1",
+          "-1",
+          "0"
+        ],
+        2
+      ],
+      [
+        "Zip sequences",
+        "zip combines corresponding elements and stops at the shortest input.",
+        "list(zip([1,2], ['a']))",
+        "How many pairs result?",
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        0
+      ],
+      [
+        "Set intersection",
+        "Intersection returns elements shared by both sets.",
+        "{1,2} & {2,3}",
+        "Which element remains?",
+        [
+          "3",
+          "2",
+          "1"
+        ],
+        1
+      ],
+      [
+        "Stable sorting",
+        "Python sorting preserves relative order of items with equal keys.",
+        "sorted(['bb','aa','c'], key=len)",
+        "Which item comes first?",
+        [
+          "aa",
+          "bb",
+          "c"
+        ],
+        2
+      ],
+      [
+        "Shallow copies",
+        "A shallow copy creates a new outer container but shares nested objects.",
+        "a=[[1]]; b=a.copy(); b[0].append(2)",
+        "Does a[0] also change?",
+        [
+          "Yes",
+          "No",
+          "Only on Windows"
+        ],
+        0
+      ],
+      [
+        "Keyword-only parameters",
+        "Parameters after a bare star must be passed by name.",
+        "def area(*, w, h): return w*h",
+        "Which call is valid?",
+        [
+          "area()",
+          "area(w=2,h=3)",
+          "area(2,3)"
+        ],
+        1
+      ],
+      [
+        "Default argument evaluation",
+        "Default expressions are evaluated when the function is defined, not on each call.",
+        "def f(items=None): return [] if items is None else items",
+        "Why use None for a fresh list?",
+        [
+          "Make the function asynchronous",
+          "Disable return values",
+          "Avoid sharing a mutable default"
+        ],
+        2
+      ],
+      [
+        "Path objects",
+        "pathlib represents filesystem paths with portable operations.",
+        "from pathlib import Path; p=Path('notes') / 'day.txt'",
+        "What does / do here?",
+        [
+          "Joins path components",
+          "Divides numbers",
+          "Deletes a file"
+        ],
+        0
+      ],
+      [
+        "JSON decoding",
+        "json.loads parses JSON text into Python values.",
+        "import json; json.loads('[1,2]')",
+        "What type results?",
+        [
+          "set",
+          "list",
+          "tuple"
+        ],
+        1
+      ],
+      [
+        "CSV reading",
+        "csv.DictReader maps each row to column names from the header.",
+        "import csv; rows=csv.DictReader(['name,score','Ana,8'])",
+        "What identifies a column?",
+        [
+          "Row colour",
+          "File size",
+          "Header name"
+        ],
+        2
+      ],
+      [
+        "Counter collections",
+        "Counter counts occurrences of hashable items.",
+        "from collections import Counter; Counter('aba')",
+        "What is the count of a?",
+        [
+          "2",
+          "1",
+          "3"
+        ],
+        0
+      ],
+      [
+        "Deque queues",
+        "deque supports efficient append and removal at either end.",
+        "from collections import deque; q=deque([1,2]); q.popleft()",
+        "What is removed?",
+        [
+          "Both",
+          "1",
+          "2"
+        ],
+        1
+      ],
+      [
+        "Dataclasses",
+        "A dataclass can generate initialization from annotated fields.",
+        "from dataclasses import dataclass; @dataclass (on its own line before a class)",
+        "What can dataclass generate?",
+        [
+          "A web server",
+          "A database",
+          "An initializer"
+        ],
+        2
+      ],
+      [
+        "Exception chaining",
+        "raise ... from ... records the original cause of an error.",
+        "raise ValueError('Invalid data') from err",
+        "Why preserve the cause?",
+        [
+          "Aid debugging",
+          "Hide all errors",
+          "Repeat execution"
+        ],
+        0
+      ],
+      [
+        "Floating point comparison",
+        "Binary floating point can introduce tiny representation errors.",
+        "import math; math.isclose(0.1+0.2,0.3)",
+        "Which function compares approximately?",
+        [
+          "factorial",
+          "isclose",
+          "floor"
+        ],
+        1
+      ],
+      [
+        "Decimal arithmetic",
+        "Decimal represents decimal values exactly when constructed from strings.",
+        "from decimal import Decimal; Decimal('0.1')+Decimal('0.2')",
+        "Which input avoids binary float conversion?",
+        [
+          "A binary float",
+          "A list",
+          "A decimal string"
+        ],
+        2
+      ],
+      [
+        "Pure functions",
+        "A pure function returns a result without modifying outside state.",
+        "def square(n): return n*n",
+        "What is a useful property?",
+        [
+          "Same input gives same output",
+          "Always prints",
+          "Always writes files"
+        ],
+        0
+      ],
+      [
+        "Binary search invariant",
+        "On sorted data, each comparison removes half of the remaining candidate interval.",
+        "[2,4,6,8,10], target 8",
+        "What is required?",
+        [
+          "Duplicate-only input",
+          "Sorted input",
+          "Random input"
+        ],
+        1
+      ],
+      [
+        "Time complexity",
+        "Linear growth means work increases proportionally with input size.",
+        "for x in items: print(x)",
+        "What is the typical iteration count?",
+        [
+          "n squared",
+          "constant",
+          "n"
+        ],
+        2
+      ],
+      [
+        "String formatting",
+        "An f-string evaluates expressions inside braces. Format specifications control display without changing the underlying number.",
+        "price = 12.345\nprint(f\"{price:.2f}\")",
+        "What is printed?",
+        [
+          "12.35",
+          "12.345",
+          "12"
+        ],
+        0
+      ],
+      [
+        "Any and all",
+        "any returns True if at least one item is truthy; all requires every item to be truthy. Both short-circuit.",
+        "print(all([True, False, True]))",
+        "What is the result?",
+        [
+          "True",
+          "None",
+          "False"
+        ],
+        2
+      ],
+      [
+        "Dictionary get",
+        "get returns a default for a missing key instead of raising KeyError.",
+        "scores = {\"A\": 8}\nprint(scores.get(\"B\", 0))",
+        "What is printed?",
+        [
+          "KeyError",
+          "0",
+          "8"
+        ],
+        1
+      ],
+      [
+        "Heap priority queues",
+        "A min-heap keeps its smallest item at the root. heappop removes that item while maintaining the heap.",
+        "import heapq\na = [7, 2, 5]\nheapq.heapify(a)\nprint(heapq.heappop(a))",
+        "Which value is removed?",
+        [
+          "2",
+          "7",
+          "5"
+        ],
+        0
+      ],
+      [
+        "Temporary files",
+        "TemporaryDirectory creates an isolated directory and cleans it up when the context exits. It is useful for tests.",
+        "from tempfile import TemporaryDirectory\nwith TemporaryDirectory() as folder:\n    print(folder)",
+        "When is the directory normally removed?",
+        [
+          "Before print",
+          "Never",
+          "On context exit"
+        ],
+        2
+      ],
+      [
+        "Assertions in tests",
+        "An assertion checks an expected condition. Use assertions in tests, not as a replacement for validating external input.",
+        "assert len([1, 2]) == 2",
+        "Does this assertion pass?",
+        [
+          "Only on Windows",
+          "Yes",
+          "No"
+        ],
+        1
       ]
     ]
   },
@@ -992,6 +1376,342 @@
           "Measurable events"
         ],
         2
+      ],
+      [
+        "Common table expressions",
+        "WITH names a query result for use within the following statement.",
+        "WITH totals AS (SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id) SELECT * FROM totals;",
+        "Which keyword introduces a CTE?",
+        [
+          "WITH",
+          "ALTER",
+          "DROP"
+        ],
+        0
+      ],
+      [
+        "Window ranking",
+        "ROW_NUMBER assigns sequential numbers within a partition without collapsing rows.",
+        "ROW_NUMBER() OVER (PARTITION BY department ORDER BY score DESC)",
+        "Does a window function collapse rows like GROUP BY?",
+        [
+          "No",
+          "Always",
+          "Only with ORDER BY"
+        ],
+        0
+      ],
+      [
+        "Transaction atomicity",
+        "A transaction groups changes so they can commit together or roll back together.",
+        "BEGIN; UPDATE accounts SET balance=balance+10 WHERE id=1; ROLLBACK;",
+        "Which command discards uncommitted changes?",
+        [
+          "ROLLBACK",
+          "COMMIT",
+          "SELECT"
+        ],
+        0
+      ],
+      [
+        "Null-aware comparisons",
+        "NULL represents missing or unknown information; ordinary equality does not test for it.",
+        "SELECT * FROM students WHERE email IS NULL;",
+        "Which predicate checks missing values?",
+        [
+          "IS NULL",
+          "= NULL",
+          "LIKE NULL"
+        ],
+        0
+      ],
+      [
+        "Column aliases",
+        "AS gives a result column a readable name.",
+        "SELECT price*quantity AS total FROM orders;",
+        "What is the output column name?",
+        [
+          "quantity",
+          "total",
+          "price"
+        ],
+        1
+      ],
+      [
+        "Distinct pairs",
+        "DISTINCT applies to the entire selected combination.",
+        "SELECT DISTINCT city, country FROM customers;",
+        "What is deduplicated?",
+        [
+          "Only city",
+          "Only country",
+          "City-country pairs"
+        ],
+        2
+      ],
+      [
+        "Between boundaries",
+        "BETWEEN includes both endpoints.",
+        "SELECT * FROM scores WHERE score BETWEEN 10 AND 20;",
+        "Is 20 included?",
+        [
+          "Yes",
+          "No",
+          "Only with LIMIT"
+        ],
+        0
+      ],
+      [
+        "Coalesce",
+        "COALESCE returns the first non-null argument.",
+        "SELECT COALESCE(NULL, 5, 9);",
+        "What is returned?",
+        [
+          "NULL",
+          "5",
+          "9"
+        ],
+        1
+      ],
+      [
+        "Case expressions",
+        "CASE computes a value according to conditions.",
+        "SELECT CASE WHEN score>=50 THEN 'pass' ELSE 'review' END FROM tests;",
+        "What is returned for 40?",
+        [
+          "pass",
+          "NULL",
+          "review"
+        ],
+        2
+      ],
+      [
+        "Count nullable columns",
+        "COUNT(column) excludes nulls, while COUNT(*) counts rows.",
+        "SELECT COUNT(email) FROM users;",
+        "Are null emails counted?",
+        [
+          "No",
+          "Yes",
+          "Only duplicates"
+        ],
+        0
+      ],
+      [
+        "Having filters",
+        "HAVING filters groups after aggregation.",
+        "SELECT city, COUNT(*) FROM users GROUP BY city HAVING COUNT(*)>2;",
+        "Which clause filters groups?",
+        [
+          "ORDER BY",
+          "HAVING",
+          "WHERE"
+        ],
+        1
+      ],
+      [
+        "Left join unmatched rows",
+        "LEFT JOIN retains left rows even when no right match exists.",
+        "SELECT s.name,t.score FROM students s LEFT JOIN tests t ON s.id=t.student_id;",
+        "What is an unmatched score?",
+        [
+          "0 always",
+          "Removed row",
+          "NULL"
+        ],
+        2
+      ],
+      [
+        "Union all",
+        "UNION ALL combines results without removing duplicates.",
+        "SELECT 1 UNION ALL SELECT 1;",
+        "How many rows result?",
+        [
+          "2",
+          "1",
+          "0"
+        ],
+        0
+      ],
+      [
+        "Exists predicates",
+        "EXISTS tests whether a subquery returns any row.",
+        "SELECT * FROM students s WHERE EXISTS (SELECT 1 FROM tests t WHERE t.student_id=s.id);",
+        "What does EXISTS test?",
+        [
+          "Sort order",
+          "Presence of a row",
+          "Number of columns"
+        ],
+        1
+      ],
+      [
+        "Composite uniqueness",
+        "A unique constraint can apply to a combination of columns.",
+        "UNIQUE(student_id, course_id)",
+        "What is prevented?",
+        [
+          "All repeated student IDs",
+          "All repeated course IDs",
+          "Duplicate pairs"
+        ],
+        2
+      ],
+      [
+        "Check constraints",
+        "CHECK restricts values using a condition.",
+        "CHECK(score BETWEEN 0 AND 100)",
+        "Which value violates it?",
+        [
+          "101",
+          "100",
+          "0"
+        ],
+        0
+      ],
+      [
+        "Default values",
+        "DEFAULT supplies a value when a column is omitted.",
+        "status TEXT DEFAULT 'draft'",
+        "What is the default?",
+        [
+          "published",
+          "draft",
+          "NULL always"
+        ],
+        1
+      ],
+      [
+        "Views",
+        "A view names a stored query, not necessarily stored result rows.",
+        "CREATE VIEW active_students AS SELECT * FROM students WHERE active=true;",
+        "What does a normal view store?",
+        [
+          "A screenshot",
+          "A separate copy always",
+          "Query definition"
+        ],
+        2
+      ],
+      [
+        "Savepoints",
+        "A savepoint allows partial rollback inside a transaction.",
+        "SAVEPOINT before_edit; ROLLBACK TO before_edit;",
+        "What is retained?",
+        [
+          "Earlier transaction changes",
+          "All later changes",
+          "No changes ever"
+        ],
+        0
+      ],
+      [
+        "Index tradeoffs",
+        "Indexes can accelerate lookups but add storage and write overhead.",
+        "CREATE INDEX idx_students_name ON students(name);",
+        "What can increase?",
+        [
+          "Row count",
+          "Write overhead",
+          "Number of columns"
+        ],
+        1
+      ],
+      [
+        "Query plans",
+        "EXPLAIN shows the planned operations for a query.",
+        "EXPLAIN SELECT * FROM students WHERE id=3;",
+        "What is shown?",
+        [
+          "User password",
+          "HTML page",
+          "Execution plan"
+        ],
+        2
+      ],
+      [
+        "Parameterized queries",
+        "Parameters keep values separate from SQL syntax.",
+        "SELECT * FROM students WHERE id = $1;",
+        "What should be bound separately?",
+        [
+          "User-provided value",
+          "SQL keywords",
+          "Table schema"
+        ],
+        0
+      ],
+      [
+        "First normal form",
+        "Each field should represent a single value in the intended relational design.",
+        "Store student-course pairs as separate rows.",
+        "What should be avoided?",
+        [
+          "Separate rows",
+          "Comma-separated course lists in one field",
+          "Primary keys"
+        ],
+        1
+      ],
+      [
+        "Referential integrity",
+        "Foreign keys require valid references to related records.",
+        "course_id REFERENCES courses(id)",
+        "What does this protect?",
+        [
+          "Font style",
+          "Query formatting",
+          "Relationship consistency"
+        ],
+        2
+      ],
+      [
+        "Pagination with LIMIT",
+        "LIMIT restricts the number of returned rows. A stable ORDER BY is necessary for predictable pages.",
+        "SELECT id FROM books ORDER BY id LIMIT 5 OFFSET 5;",
+        "Which rows are requested in sorted order?",
+        [
+          "6 through 10",
+          "1 through 5",
+          "All rows"
+        ],
+        0
+      ],
+      [
+        "Second normal form",
+        "In a table with a composite candidate key, non-key attributes should depend on the whole key, not only part of it.",
+        "-- Enrollment(student_id, course_id, grade)\n-- Student(student_id, name)",
+        "Where should student name be stored?",
+        [
+          "Every enrollment",
+          "Course grade",
+          "Student table"
+        ],
+        2
+      ],
+      [
+        "Running totals",
+        "A window SUM can accumulate values while retaining each original row. Explicit ROWS framing makes the intended calculation clear.",
+        "SELECT id, SUM(amount) OVER (ORDER BY id ROWS UNBOUNDED PRECEDING) FROM sales;",
+        "Does this collapse rows into one?",
+        [
+          "Only for integers",
+          "No",
+          "Yes"
+        ],
+        1
+      ],
+      [
+        "Conditional aggregation",
+        "CASE inside SUM can count rows satisfying a condition without removing other rows.",
+        "SELECT SUM(CASE WHEN passed THEN 1 ELSE 0 END) FROM exams;",
+        "What is counted?",
+        [
+          "Passed exams",
+          "All exams",
+          "Failed exams"
+        ],
+        0
       ]
     ]
   },
@@ -1502,6 +2222,972 @@
           "Collect unnecessary private data"
         ],
         1
+      ],
+      [
+        "Data minimization",
+        "Collect only information needed for a defined purpose and remove it when no longer required.",
+        "A classroom quiz can use a random identifier instead of a home address.",
+        "Which design minimizes data?",
+        [
+          "Collect only required fields",
+          "Collect everything",
+          "Keep all records forever"
+        ],
+        0
+      ],
+      [
+        "Backup restoration",
+        "A backup is useful only if authorized restoration can recover the expected data.",
+        "Restore a sample document into a separate test folder and compare its contents.",
+        "What validates a backup?",
+        [
+          "Successful test restoration",
+          "Its filename",
+          "Its colour"
+        ],
+        0
+      ],
+      [
+        "Secure defaults",
+        "Default settings should protect information without requiring users to discover every security option.",
+        "A new document is private until its owner shares it.",
+        "Which is a secure default?",
+        [
+          "Private by default",
+          "Public by default",
+          "No access checks"
+        ],
+        0
+      ],
+      [
+        "Asset inventory",
+        "An inventory identifies systems and information that need protection.",
+        "List school-owned devices and their authorized owners.",
+        "What is the purpose?",
+        [
+          "Know what to protect",
+          "Publish private details",
+          "Disable updates"
+        ],
+        0
+      ],
+      [
+        "Threat versus vulnerability",
+        "A threat is a potential cause of harm; a vulnerability is a weakness.",
+        "An outdated application is a weakness.",
+        "Which is the vulnerability?",
+        [
+          "A security policy",
+          "Outdated application",
+          "A backup"
+        ],
+        1
+      ],
+      [
+        "Risk assessment",
+        "Risk considers likelihood and impact.",
+        "Compare possible loss of a public flyer and a private record.",
+        "What should be considered?",
+        [
+          "Only file size",
+          "Only device colour",
+          "Likelihood and impact"
+        ],
+        2
+      ],
+      [
+        "Separation of duties",
+        "Split sensitive responsibilities between authorized roles.",
+        "One person requests a change and another reviews it.",
+        "What does this reduce?",
+        [
+          "Unchecked mistakes",
+          "Screen brightness",
+          "Storage size"
+        ],
+        0
+      ],
+      [
+        "Authentication versus authorization",
+        "Authentication verifies identity; authorization checks allowed actions.",
+        "A signed-in reader cannot edit an admin page.",
+        "Which checks permission?",
+        [
+          "Encryption alone",
+          "Authorization",
+          "Compression"
+        ],
+        1
+      ],
+      [
+        "Password managers",
+        "A reputable password manager helps maintain unique credentials.",
+        "Use a unique password for each authorized account.",
+        "Why avoid reuse?",
+        [
+          "It makes screens smaller",
+          "It improves Wi-Fi speed",
+          "One breach can affect other accounts"
+        ],
+        2
+      ],
+      [
+        "Multifactor authentication",
+        "MFA requires more than one type of authentication factor.",
+        "A password plus a security key.",
+        "What is the benefit?",
+        [
+          "Additional account protection",
+          "Public access",
+          "No need for updates"
+        ],
+        0
+      ],
+      [
+        "Recovery planning",
+        "Account recovery should use trusted official recovery channels.",
+        "Keep recovery information secure and current.",
+        "Where should recovery codes be stored?",
+        [
+          "Shared noticeboard",
+          "Secure private storage",
+          "Public chat"
+        ],
+        1
+      ],
+      [
+        "Phishing recognition",
+        "Unexpected requests for credentials should be independently verified.",
+        "Check a school message through its known official channel.",
+        "What is the safest response?",
+        [
+          "Send credentials",
+          "Forward private data",
+          "Verify independently"
+        ],
+        2
+      ],
+      [
+        "Software updates",
+        "Updates often correct known defects and security weaknesses.",
+        "Install approved updates through official settings.",
+        "Why update?",
+        [
+          "Fix known weaknesses",
+          "Remove all backups",
+          "Share passwords"
+        ],
+        0
+      ],
+      [
+        "Data classification",
+        "Classify data by sensitivity and required protection.",
+        "A public timetable differs from a private student record.",
+        "Which needs stronger protection?",
+        [
+          "Public poster",
+          "Private record",
+          "Public timetable"
+        ],
+        1
+      ],
+      [
+        "Encryption at rest",
+        "Encryption at rest protects stored data when keys remain protected.",
+        "An encrypted device protects stored files when locked.",
+        "What must be protected too?",
+        [
+          "Wallpaper",
+          "File extension",
+          "Encryption keys"
+        ],
+        2
+      ],
+      [
+        "Encryption in transit",
+        "Secure transport protects data moving between endpoints.",
+        "HTTPS protects communication with a correctly authenticated site.",
+        "What does HTTPS protect?",
+        [
+          "Data in transit",
+          "Every claim on a website",
+          "All local files"
+        ],
+        0
+      ],
+      [
+        "Hash integrity",
+        "A cryptographic hash can help detect changed content.",
+        "Compare a trusted published checksum with a downloaded file.",
+        "What does a mismatch indicate?",
+        [
+          "Password is known",
+          "Content differs",
+          "File is definitely safe"
+        ],
+        1
+      ],
+      [
+        "Digital signatures",
+        "A valid signature can support authenticity and integrity when the key is trusted.",
+        "Verify an official signed update.",
+        "What must be trusted?",
+        [
+          "File colour",
+          "Download speed",
+          "Signing key identity"
+        ],
+        2
+      ],
+      [
+        "Security logging",
+        "Logs record relevant events for authorized review.",
+        "Record successful and failed sign-ins without storing passwords.",
+        "What should not be logged?",
+        [
+          "Plaintext passwords",
+          "Event time",
+          "Event type"
+        ],
+        0
+      ],
+      [
+        "Incident reporting",
+        "Report suspected security incidents through authorized channels.",
+        "Tell a school administrator about a suspicious account alert.",
+        "What is the appropriate action?",
+        [
+          "Publish private records",
+          "Report promptly",
+          "Hide the alert"
+        ],
+        1
+      ],
+      [
+        "Retention policies",
+        "Keep information only as long as justified by policy and law.",
+        "Remove expired temporary quiz records through approved processes.",
+        "What should determine retention?",
+        [
+          "Unlimited storage",
+          "Random choice",
+          "Defined purpose and requirements"
+        ],
+        2
+      ],
+      [
+        "Privacy by design",
+        "Consider privacy from the start of a project.",
+        "Use fictional records in a classroom demonstration.",
+        "Which protects real student data?",
+        [
+          "Fictional sample records",
+          "Publishing actual records",
+          "Collecting unnecessary addresses"
+        ],
+        0
+      ],
+      [
+        "Backup verification",
+        "A backup is useful only if it can be restored. Test restoration using non-sensitive sample files and record the result.",
+        "Practice: restore a sample note from a backup into a separate folder.",
+        "What demonstrates recoverability?",
+        [
+          "Successful restore",
+          "Backup filename",
+          "File icon"
+        ],
+        0
+      ],
+      [
+        "Security change review",
+        "Review security-sensitive configuration changes before release. Record the purpose, expected effect and rollback plan.",
+        "Practice: review a fictional school app permission change.",
+        "What helps recover from a bad change?",
+        [
+          "Deleting logs",
+          "Sharing passwords",
+          "Rollback plan"
+        ],
+        2
+      ],
+      [
+        "Accessible security notices",
+        "Security notices should clearly explain what happened and what safe action to take, without pressure or confusing language.",
+        "Practice: draft a notice asking users to review account activity through official settings.",
+        "Which notice is preferable?",
+        [
+          "Unverified download link",
+          "Clear action through official settings",
+          "Urgent demand for passwords"
+        ],
+        1
+      ],
+      [
+        "Dependency inventory",
+        "A dependency inventory records libraries and versions so maintainers can assess relevant security advisories.",
+        "Practice: list the names and versions in a sample package manifest.",
+        "What should an inventory include?",
+        [
+          "Library versions",
+          "User passwords",
+          "Private keys"
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": "web-development",
+    "title": "Web Development",
+    "lessons": [
+      [
+        "Web fundamentals",
+        "A browser requests resources from a server using HTTP. HTML describes structure, CSS presentation and JavaScript behavior.",
+        "GET /index.html → 200 OK",
+        "Which language describes document structure?",
+        [
+          "HTML",
+          "CSS",
+          "SQL"
+        ],
+        0
+      ],
+      [
+        "Semantic HTML",
+        "Use headings in order, main for primary content, and labels for form inputs. Semantic elements help assistive technology.",
+        "<main><h1>My library</h1><p>Books</p></main>",
+        "Which element identifies primary content?",
+        [
+          "div",
+          "main",
+          "span"
+        ],
+        1
+      ],
+      [
+        "Accessible forms",
+        "Associate each label with an input using matching for and id attributes. Buttons submit forms by default.",
+        "<label for=\"name\">Name</label><input id=\"name\" required>",
+        "What connects a label to an input?",
+        [
+          "Matching for and id",
+          "Matching colors",
+          "A paragraph"
+        ],
+        0
+      ],
+      [
+        "CSS box model",
+        "Content is surrounded by padding, border and margin. border-box includes padding and border in the declared width.",
+        "<style>div {box-sizing:border-box;padding:12px;border:1px solid}</style><div>Card</div>",
+        "Which property controls space inside a border?",
+        [
+          "margin",
+          "padding",
+          "display"
+        ],
+        1
+      ],
+      [
+        "Responsive layout",
+        "Flexbox arranges items along one axis; Grid handles rows and columns. Use flexible widths and media queries.",
+        "<style>main{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}</style><main><div>A</div><div>B</div></main>",
+        "Which layout handles rows and columns?",
+        [
+          "Grid",
+          "HTTP",
+          "HTML comments"
+        ],
+        0
+      ],
+      [
+        "JavaScript values",
+        "Use const for bindings that do not need reassignment and let for changing bindings. Arrays hold ordered values.",
+        "const subjects = [\"Math\", \"Science\"];\nconsole.log(subjects.length);",
+        "What is the array length?",
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        1
+      ],
+      [
+        "DOM and events",
+        "The DOM represents the document as objects. Event listeners respond to user interactions.",
+        "<button id=\"b\">Click</button><p id=\"out\"></p><script>document.querySelector(\"#b\").addEventListener(\"click\",()=>document.querySelector(\"#out\").textContent=\"Hello\");</script>",
+        "Which method registers an event handler?",
+        [
+          "addEventListener",
+          "JSON.parse",
+          "fetch"
+        ],
+        0
+      ],
+      [
+        "Async JavaScript",
+        "Promises represent future results. await pauses an async function until a promise settles; try/catch handles rejection.",
+        "async function demo(){try{const value=await Promise.resolve(42);console.log(value)}catch(e){console.log(e)}}\ndemo();",
+        "Which construct handles rejected promises with await?",
+        [
+          "CSS Grid",
+          "try/catch",
+          "HTML label"
+        ],
+        1
+      ],
+      [
+        "HTTP APIs",
+        "An API exposes operations through an agreed interface. Check HTTP response status before reading JSON; never expose private keys in browser code.",
+        "const response = await fetch(\"/api/books\");\nif (!response.ok) throw Error(\"Request failed\");\nconst books = await response.json();",
+        "What should remain on the server?",
+        [
+          "Public heading",
+          "Private API key",
+          "CSS"
+        ],
+        1
+      ],
+      [
+        "Git and TypeScript",
+        "Git records changes to files. TypeScript checks types before runtime; it does not validate untrusted network data automatically.",
+        "type Book = { title: string };\nconst book: Book = {title: \"Learning\"};",
+        "What does TypeScript provide?",
+        [
+          "Static type checking",
+          "Automatic database backups",
+          "Hosting"
+        ],
+        0
+      ],
+      [
+        "React components",
+        "Components describe reusable UI. Props are inputs; state stores changing values. Render lists with stable keys.",
+        "function Greeting({name}: {name:string}) { return <h1>Hello {name}</h1>; }",
+        "What represents changing component data?",
+        [
+          "State",
+          "DNS",
+          "SQL table name"
+        ],
+        0
+      ],
+      [
+        "Backend and databases",
+        "Servers validate requests and enforce authorization. Use parameterized queries and database constraints to preserve integrity.",
+        "SELECT title FROM books WHERE id = $1;",
+        "Where must authorization be enforced?",
+        [
+          "Only CSS",
+          "Server",
+          "Only button labels"
+        ],
+        1
+      ],
+      [
+        "Testing and deployment",
+        "Test behavior, accessibility and error states. Deploy over HTTPS and keep server secrets out of client bundles.",
+        "Test: empty title → validation error; valid title → saved record.",
+        "Which is a useful test?",
+        [
+          "Only checking color",
+          "Checking invalid and valid input",
+          "Ignoring failures"
+        ],
+        1
+      ],
+      [
+        "Capstone planning",
+        "Build a study planner with accessible forms, responsive layout, saved tasks and tests. Explain each design choice and document limitations.",
+        "Acceptance criteria: add a task, mark it done, reload, verify persistence.",
+        "What demonstrates persistence?",
+        [
+          "Changing font",
+          "Reloading and checking saved data",
+          "Closing the editor"
+        ],
+        1
+      ],
+      [
+        "Semantic page landmarks",
+        "Use header, nav, main and footer to describe document structure and aid navigation.",
+        "<main><h1>Study planner</h1></main>",
+        "Which element contains the primary content?",
+        [
+          "main",
+          "footer",
+          "nav"
+        ],
+        0
+      ],
+      [
+        "Accessible forms",
+        "Associate each input with a label using matching for and id attributes.",
+        "<label for=\"topic\">Topic</label><input id=\"topic\">",
+        "What connects the label to the input?",
+        [
+          "Matching for and id",
+          "Matching colours",
+          "Placeholder alone"
+        ],
+        0
+      ],
+      [
+        "CSS Grid",
+        "Grid lays out elements in rows and columns. minmax sets a minimum and maximum track size.",
+        "display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));",
+        "Which property defines column tracks?",
+        [
+          "grid-template-columns",
+          "font-size",
+          "opacity"
+        ],
+        0
+      ],
+      [
+        "DOM events",
+        "Event listeners respond to user actions. Update textContent for plain text.",
+        "button.addEventListener(\"click\",()=>{status.textContent=\"Saved\";});",
+        "Which property safely sets plain text?",
+        [
+          "textContent",
+          "innerHTML",
+          "outerHTML"
+        ],
+        0
+      ],
+      [
+        "Asynchronous JavaScript",
+        "await waits for a promise within an async function; catch handles rejection.",
+        "async function load(){try{const r=await fetch(\"/data.json\");if(!r.ok)throw Error(\"Request failed\");return await r.json();}catch(e){return null;}}",
+        "Does fetch reject automatically for every HTTP error status?",
+        [
+          "No",
+          "Yes",
+          "Only 404"
+        ],
+        0
+      ],
+      [
+        "React components",
+        "A component returns UI based on props and state. Keep rendering free of side effects.",
+        "function Greeting({name}) { return <h1>Hello {name}</h1>; }",
+        "What supplies data from a parent component?",
+        [
+          "Props",
+          "CSS",
+          "HTML comments"
+        ],
+        0
+      ],
+      [
+        "React state",
+        "State stores changing component data. Use the setter to schedule a render.",
+        "const [count,setCount]=useState(0); setCount(c=>c+1);",
+        "Which updates state correctly?",
+        [
+          "setCount(c=>c+1)",
+          "count++",
+          "delete count"
+        ],
+        0
+      ],
+      [
+        "TypeScript object types",
+        "Object types describe required properties and their types at compile time.",
+        "type Task={title:string;done:boolean};",
+        "Which type represents true or false?",
+        [
+          "boolean",
+          "string",
+          "number"
+        ],
+        0
+      ],
+      [
+        "HTTP API responses",
+        "HTTP status codes describe outcomes; 200 is success and 404 means not found.",
+        "GET /tasks returns a JSON list with status 200.",
+        "What does 404 mean?",
+        [
+          "Not found",
+          "Success",
+          "Redirect"
+        ],
+        0
+      ],
+      [
+        "Database relationships",
+        "A foreign key connects a record to a referenced record in another table.",
+        "tasks.owner_id references users.id",
+        "What enforces a valid reference?",
+        [
+          "Foreign key",
+          "CSS selector",
+          "HTML title"
+        ],
+        0
+      ],
+      [
+        "Testing interfaces",
+        "Test behaviour from the user perspective, including empty and invalid inputs.",
+        "Add a task, reload, verify it remains, then test an empty title.",
+        "Which is a meaningful test?",
+        [
+          "Check expected behaviour",
+          "Check only the logo",
+          "Ignore invalid input"
+        ],
+        0
+      ],
+      [
+        "Deployment configuration",
+        "Separate public client configuration from server-only credentials. Never bundle private keys in frontend code.",
+        "A server reads a private credential from its environment.",
+        "Where should a private server credential stay?",
+        [
+          "Server environment",
+          "Public JavaScript",
+          "HTML comment"
+        ],
+        0
+      ],
+      [
+        "Document language",
+        "The lang attribute helps assistive technology identify the page language.",
+        "<html lang=\"en\">",
+        "Which attribute specifies language?",
+        [
+          "class",
+          "src",
+          "lang"
+        ],
+        2
+      ],
+      [
+        "Viewport metadata",
+        "The viewport meta tag enables responsive sizing on mobile devices.",
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        "What does width=device-width use?",
+        [
+          "Device viewport width",
+          "Image width",
+          "Server width"
+        ],
+        0
+      ],
+      [
+        "Image alternatives",
+        "Alt text describes meaningful images for users who cannot see them.",
+        "<img src=\"chart.png\" alt=\"Sales increased from 10 to 20\">",
+        "What should meaningful alt text describe?",
+        [
+          "CSS colour",
+          "Image meaning",
+          "File size"
+        ],
+        1
+      ],
+      [
+        "Button semantics",
+        "A native button supports keyboard activation and accessible semantics.",
+        "<button type=\"button\">Open</button>",
+        "Which element is appropriate for an action?",
+        [
+          "div alone",
+          "span alone",
+          "button"
+        ],
+        2
+      ],
+      [
+        "Form validation",
+        "Required marks an input as mandatory for browser validation.",
+        "<input required name=\"title\">",
+        "What does required check?",
+        [
+          "Presence of a value",
+          "Server authorization",
+          "Database uniqueness"
+        ],
+        0
+      ],
+      [
+        "CSS box sizing",
+        "border-box includes padding and border in the declared width.",
+        "box-sizing:border-box; width:200px; padding:10px;",
+        "What is the total declared box width?",
+        [
+          "180px",
+          "200px",
+          "220px"
+        ],
+        1
+      ],
+      [
+        "CSS specificity",
+        "Specificity helps resolve competing declarations within the cascade.",
+        ".note {color:blue} #intro {color:red}",
+        "Which selector is more specific?",
+        [
+          ".note",
+          "Both equal",
+          "#intro"
+        ],
+        2
+      ],
+      [
+        "CSS custom properties",
+        "Custom properties store reusable CSS values.",
+        ":root {--accent:purple} button {color:var(--accent)}",
+        "Which function reads the property?",
+        [
+          "var()",
+          "calc()",
+          "url()"
+        ],
+        0
+      ],
+      [
+        "Flex wrapping",
+        "flex-wrap allows items to flow onto another line.",
+        "display:flex; flex-wrap:wrap;",
+        "What happens when items exceed available width?",
+        [
+          "They become images",
+          "They may wrap",
+          "They are deleted"
+        ],
+        1
+      ],
+      [
+        "Media queries",
+        "Media queries apply styles when conditions match.",
+        "@media (max-width:600px) { main {padding:12px} }",
+        "When does this rule apply?",
+        [
+          "Always",
+          "Only on servers",
+          "Viewport at most 600px"
+        ],
+        2
+      ],
+      [
+        "Reduced motion",
+        "Respect user preferences by reducing nonessential animation.",
+        "@media (prefers-reduced-motion:reduce) { * {animation:none} }",
+        "Why use this query?",
+        [
+          "Respect motion preferences",
+          "Increase animation speed",
+          "Disable text"
+        ],
+        0
+      ],
+      [
+        "JavaScript strict equality",
+        "Strict equality compares without type coercion.",
+        "3 === '3'",
+        "What is the result?",
+        [
+          "undefined",
+          "false",
+          "true"
+        ],
+        1
+      ],
+      [
+        "Array mapping",
+        "map creates a new array from transformed items.",
+        "[1,2,3].map(n=>n*2)",
+        "What is the result?",
+        [
+          "[1,2,3]",
+          "6",
+          "[2,4,6]"
+        ],
+        2
+      ],
+      [
+        "Array filtering",
+        "filter retains elements satisfying a predicate.",
+        "[1,2,3].filter(n=>n>1)",
+        "What is the result?",
+        [
+          "[2,3]",
+          "[1]",
+          "3"
+        ],
+        0
+      ],
+      [
+        "Object destructuring",
+        "Destructuring extracts named properties.",
+        "const {title}= {title:'Study',done:false};",
+        "What is title?",
+        [
+          "undefined",
+          "Study",
+          "false"
+        ],
+        1
+      ],
+      [
+        "Event delegation",
+        "A parent listener can handle events bubbling from children.",
+        "list.addEventListener('click', e=>console.log(e.target));",
+        "Where is the listener attached?",
+        [
+          "Every server",
+          "CSS file",
+          "Parent list"
+        ],
+        2
+      ],
+      [
+        "JSON serialization",
+        "JSON.stringify converts supported values into JSON text.",
+        "JSON.stringify({done:true})",
+        "What type is returned?",
+        [
+          "string",
+          "boolean",
+          "array"
+        ],
+        0
+      ],
+      [
+        "Local storage",
+        "Local storage stores strings for an origin; do not store secrets there.",
+        "localStorage.setItem('theme','dark');",
+        "What is stored?",
+        [
+          "A database table",
+          "A string",
+          "A server password"
+        ],
+        1
+      ],
+      [
+        "React list keys",
+        "Stable keys help React identify list items across updates.",
+        "items.map(x=><li key={x.id}>{x.title}</li>)",
+        "What is a good key?",
+        [
+          "Random value each render",
+          "Same key for all",
+          "Stable item ID"
+        ],
+        2
+      ],
+      [
+        "React controlled input",
+        "A controlled input uses state as its value and updates it on change.",
+        "<input value={name} onChange={e=>setName(e.target.value)}/>",
+        "What controls the displayed value?",
+        [
+          "State",
+          "Server CSS",
+          "HTML comment"
+        ],
+        0
+      ],
+      [
+        "CSS focus-visible",
+        "The focus-visible pseudo-class styles focus when the browser determines a visible indicator is appropriate, commonly during keyboard navigation.",
+        "button:focus-visible { outline: 3px solid currentColor; }",
+        "Who benefits from visible keyboard focus?",
+        [
+          "Keyboard users",
+          "Only mouse users",
+          "Nobody"
+        ],
+        0
+      ],
+      [
+        "CSS minmax",
+        "Grid minmax defines a minimum and maximum track size. Combined with auto-fit it can create responsive cards.",
+        ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }",
+        "What is the minimum track width?",
+        [
+          "1px",
+          "0px",
+          "180px"
+        ],
+        2
+      ],
+      [
+        "JavaScript optional chaining",
+        "Optional chaining returns undefined when the preceding value is null or undefined instead of throwing on property access.",
+        "const user = null;\nconsole.log(user?.name);",
+        "What is printed?",
+        [
+          "An exception",
+          "undefined",
+          "null.name"
+        ],
+        1
+      ],
+      [
+        "Nullish coalescing",
+        "The ?? operator uses its fallback only for null or undefined, preserving zero and false.",
+        "console.log(0 ?? 10);",
+        "What is printed?",
+        [
+          "0",
+          "10",
+          "undefined"
+        ],
+        0
+      ],
+      [
+        "React effect cleanup",
+        "An effect can return a cleanup function. React runs cleanup before rerunning the effect and when the component unmounts.",
+        "useEffect(() => {\n const id = setInterval(tick, 1000);\n return () => clearInterval(id);\n}, []);",
+        "What prevents the timer from continuing after unmount?",
+        [
+          "Empty array alone",
+          "Rendering JSX",
+          "clearInterval"
+        ],
+        2
+      ],
+      [
+        "HTTP status handling",
+        "fetch resolves for HTTP error responses. Check response.ok before treating a response as successful.",
+        "const response = await fetch(\"/api/books\");\nif (!response.ok) throw new Error(\"Request failed\");",
+        "Does HTTP 404 normally reject fetch by itself?",
+        [
+          "Always in React",
+          "No",
+          "Yes"
+        ],
+        1
+      ],
+      [
+        "Accessible live regions",
+        "A polite live region announces dynamic updates to assistive technology without immediately interrupting current speech.",
+        "<p role=\"status\">Saved successfully</p>",
+        "What is role=status useful for?",
+        [
+          "Non-urgent updates",
+          "Hiding content",
+          "Changing font size"
+        ],
+        0
+      ],
+      [
+        "URL query parameters",
+        "URLSearchParams parses and serializes query strings with appropriate encoding.",
+        "const p = new URLSearchParams({q: \"web design\"});\nconsole.log(p.get(\"q\"));",
+        "What is returned?",
+        [
+          "q",
+          "undefined",
+          "web design"
+        ],
+        2
       ]
     ]
   }

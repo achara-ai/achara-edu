@@ -72,3 +72,43 @@ supabase/.temp/
 # Hackathon mandatory files
 !/docker-compose.yml
 !/.env.example
+
+# Private credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Generated files
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.cache/
+*.log
+*.tsbuildinfo
+
+# Local configuration
+.netlify/
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Backups and temporary files
+*.backup*
+*.push-backup
+*.bak
+*.zip
+*.tar
+*.tar.gz
+ACHARA_BACKUP*/
+ACHARA_KEEP_SAFE/
+ACHARA_PATCH_BACKUPS/
+/e"
+
+/e ACHARA*

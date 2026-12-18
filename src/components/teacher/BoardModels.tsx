@@ -1,0 +1,25 @@
+import {Computer} from '@/components/study/SubjectLabs';
+import OpticsLab,{opticsKey} from '@/components/study/OpticsLab';
+import CurriculumViewer from '@/components/study/CurriculumViewer';
+import {curriculumByValue} from '@/components/study/curriculumCatalog';
+import {ApprovedViewer} from '@/components/study/ApprovedLab';
+import {findApproved,replacementEnabled,legacyBiologyVisual} from '@/components/study/approvedLabs';
+import { useEffect,useMemo,useState } from 'react';
+import WebGLViewer from '@/components/study/WebGLViewer';
+import AnatomyAsset from '@/components/study/AnatomyAsset';
+import {extraScene,animatedExtras} from '@/components/visuals/extraScenes';
+import {algorithm,arrayScene,collectionScene,graphScene,systemsScene} from '@/components/study/labComputer';
+import {biology,physics} from '@/components/study/labModels';
+import {molecules,loadModel,chemistryScene,type Model} from '@/components/study/labChemistry';
+import type {BoardObject} from './boardStore';
+function computerScene(name:string,t:number){if(/sort$|search$/i.test(name)){const steps=algorithm(name,name==='Binary search'?[1,2,3,5,7,9]:[7,3,9,1,5,2],5);return arrayScene(name,steps[Math.min(steps.length-1,Math.floor(t*steps.length))]);}if(['Stack','Queue','Linked list','Binary search tree'].includes(name))return collectionScene(name,[4,2,7,6].slice(0,1+Math.floor(t*4)),'Inspect the data structure as values are added.',-999);if(name==='Graph traversal')return graphScene(Math.min(5,Math.floor(t*6)));return systemsScene(name,Math.min(3,Math.floor(t*4)),true,false,'AND');}
+function LegacyBoardModels({object,onUpdate}:{object:BoardObject;onUpdate:(p:Partial<BoardObject>)=>void}){
+ const [playing,setPlaying]=useState(false),[time,setTime]=useState(object.stage??0),[compound,setCompound]=useState<Model|undefined>(()=>molecules[object.value]),[error,setError]=useState('');
+ useEffect(()=>{setPlaying(false);setTime(object.stage??0);setError('');if(object.kind!=='chemistry')return;const a=new AbortController();const known=molecules[object.value];setCompound(known);if(!known){const timeout=setTimeout(()=>a.abort(),15000);void loadModel(object.value,a.signal).then(v=>{if(!a.signal.aborted)setCompound(v)}).catch(e=>{if(!a.signal.aborted)setError(String(e));else setError('Model lookup timed out.')}).finally(()=>clearTimeout(timeout));return()=>{a.abort();clearTimeout(timeout)};}},[object.kind,object.value]);
+ useEffect(()=>{if(!playing)return;const t=setInterval(()=>setTime(v=>(v+.02)%1),100);return()=>clearInterval(t)},[playing]);
+ const scene=useMemo(()=>object.kind==='biology'?biology(object.value,time):object.kind==='physics'?physics(object.value,time,object.a??1):object.kind==='visual'?extraScene(object.value,time):object.kind==='computer'?computerScene(object.value,time):compound?chemistryScene(compound,'Ball and stick',1):null,[object.kind,object.value,time,object.a,compound]);
+ if(!scene)return <p role="status">{error||'Loading molecule…'}</p>;
+ return <div className="at-model">{object.kind==='biology'?<AnatomyAsset scene={scene}/>:<WebGLViewer scene={scene}/>}<div className="at-model-controls">{((object.kind==='physics'&&['Simple pendulum','Projectile motion','AC generator','Electromagnetic induction','Planetary orbit'].includes(object.value))||(object.kind==='computer'&&(/sort$|search$/i.test(object.value)||['Stack','Queue','Linked list','Binary search tree','Graph traversal'].includes(object.value)))||(object.kind==='visual'&&animatedExtras.includes(object.value))||(object.kind==='biology'&&['Human heart','Human heart — exterior','Mitosis','Neuron'].includes(object.value)))&&<><button onClick={()=>{if(playing)onUpdate({stage:time});setPlaying(!playing)}}>{playing?'Pause':'Animate'}</button><label>Stage <input type="range" min="0" max=".999" step=".01" value={time} onChange={e=>{setPlaying(false);setTime(+e.target.value)}} onPointerUp={()=>onUpdate({stage:time})}/></label></>}{object.kind==='physics'&&<label>Parameter <input type="range" min=".5" max="2.5" step=".1" value={object.a??1} onChange={e=>onUpdate({a:+e.target.value})}/></label>}</div><details><summary>Explanation & source</summary><p>{scene.description}</p><p>{scene.detail}</p><small>{scene.source||'Existing ĀCHĀRA lab model; conceptual educational illustration.'}</small></details></div>;
+}
+
+export default function BoardModels(props:{object:BoardObject;onUpdate:(p:Partial<BoardObject>)=>void}){const o=props.object;if(o.kind==='computer')return <Computer key={o.id+o.value} requested={o.value} fixed/>;const optic=opticsKey(o.value.replace(/^optics:/,''));if(optic)return <OpticsLab key={o.id} name={optic}/>;const school=curriculumByValue(o.value);if(o.kind==='visual'&&school)return <CurriculumViewer key={o.id+school.id} resource={school}/>;const subject=o.kind==='biology'||o.kind==='visual'&&legacyBiologyVisual(o.value)?'Biology':o.kind==='physics'&&o.value!=='Planetary orbit'?'Physics':undefined;if(subject&&replacementEnabled(subject)){const resource=findApproved(subject,o.value);return resource?<ApprovedViewer key={resource.id} resource={resource}/>:<LegacyBoardModels {...props}/>}return <LegacyBoardModels {...props}/>;}

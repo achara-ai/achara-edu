@@ -1,8 +1,9 @@
 
 import { useEffect, useState } from "react";
 import { ArrowLeft, Copy, Loader2 } from "lucide-react";
-import { useNavigate, useParams } from "react-router-dom";
-import AppLayout from "@/components/layout/AppLayout";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
+import MeetingWorkspaceLayout from "@/components/meetings/MeetingWorkspaceLayout";
+import { meetingWorkspace } from "@/lib/meetingWorkspace";
 import SEO from "@/components/SEO";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -18,9 +19,11 @@ interface RoomMember {
 const FocusRoomPage = () => {
   const { code } = useParams<{ code: string }>();
   const navigate = useNavigate();
+  const { teacher, mode, meetingsPath, roomPath } = meetingWorkspace(useLocation().pathname);
+  const participantLabel = teacher ? "Participant" : "Student";
   const { user } = useAuth();
 
-  const [roomName, setRoomName] = useState("Study room");
+  const [roomName, setRoomName] = useState(teacher ? "Online class" : "Study room");
   const [isHost,setIsHost] = useState(false);
   const [profileName, setProfileName] = useState("");
   const [meetingName, setMeetingName] = useState("");
@@ -29,11 +32,11 @@ const FocusRoomPage = () => {
     let active = true;
     void supabase.from("student_profiles").select("username,full_name").eq("user_id", user.id)
       .maybeSingle().then(({data}) => { if (active) {
-        const name = data?.username || data?.full_name || user.email?.split("@")[0] || "Student";
+        const name = data?.username || data?.full_name || user.email?.split("@")[0] || participantLabel;
         setProfileName(name); setMeetingName(name);
       }});
     return () => { active = false; };
-  }, [user?.id]);
+  }, [user?.id, participantLabel]);
   const [roomId, setRoomId] = useState<string | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
     "loading"
@@ -51,10 +54,14 @@ const FocusRoomPage = () => {
     const join = async () => {
       try {
         setStatus("loading");
+        setRoomId(null);
+        setIsHost(false);
+        setParticipants([]);
 
-        const { data, error } = await supabase.rpc("join_study_room", {
+        const { data, error } = await supabase.rpc("join_workspace_room", {
+          _workspace: mode,
           _code: code.toUpperCase(),
-          _display_name: meetingName.trim() || profileName || "Student",
+          _display_name: meetingName.trim() || profileName || participantLabel,
         });
 
         if (cancelled) return;
@@ -71,7 +78,7 @@ const FocusRoomPage = () => {
         void supabase.from('study_rooms').select('host_id').eq('id',row.room_id).maybeSingle().then(({data})=>{
           if(!cancelled)setIsHost(data?.host_id===user.id);
         });
-        setRoomName(row.room_name ?? "Study room");
+        setRoomName(row.room_name ?? (teacher ? "Online class" : "Study room"));
         setStatus("ready");
       } catch (error) {
         console.error("Room joining error:", error);
@@ -84,7 +91,7 @@ const FocusRoomPage = () => {
     return () => {
       cancelled = true;
     };
-  }, [user?.id, code]);
+  }, [user?.id, code, mode]);
 
   // Keep the student's presence active and refresh the participant list.
   useEffect(() => {
@@ -152,7 +159,7 @@ const FocusRoomPage = () => {
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(
-        `${window.location.origin}/focus/meetings/${code}`
+        `${window.location.origin}${roomPath(code ?? "")}`
       );
       toast.success("Invite link copied");
     } catch {
@@ -161,18 +168,18 @@ const FocusRoomPage = () => {
   };
 
   const leaveRoom = () => {
-    navigate("/focus/meetings");
+    navigate(meetingsPath);
   };
 
   return (
-    <AppLayout>
+    <MeetingWorkspaceLayout>
       <SEO
-        title={`Study room ${code ?? ""} | Āchāra`}
+        title={`${teacher ? "Online class" : "Study room"} ${code ?? ""} | Āchāra`}
         description="Live study room with video, audio and screen sharing."
-        path={`/focus/meetings/${code ?? ""}`}
+        path={roomPath(code ?? "")}
       />
 
-      <div className="min-h-screen px-4 pt-8 pb-24">
+      <div className="max-w-5xl mx-auto min-h-screen px-4 pt-6 pb-24">
         <header className="flex items-center gap-3 mb-4 px-2">
           <button
             onClick={leaveRoom}
@@ -187,7 +194,7 @@ const FocusRoomPage = () => {
               {roomName}
             </h1>
             <p className="text-xs text-muted-foreground tracking-widest">
-              {code?.toUpperCase()}
+              {teacher ? "Teacher Mode · " : ""}{code?.toUpperCase()}
             </p>
           </div>
 
@@ -210,7 +217,7 @@ const FocusRoomPage = () => {
         {status === "error" && (
           <div className="glass-card rounded-2xl p-8 text-center space-y-3">
             <p className="text-sm text-muted-foreground">
-              This room isn't available. Ask for a new invite link or code.
+              This room isn't available in this mode. Check the invite link or code.
             </p>
 
             <button
@@ -228,7 +235,7 @@ const FocusRoomPage = () => {
               <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0" />
               <p className="text-sm text-foreground font-medium">
                 {participants.length}{" "}
-                {participants.length === 1 ? "student" : "students"} in the room
+                {participants.length === 1 ? (teacher ? "participant" : "student") : (teacher ? "participants" : "students")} in the room directory
               </p>
             </div>
 
@@ -247,16 +254,16 @@ const FocusRoomPage = () => {
               </div>
             )}
 
-            <label className="mb-3 block text-xs text-muted-foreground">Your name in this meeting
+            <details className="mb-3 border rounded-xl p-2"><summary className="text-xs text-muted-foreground cursor-pointer">Meeting display name</summary><label className="block text-xs text-muted-foreground">Your name
               <input maxLength={80} value={meetingName} onChange={e => setMeetingName(e.target.value)}
                 className="mt-1 w-full rounded-xl bg-muted p-2 text-foreground" />
               <span className="mt-1 block">Defaults to your unique profile username. Change it before connecting; reconnect to apply a new name.</span>
-            </label>
+            </label></details>
             <LiveMeeting
               roomId={roomId}
               roomName={roomName}
               isHost={isHost}
-              displayName={meetingName.trim() || profileName || "Student"}
+              displayName={meetingName.trim() || profileName || participantLabel}
               onLeave={leaveRoom}
             />
           </>
@@ -266,7 +273,7 @@ const FocusRoomPage = () => {
           Allow camera and microphone access when your browser asks.
         </p>
       </div>
-    </AppLayout>
+    </MeetingWorkspaceLayout>
   );
 };
 

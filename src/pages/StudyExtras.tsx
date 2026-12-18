@@ -1,4 +1,5 @@
 import LibraryUploadPanel from "@/components/study/PersonalLibrary";
+import LearningHero from "@/components/study/LearningHero";
 import GitaComplete from "@/components/study/GitaComplete";
 import SubjectLabs from '@/components/study/SubjectLabs';
 import CircuitWorkspace from '@/components/study/CircuitWorkspace';
@@ -255,29 +256,30 @@ function NotesAudio(){
 
   return <section className="glass-card rounded-2xl p-5 space-y-4">
     <h2 className="text-xl font-serif">Your notes, spoken aloud</h2>
-    <p className="text-sm text-muted-foreground">Text files are read directly. Other supported documents are processed into a study summary. Document processing uses Gemini; narration uses ElevenLabs.</p>
+    <p className="text-sm text-muted-foreground">Choose a file or paste notes. Prepare the text, then listen.</p>
     <input type="file" accept={SUMMARIZER_ACCEPT} onChange={e=>{
       stopSpeaking();setFile(e.target.files?.[0]||null);setText('');
     }}/>
     <button className="lotus-gradient rounded-xl p-3 text-primary-foreground"
       disabled={!file||busy} onClick={()=>void prepare()}>{busy?'Preparing…':'Prepare notes'}</button>
-    <textarea className="w-full min-h-56 rounded-xl border bg-background p-3"
+    <textarea className="w-full min-h-32 rounded-xl border bg-background p-3"
       placeholder="Or paste your own notes here" value={text}
       onChange={e=>setText(e.target.value)}/>
-    <div className="flex flex-wrap gap-2">
+    {text.trim()&&<div className="flex flex-wrap gap-2">
       <button className="border rounded-xl p-2" disabled={!text.trim()} onClick={()=>void play()}>Listen</button>
       <button className="border rounded-xl p-2" onClick={()=>pauseSpeaking()}>Pause</button>
       <button className="border rounded-xl p-2" onClick={()=>void resumeSpeaking().catch(e=>toast.error(String(e)))}>Resume</button>
       <button className="border rounded-xl p-2" onClick={()=>stopSpeaking()}>Stop</button>
-    </div>
+    </div>}
   </section>;
 }
 
 function Simulations(){const [voltage,V]=useState(6),[resistors,R]=useState([100,220]),[parallel,P]=useState(false),[closed,C]=useState(true),[angle,A]=useState(45);const resistance=parallel?1/resistors.reduce((s,r)=>s+1/r,0):resistors.reduce((s,r)=>s+r,0);const current=closed?voltage/resistance:0;return <section className="space-y-4"><div className="glass-card rounded-2xl p-4 space-y-3"><h2 className="font-semibold">Virtual DC circuit builder</h2><p className="text-xs text-muted-foreground">Ideal virtual components only. No real electrical wiring instructions.</p><svg viewBox="0 0 320 200" className="w-full max-w-md mx-auto" role="img" aria-label="Virtual resistor circuit"><g fill="none" stroke="currentColor" strokeWidth="2"><path d="M40 90V25H90M40 110v65h240V110M280 90V25H230"/><path d="M25 90h30m-23 20h16"/><path d={closed?'M280 90v20':'M280 90l18 -16'}/>{parallel?<><path d={`M90 25V${35+resistors.length*25} M230 25V${35+resistors.length*25}`}/>{resistors.map((r,i)=><g key={i}><path d={`M90 ${60+i*25}H140 M180 ${60+i*25}H230`}/><rect x="140" y={52+i*25} width="40" height="16" fill="hsl(var(--background))"/><text x="160" y={64+i*25} textAnchor="middle" fontSize="8" fill="currentColor" stroke="none">{r} Ω</text></g>)}</>:resistors.map((r,i)=>{const span=140/resistors.length,x=90+i*span,w=span*.65;return <g key={i}><path d={`M${x} 25h${(span-w)/2}m${w} 0h${(span-w)/2}`}/><rect x={x+(span-w)/2} y="17" width={w} height="16" fill="hsl(var(--background))"/><text x={x+span/2} y="13" textAnchor="middle" fontSize="9" fill="currentColor" stroke="none">{r} Ω</text></g>})}</g><text x="10" y="80" fontSize="11" fill="currentColor">{voltage} V</text><text x="120" y="191" fill="currentColor" fontSize="11">{(current*1000).toFixed(2)} mA</text></svg><label className="block">Voltage: {voltage} V<input type="range" min="1" max="12" value={voltage} className="w-full" onChange={e=>V(+e.target.value)}/></label>{resistors.map((r,i)=><label key={i} className="block">R{i+1}: {r} Ω<input className="w-full" type="range" min="10" max="1000" step="10" value={r} onChange={e=>R(old=>old.map((x,j)=>i===j?+e.target.value:x))}/></label>)}<div className="flex flex-wrap gap-2"><button disabled={resistors.length>=4} className="border rounded p-2" onClick={()=>R(a=>[...a,100])}>Add resistor</button><button disabled={resistors.length<=1} className="border rounded p-2" onClick={()=>R(a=>a.slice(0,-1))}>Remove resistor</button><button className="border rounded p-2" onClick={()=>P(x=>!x)}>{parallel?'Parallel':'Series'}</button><button className="border rounded p-2" onClick={()=>C(x=>!x)}>{closed?'Switch closed':'Switch open'}</button></div><p>Equivalent resistance: {resistance.toFixed(2)} Ω · Current: {(current*1000).toFixed(2)} mA</p></div><div className="glass-card rounded-2xl p-4 space-y-3"><h2 className="font-semibold">Projectile motion (ideal model)</h2><svg viewBox="0 0 320 170" className="w-full max-w-md mx-auto"><path d="M10 155H310" stroke="currentColor"/><polyline points={Array.from({length:41},(_,i)=>{const t=i/40,a=angle*Math.PI/180;return `${10+280*Math.sin(2*a)*t},${155-140*Math.sin(a)**2*4*t*(1-t)}`}).join(' ')} fill="none" stroke="#d65f8b" strokeWidth="3"/></svg><label>Launch angle: {angle}°<input className="w-full" type="range" min="5" max="85" value={angle} onChange={e=>A(+e.target.value)}/></label><p className="text-xs text-muted-foreground">Ideal trajectory at a fixed initial speed, ignoring air resistance.</p></div></section>}
-export default function StudyExtras(){const{section}=useParams();const{user}=useAuth();return <AppLayout><main className="p-6 space-y-4"><Link
-    to={section==='library'?'/study/courses':'/study'}
+function LibraryWorkspace(){const {user}=useAuth();const [tab,Tab]=useState<'documents'|'audio'|'courses'>('documents');return <section className="max-w-5xl mx-auto space-y-4"><p className="text-sm text-muted-foreground">Read, organize and listen to your own study materials.</p><div className="grid grid-cols-3 gap-2" role="group" aria-label="Library sections">{(['documents','audio','courses'] as const).map(t=><button key={t} onClick={()=>Tab(t)} className={'border rounded-xl p-3 text-sm '+(tab===t?'bg-primary/15 border-primary':'bg-card')}>{t==='documents'?'My documents':t==='audio'?'Notes to Audio':'Personal courses'}</button>)}</div>{tab==='documents'?<LibraryUploadPanel/>:tab==='audio'?<NotesAudio/>:<Courses key={user?.id}/>}</section>}
+export default function StudyExtras(){const{section}=useParams();const{user}=useAuth();return <AppLayout><div className="max-w-6xl mx-auto p-4 sm:p-6 space-y-4"><Link
+    to='/study'
     className="text-primary text-sm">
-    {section==='library'?'← Back to Courses':'← Study'}
+    ← Study
   </Link><h1 className="text-2xl font-serif">{section==='library'?'Personal Library':section==='courses'?'Courses':section==='gita'?'Bhagavad Gita':section==='simulations'?'Interactive simulations':section==='audio'?'Notes to Audio':'Study'}</h1>{
 section==='courses'?<>
   {/* ACHARA_LIBRARY_NAV_V2 */}
@@ -298,7 +300,6 @@ section==='courses'?<>
   <LearningStudio/>
 
 </>:section==='library'?<>
-          <LibraryUploadPanel/>
-          <Courses key={user?.id}/>
+          <LibraryWorkspace/>
         </>
-:section==='gita'?<GitaComplete/>:section==='audio'?<NotesAudio/>:section==='simulations'?<SubjectLabs/>:<p>Section not found.</p>}</main></AppLayout>}
+:section==='gita'?<><LearningHero art="gita" title="Bhagavad Gita" description="Explore the chapters, Sanskrit verses, meanings and reflective learning at your own pace."/><GitaComplete/></>:section==='audio'?<NotesAudio/>:section==='simulations'?<div className="achara-lab-viewport"><SubjectLabs/><a className="block text-xs text-muted-foreground mt-4" href={import.meta.env.BASE_URL+'lab-assets/credits.html'} target="_blank" rel="noreferrer">3D resource credits and licences</a></div>:<p>Section not found.</p>}</div></AppLayout>}

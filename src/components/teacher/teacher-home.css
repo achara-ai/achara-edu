@@ -1,0 +1,38 @@
+/* Teacher home only: the student UI and interactive board remain untouched. */
+.at-root[data-view="workspace"] {background:linear-gradient(180deg,#101012,#151519);}
+.at-root .at-home {flex:1;min-height:0;width:100%;overflow-y:auto;overscroll-behavior:contain;padding:clamp(16px,2.4vw,32px) clamp(16px,2.5vw,40px) 24px;}
+.at-home-header {display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.at-home-brand {display:flex;align-items:center;gap:12px;min-width:0;}
+.at-home-brand img {width:30px;height:30px;object-fit:contain;flex:none;}
+.at-home-brand h1 {font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:600;line-height:1.2;margin:0;}
+.at-home-brand span {display:block;font-size:12px;color:var(--at-muted);margin-top:3px;}
+.at-root .at-home-switch {border:1px solid #343038;border-radius:999px;background:#19191d;min-height:36px;font-size:12px;white-space:nowrap;}
+.at-home-greeting {text-align:center;padding:clamp(24px,5vh,52px) 0 clamp(28px,6vh,64px);display:flex;flex-direction:column;align-items:center;}
+.at-home-greeting h2 {font-family:'Playfair Display',Georgia,serif;font-size:clamp(27px,3vw,34px);font-weight:500;line-height:1.25;margin:0 0 8px;}
+.at-home-greeting p {font-size:15px;color:var(--at-muted);}
+.at-root .at-home-board {display:grid;place-items:center;margin:clamp(24px,5vh,44px) 0 13px;width:96px;height:96px;padding:0;border-radius:50%;border:0;background:var(--at-gradient);color:white;box-shadow:0 6px 24px #8c25432b;}
+.at-root .at-home-board:hover {background:var(--at-gradient);box-shadow:0 6px 24px #8c25435c;}
+.at-home-greeting h3 {font-size:16px;font-weight:500;margin:0 0 4px;}
+.at-home-greeting p.at-home-board-caption {font-size:13px;}
+.at-home-quick>h2 {font-size:13px;text-transform:uppercase;letter-spacing:.055em;font-weight:500;color:var(--at-muted);margin:0 0 13px;}
+.at-home-actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.at-root .at-home-action {width:100%;min-height:79px;padding:14px 16px;display:flex;justify-content:flex-start;gap:14px;text-align:left;border-radius:16px;background:linear-gradient(145deg,#19191d,#17171b);border:1px solid #2e252e;transition:border-color .15s ease,background .15s ease;}
+.at-root .at-home-action:hover {background:#211c22;border-color:#765063;}
+.at-home-action-icon {display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:13px;background:var(--at-gradient);color:white;}
+.at-home-action-copy {min-width:0;flex:1;}
+.at-home-action-copy strong {display:block;font-size:15px;font-weight:500;line-height:1.35;}
+.at-home-action-copy>span {display:block;color:var(--at-muted);font-size:13px;line-height:1.4;margin-top:4px;}
+.at-home-arrow {flex:none;color:var(--at-muted);}
+.at-home-thought {margin-top:32px;padding:24px;border:0;border-radius:24px;background:var(--at-gradient);color:#fff;text-align:center;}
+.at-home-thought h2 {margin:0 0 4px;font-size:14px;font-weight:400;color:#ffffffcc;}
+.at-home-thought p {margin:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:#fff;}
+.at-home-thought-author {display:block;margin-top:8px;font-size:14px;color:#ffffff99;}
+.at-root .at-home-storage {margin-top:15px;text-align:center;}
+@media(max-width:760px){.at-home-actions{grid-template-columns:1fr;gap:9px;}.at-home-greeting{padding:30px 0 34px;}.at-root .at-home-board{width:84px;height:84px;margin-top:24px;}.at-root .at-home-action{min-height:72px;padding:10px 13px;}.at-home-action-icon{width:42px;height:42px;}.at-home-thought{margin-top:18px;}}
+@media(prefers-reduced-motion:reduce){.at-root .at-home-action{transition:none;}}
+
+.at-home-action{border-color:#ffffff13}.at-home-action:nth-child(1) .at-home-action-icon{color:#dda3ba;background:#82405c40}.at-home-action:nth-child(2) .at-home-action-icon{color:#9fc9cb;background:#40747a40}.at-home-action:nth-child(3) .at-home-action-icon{color:#b4a6df;background:#63558c40}
+
+.at-root .at-home.achara-study-sky{position:relative;isolation:isolate;min-height:0;background:radial-gradient(ellipse at 10% 20%,#35212d88,transparent 60%),radial-gradient(ellipse at 90% 80%,#30223d88,transparent 55%),#161519;}
+.at-home > :not(canvas){max-width:976px;margin-left:auto;margin-right:auto;}
+.at-root .at-home-action{background:linear-gradient(115deg,#44303dbe,#29262deb 80%);}

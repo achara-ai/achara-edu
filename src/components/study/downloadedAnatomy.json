@@ -1,0 +1,125 @@
+{
+  "resources": [
+    {
+      "id": "reference-eye",
+      "subject": "Biology",
+      "title": "Human eye \u2014 reference anatomy",
+      "description": "Explore anatomical eye structures.",
+      "aliases": [
+        "eye",
+        "vision",
+        "retina",
+        "cornea"
+      ],
+      "provider": "local-anatomy",
+      "embedUrl": "lab-assets/reference-eye.glb",
+      "credit": "BodyParts3D / Anatomography, \u00a9 The Database Center for Life Science (DBCLS); adapted by OrganUI. Creative Commons Attribution-ShareAlike 2.1 Japan. License: https://creativecommons.org/licenses/by-sa/2.1/jp/ . Upstream attribution and provenance are preserved in public/lab-assets/reference-credits.json. Source: https://github.com/organui/eye-3d .",
+      "permissionReference": "BodyParts3D CC BY-SA 2.1 Japan; upstream provenance"
+    },
+    {
+      "id": "reference-lungs",
+      "subject": "Biology",
+      "title": "Human lungs \u2014 reference anatomy",
+      "description": "Explore respiratory anatomy.",
+      "aliases": [
+        "lungs",
+        "breathing",
+        "respiration"
+      ],
+      "provider": "local-anatomy",
+      "embedUrl": "lab-assets/reference-lungs.glb",
+      "credit": "BodyParts3D / Anatomography, \u00a9 The Database Center for Life Science (DBCLS); adapted by OrganUI. Creative Commons Attribution-ShareAlike 2.1 Japan. License: https://creativecommons.org/licenses/by-sa/2.1/jp/ . Upstream attribution and provenance are preserved in public/lab-assets/reference-credits.json. Source: https://github.com/organui/lungs-3d .",
+      "permissionReference": "BodyParts3D CC BY-SA 2.1 Japan; upstream provenance"
+    },
+    {
+      "id": "reference-stomach",
+      "subject": "Biology",
+      "title": "Human stomach \u2014 reference anatomy",
+      "description": "Explore stomach anatomy.",
+      "aliases": [
+        "stomach",
+        "digestion"
+      ],
+      "provider": "local-anatomy",
+      "embedUrl": "lab-assets/reference-stomach.glb",
+      "credit": "BodyParts3D / Anatomography, \u00a9 The Database Center for Life Science (DBCLS); adapted by OrganUI. Creative Commons Attribution-ShareAlike 2.1 Japan. License: https://creativecommons.org/licenses/by-sa/2.1/jp/ . Upstream attribution and provenance are preserved in public/lab-assets/reference-credits.json. Source: https://github.com/organui/stomach-3d .",
+      "permissionReference": "BodyParts3D CC BY-SA 2.1 Japan; upstream provenance"
+    },
+    {
+      "id": "reference-skeleton",
+      "subject": "Biology",
+      "title": "Human skeleton \u2014 reference anatomy",
+      "description": "Explore skeletal anatomy.",
+      "aliases": [
+        "skeleton",
+        "bones",
+        "skeletal system"
+      ],
+      "provider": "local-anatomy",
+      "embedUrl": "lab-assets/reference-skeleton.glb",
+      "credit": "BodyParts3D / Anatomography, \u00a9 The Database Center for Life Science (DBCLS); adapted by OrganUI. Creative Commons Attribution-ShareAlike 2.1 Japan. License: https://creativecommons.org/licenses/by-sa/2.1/jp/ . Upstream attribution and provenance are preserved in public/lab-assets/reference-credits.json. Source: https://github.com/organui/skeleton-3d .",
+      "permissionReference": "BodyParts3D CC BY-SA 2.1 Japan; upstream provenance"
+    },
+    {
+      "id": "reference-heart",
+      "subject": "Biology",
+      "title": "Human heart \u2014 reference anatomy",
+      "description": "Explore the actual anatomical reference mesh of the heart and major vessels.",
+      "aliases": [
+        "heart",
+        "human heart",
+        "cardiac",
+        "circulatory"
+      ],
+      "provider": "local-anatomy",
+      "embedUrl": "lab-assets/reference-heart.glb",
+      "credit": "BodyParts3D, \u00a9 The Database Center for Life Science, CC BY 4.0; curated mesh by OrganUI. See local asset provenance and attribution in public/lab-assets/reference-credits.json. License: https://creativecommons.org/licenses/by/4.0/ . Adaptation by OrganUI; source: organui/heart-3d.",
+      "permissionReference": "BodyParts3D CC BY 4.0; upstream provenance"
+    },
+    {
+      "id": "reference-brain",
+      "subject": "Biology",
+      "title": "Human brain \u2014 reference anatomy",
+      "description": "Explore anatomical brain structures.",
+      "aliases": [
+        "brain",
+        "nervous system",
+        "cerebrum"
+      ],
+      "provider": "local-anatomy",
+      "embedUrl": "lab-assets/reference-brain.glb",
+      "credit": "BodyParts3D, \u00a9 The Database Center for Life Science, CC BY 4.0; curated mesh by OrganUI. See local asset provenance and attribution in public/lab-assets/reference-credits.json. License: https://creativecommons.org/licenses/by/4.0/ . Adaptation by OrganUI; source: organui/brain-3d.",
+      "permissionReference": "BodyParts3D CC BY 4.0; upstream provenance"
+    },
+    {
+      "id": "reference-kidney",
+      "subject": "Biology",
+      "title": "Human kidneys \u2014 reference anatomy",
+      "description": "Explore the kidney reference mesh.",
+      "aliases": [
+        "kidney",
+        "renal",
+        "nephron"
+      ],
+      "provider": "local-anatomy",
+      "embedUrl": "lab-assets/reference-kidney.glb",
+      "credit": "BodyParts3D, \u00a9 The Database Center for Life Science, CC BY 4.0; curated mesh by OrganUI. See local asset provenance and attribution in public/lab-assets/reference-credits.json. License: https://creativecommons.org/licenses/by/4.0/ . Adaptation by OrganUI; source: organui/kidneys-3d.",
+      "permissionReference": "BodyParts3D CC BY 4.0; upstream provenance"
+    },
+    {
+      "id": "reference-liver",
+      "subject": "Biology",
+      "title": "Human liver \u2014 reference anatomy",
+      "description": "Explore the liver reference mesh and associated structures.",
+      "aliases": [
+        "liver",
+        "hepatic",
+        "gallbladder"
+      ],
+      "provider": "local-anatomy",
+      "embedUrl": "lab-assets/reference-liver.glb",
+      "credit": "BodyParts3D, \u00a9 The Database Center for Life Science, CC BY 4.0; curated mesh by OrganUI. See local asset provenance and attribution in public/lab-assets/reference-credits.json. License: https://creativecommons.org/licenses/by/4.0/ . Adaptation by OrganUI; source: organui/liver-3d.",
+      "permissionReference": "BodyParts3D CC BY 4.0; upstream provenance"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ const studyTypePrompts: Record<StudyType, string> = {
 - For derivations, show every important step without skipping steps.
 Default to moderate length: approximately 250–450 words for a normal topic, with 3–5 useful sections. Do not pad with repetitive introductions, conclusions, or unnecessary examples. Adjust length to the requested topic and depth.`,
 
-  flashcards: `Generate 5-8 flashcards covering the main concepts.
+  flashcards: `Generate 5–8 flashcards by default; if the topic requests a number, generate exactly that number of distinct important question/answer pairs. Prioritize board-appropriate definitions, keywords, formulas, common misconceptions and exam-style questions. Never claim a question came from a past paper unless a verified source was supplied.
 Use this exact format for each card:
 **Q:** [One clear question]
 **A:** [Accurate answer]
@@ -120,7 +120,7 @@ async function callGemini(
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
     body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(120_000),
+    signal: AbortSignal.timeout(35_000),
   });
 
   const responseText = await response.text();
@@ -133,7 +133,7 @@ async function callGemini(
   }
 
   if (!response.ok) {
-    console.error("Gemini API error:", response.status, data);
+    console.error("Gemini API error:", response.status);
     const message = (data.error as { message?: string } | undefined)?.message
       ?? `Gemini API request failed (${response.status})`;
     const error = new Error(message) as Error & { status?: number };
@@ -222,7 +222,7 @@ Prepare the complete scientific illustration brief. Do not omit requested subjec
 
   const data = await callGemini(
     apiKey,
-    Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite",
+    Deno.env.get("GEMINI_MODEL")?.trim() || "gemini-3.5-flash-lite",
     briefPayload,
   );
 
@@ -284,7 +284,7 @@ Do not substitute a simplified decorative illustration for a scientific diagram.
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ prompt, steps: 4 }),
-    signal: AbortSignal.timeout(120_000),
+    signal: AbortSignal.timeout(35_000),
   });
 
   // Diagnostics: never log API tokens or generated image data.
@@ -399,15 +399,15 @@ serve(async (req) => {
       return jsonResponse({ error: "Topic contains invalid content" }, 400);
     }
 
-    const geminiApiKey = Deno.env.get("GEMINI_API_KEY");
+    const geminiApiKey = Deno.env.get("GEMINI_API_KEY")?.trim();
 
     if (!geminiApiKey) {
       console.error("GEMINI_API_KEY secret is missing");
       return jsonResponse({ error: "AI service is not configured" }, 500);
     }
 
-    const cloudflareApiToken = Deno.env.get("CLOUDFLARE_API_TOKEN");
-    const cloudflareAccountId = Deno.env.get("CLOUDFLARE_ACCOUNT_ID");
+    const cloudflareApiToken = Deno.env.get("CLOUDFLARE_API_TOKEN")?.trim();
+    const cloudflareAccountId = Deno.env.get("CLOUDFLARE_ACCOUNT_ID")?.trim();
 
     // Voice and text requests commonly embed the desired depth in the topic itself.
     // The user's requested length wins over the default, but never over accuracy.
@@ -433,6 +433,7 @@ ${studyTypePrompts[studyType]}
 ${depthInstruction}
 ${languageInstruction}
 Additional rules:
+- Prioritize exam-relevant keywords, precise definitions, correct units and subject-specific terminology. Honor explicit question counts exactly and avoid duplicate questions.
 - Be factually accurate. Do not invent facts, citations, or textbook references.
 - Use clear, student-friendly explanations appropriate to the topic.
 - Structure the response using the requested format.
@@ -458,7 +459,7 @@ Additional rules:
 
     const textPromise = callGemini(
       geminiApiKey,
-      Deno.env.get("GEMINI_MODEL") || "gemini-3.5-flash-lite",
+      Deno.env.get("GEMINI_MODEL")?.trim() || "gemini-3.5-flash-lite",
       textPayload,
     );
 
@@ -477,7 +478,7 @@ Additional rules:
 
       if (status === 400 || status === 403 || status === 404) {
         return jsonResponse({
-          error: "Gemini could not process this request. Please try again or contact support.",
+          error: status === 404 ? "Configured Gemini model is unavailable. Contact support." : status === 403 ? "Gemini access denied. Contact support." : "Gemini rejected the request. Contact support.",
         }, status);
       }
 
@@ -487,7 +488,7 @@ Additional rules:
     const generatedContent = getTextFromGemini(textData);
 
     if (!generatedContent) {
-      console.error("Gemini returned no text parts:", textData);
+      console.error("Gemini returned no text parts");
       return jsonResponse({
         error: "No study content was generated. Please try again.",
       }, 502);
